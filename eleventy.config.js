@@ -1,7 +1,21 @@
 import yaml from "js-yaml";
 
+// Префикс для GitHub Pages (например, /union-media-site). Локально пустой.
+const PATH_PREFIX = (process.env.PATH_PREFIX || "").replace(/\/$/, "");
+
 export default function (eleventyConfig) {
   eleventyConfig.addDataExtension("yml,yaml", (contents) => yaml.load(contents));
+
+  // Переписываем абсолютные внутренние ссылки в HTML: href="/x" -> href="/prefix/x"
+  if (PATH_PREFIX) {
+    eleventyConfig.addTransform("path-prefix", function (content) {
+      if (!this.page.outputPath || !this.page.outputPath.endsWith(".html")) return content;
+      return content.replace(
+        /(\s(?:href|src|action|poster)=["'])\/(?!\/)/g,
+        `$1${PATH_PREFIX}/`
+      );
+    });
+  }
 
   eleventyConfig.addPassthroughCopy("css");
   eleventyConfig.addPassthroughCopy("js");
