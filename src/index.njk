@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-title: Union Media — вывески под ключ в Минске
+title: Union Media — вывески под ключ по всей Беларуси
 ---
 {% from "work-card.njk" import workCard -%}
 {% from "quick-form.njk" import quickForm -%}
@@ -13,13 +13,19 @@ title: Union Media — вывески под ключ в Минске
         <p class="eyebrow">{{ home.eyebrow }}</p>
         <h1 style="margin-top:22px"><span class="tube flicker">{{ home.hero_lit }}</span><span class="unlit">{{ home.hero_unlit }}</span></h1>
         <p class="hero-sub">{{ home.hero_sub | safe }}</p>
-        <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="btn" href="/uslugi/">Смотреть услуги</a></div>
+        <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="btn" href="/uslugi/">Смотреть услуги</a><a class="btn" href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a></div>
       </div>
-      <ul class="facts" aria-label="Что входит">
-        {%- for f in home.facts %}
-        <li{% if f.free %} class="free"{% endif %}><b>{{ f.title }}</b><span>{{ f.text }}</span></li>
-        {%- endfor %}
-      </ul>
+      <div class="hero-side">
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/images/hero-logo.jpg" width="560" height="560" aria-hidden="true">
+          <source src="/images/hero-logo.webm" type="video/webm">
+          <source src="/images/hero-logo.mp4" type="video/mp4">
+        </video>
+        <ul class="facts" aria-label="Что входит">
+          {%- for f in home.facts %}
+          <li{% if f.free %} class="free"{% endif %}><b>{{ f.title }}</b><span>{{ f.text }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -117,7 +123,7 @@ title: Union Media — вывески под ключ в Минске
       <div>
         <div class="sec-head" style="margin-bottom:24px"><p class="eyebrow">О компании</p><h2>{{ home.about_title }}</h2></div>
         <p class="lede">{{ home.about_text | safe }}</p>
-        <div class="hero-cta" style="margin-top:28px"><a class="btn" href="/kontakty/">Контакты и цех</a><a class="btn" href="/raboty/">Портфолио</a></div>
+        <div class="hero-cta" style="margin-top:28px"><a class="btn btn-lit" href="/o-kompanii/">Подробнее о компании</a><a class="btn" href="/raboty/">Портфолио</a></div>
       </div>
       <div class="gallery">
         <div class="shot"><div class="scene f-steel">Фото цеха<br>фрезер · лазер</div></div>

@@ -14,7 +14,7 @@ permalink: /kontakty/
   <section class="tight" style="--c: var(--pink)">
     <div class="wrap contacts-grid">
       <div class="ccard rv">
-        <div class="row"><span class="eyebrow">Отдел наружной рекламы</span><a href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a><a href="tel:{{ site.phone2_href }}">{{ site.phone2 }}</a><small>{{ site.hours | safe }}</small></div>
+        <div class="row"><span class="eyebrow">Отдел наружной рекламы</span><a href="tel:{{ site.phone1_href }}">{{ site.phone1_label }} · {{ site.phone1 }}</a><a href="tel:{{ site.phone2_href }}">{{ site.phone2_label }} · {{ site.phone2 }}</a><small>{{ site.hours | safe }}</small></div>
         <div class="row"><span class="eyebrow">Мессенджеры</span>
           <div class="msgs"><a href="{{ site.telegram_url }}" style="--mc:#ffe7bd"><i></i>Telegram</a><a href="{{ site.viber_url }}" style="--mc:#ff9a3c"><i></i>Viber</a><a href="{{ site.whatsapp_url }}" style="--mc:#ffb547"><i></i>WhatsApp</a><a href="{{ site.instagram_url }}" target="_blank" rel="noopener" style="--mc:#ffb547"><i></i>Instagram</a></div></div>
         <div class="row"><span class="eyebrow">Почта</span><a href="mailto:{{ site.email }}">{{ site.email }}</a><small>Для макетов и счетов</small></div>
@@ -47,6 +47,6 @@ permalink: /kontakty/
 <section class="cta-band">
   <div class="wrap">
     <div><h2>Удобнее посчитать сразу?</h2><p>Форма расчёта: по размерам, по готовому файлу или по фото фасада. Ответ в Telegram, Viber или звонком.</p></div>
-    <div class="acts"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="top-phone" href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a></div>
+    <div class="acts"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a>{% include "phone-pair.njk" %}</div>
   </div>
 </section>

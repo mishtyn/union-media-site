@@ -232,6 +232,59 @@ collections:
           - { label: "О компании — заголовок", name: "about_title", widget: "string" }
           - { label: "О компании — текст", name: "about_text", widget: "text" }
 
+      - label: "О компании"
+        name: "about"
+        file: "src/_data/about.yml"
+        fields:
+          - { label: "Заголовок (светящееся слово)", name: "hero_lit", widget: "string" }
+          - { label: "Заголовок (продолжение)", name: "hero_rest", widget: "string" }
+          - { label: "Подзаголовок", name: "hero_lede", widget: "text" }
+          - { label: "«Кто мы» — заголовок", name: "story_title", widget: "string" }
+          - label: "«Кто мы» — абзацы"
+            name: "story"
+            widget: "list"
+            field: { label: "Абзац", name: "text", widget: "text" }
+          - label: "Справка о компании"
+            name: "spec"
+            widget: "list"
+            fields:
+              - { label: "Пункт", name: "term", widget: "string" }
+              - { label: "Текст", name: "text", widget: "string" }
+          - label: "Цифры"
+            name: "stats"
+            widget: "list"
+            fields:
+              - { label: "Число", name: "value", widget: "string" }
+              - { label: "Единица", name: "unit", widget: "string" }
+              - { label: "Подпись", name: "text", widget: "string" }
+              - { label: "Выделить", name: "accent", widget: "boolean", default: false, required: false }
+          - { label: "Команда — заголовок", name: "team_title", widget: "string" }
+          - { label: "Команда — подзаголовок", name: "team_lede", widget: "text" }
+          - label: "Команда — роли"
+            name: "team"
+            widget: "list"
+            fields:
+              - { label: "Роль", name: "title", widget: "string" }
+              - { label: "Описание", name: "text", widget: "text" }
+          - { label: "Фото — заголовок", name: "gallery_title", widget: "string" }
+          - { label: "Фото — подзаголовок", name: "gallery_lede", widget: "text" }
+          - label: "Фото цеха и команды"
+            name: "gallery"
+            widget: "list"
+            fields:
+              - { label: "Подпись", name: "label", widget: "string" }
+              - { label: "Уточнение", name: "note", widget: "string", required: false }
+              - { label: "Фон заглушки", name: "bg", widget: "select", options: ["f-steel", "f-dark", "f-glass", "f-plaster", "f-wood", "f-brick"], default: "f-dark" }
+              - { label: "Фото", name: "image", widget: "image", required: false }
+          - { label: "Принципы — заголовок", name: "principles_title", widget: "string" }
+          - { label: "Принципы — цитата", name: "principles_quote", widget: "text" }
+          - label: "Принципы"
+            name: "principles"
+            widget: "list"
+            fields:
+              - { label: "Тезис", name: "title", widget: "string" }
+              - { label: "Пояснение", name: "text", widget: "text" }
+
       - label: "Контакты и общие данные"
         name: "site"
         file: "src/_data/site.yml"
@@ -240,10 +293,12 @@ collections:
           - { label: "Слоган", name: "tagline", widget: "string" }
           - { label: "Описание (meta description)", name: "description", widget: "text" }
           - { label: "Текст в подвале", name: "footer_about", widget: "text" }
-          - { label: "Телефон 1 (текст)", name: "phone1", widget: "string" }
-          - { label: "Телефон 1 (tel:)", name: "phone1_href", widget: "string" }
-          - { label: "Телефон 2 (текст)", name: "phone2", widget: "string" }
-          - { label: "Телефон 2 (tel:)", name: "phone2_href", widget: "string" }
+          - { label: "Телефон 1 — оператор", name: "phone1_label", widget: "string" }
+          - { label: "Телефон 1, МТС (текст)", name: "phone1", widget: "string" }
+          - { label: "Телефон 1, МТС (tel:)", name: "phone1_href", widget: "string" }
+          - { label: "Телефон 2 — оператор", name: "phone2_label", widget: "string" }
+          - { label: "Телефон 2, Велком (текст)", name: "phone2", widget: "string" }
+          - { label: "Телефон 2, Велком (tel:)", name: "phone2_href", widget: "string" }
           - { label: "Почта", name: "email", widget: "string" }
           - { label: "Telegram URL", name: "telegram_url", widget: "string" }
           - { label: "Viber URL", name: "viber_url", widget: "string" }

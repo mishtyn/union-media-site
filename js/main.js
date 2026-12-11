@@ -3,6 +3,8 @@
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  if (reduce) document.querySelectorAll('video[autoplay]').forEach(v => { v.removeAttribute('autoplay'); v.pause(); v.currentTime = 0; });
+
   /* --- шапка: прогресс прокрутки, выпадающее меню, мобильное меню --- */
   const hdr = $('hdr');
   let ticking = false;

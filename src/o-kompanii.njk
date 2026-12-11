@@ -1,0 +1,103 @@
+---
+layout: base.njk
+title: О компании — Union Media
+description: "Union Media: производство наружной и интерьерной рекламы по всей Беларуси. Свой цех, дизайнер, специалист по паспортизации и монтажная бригада в штате."
+permalink: /o-kompanii/
+---
+{% from "quick-form.njk" import quickForm -%}
+  <section class="phero about-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">О компании</li></ol>
+      <div class="phero-grid">
+        <div>
+          <p class="eyebrow" style="margin-top:28px">О компании</p>
+          <h1><span class="tube flicker">{{ about.hero_lit }}</span> {{ about.hero_rest }}</h1>
+          <p class="lede">{{ about.hero_lede | safe }}</p>
+          <div class="hero-cta"><a class="btn btn-lit" href="/raboty/">Смотреть работы</a><a class="btn" href="/kontakty/">Контакты и цех</a></div>
+        </div>
+        <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="/images/hero-logo.jpg" width="560" height="560" aria-hidden="true">
+          <source src="/images/hero-logo.webm" type="video/webm">
+          <source src="/images/hero-logo.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="clients" aria-label="Клиенты">
+    <div class="wrap"><span class="eyebrow">Работали с</span>
+      <div class="marquee"><div class="marquee-track">
+        <ul>{% for c in home.clients %}<li>{{ c }}</li>{% endfor %}</ul>
+        <ul aria-hidden="true">{% for c in home.clients %}<li>{{ c }}</li>{% endfor %}</ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section style="--c: var(--amber)">
+    <div class="wrap cols2">
+      <div>
+        <div class="sec-head" style="margin-bottom:28px"><p class="eyebrow">Кто мы</p><h2>{{ about.story_title }}</h2></div>
+        <div class="prose">
+          {%- for p in about.story %}
+          <p>{{ p | safe }}</p>
+          {%- endfor %}
+        </div>
+      </div>
+      <dl class="spec about-spec rv">
+        {%- for s in about.spec %}
+        <div><dt>{{ s.term }}</dt><dd>{{ s.text | safe }}</dd></div>
+        {%- endfor %}
+        <div><dt>Реквизиты</dt><dd>{{ site.legal | safe }}</dd></div>
+      </dl>
+    </div>
+    <div class="wrap">
+      <div class="stats rv" style="margin-top:clamp(36px, 5vw, 56px)">
+        {%- for s in about.stats %}
+        <div class="stat"><b{% if s.accent %} class="grad-text"{% endif %}>{{ s.value }}<small>{{ s.unit }}</small></b><span>{{ s.text }}</span></div>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="why-sec">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Команда</p><h2>{{ about.team_title }}</h2><p class="lede">{{ about.team_lede }}</p></div>
+      <ul class="why roles rv" style="margin:0;padding:0">
+        {%- for r in about.team %}
+        <li><div class="ico">0{{ loop.index }}</div><h3>{{ r.title }}</h3><p>{{ r.text }}</p></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section style="--c: var(--amber)">
+    <div class="wrap">
+      <div class="sec-head row"><div><p class="eyebrow">Цех</p><h2>{{ about.gallery_title }}</h2><p class="lede">{{ about.gallery_lede }}</p></div><a class="btn" href="/kontakty/">Как добраться</a></div>
+      <div class="bento rv">
+        {%- for g in about.gallery %}
+        <figure class="shot">
+          {%- if g.image %}<img src="{{ g.image }}" alt="{{ g.label }}" loading="lazy">
+          {%- else %}<div class="scene {{ g.bg }}"><span class="todo">[фото]</span></div>{% endif %}
+          <figcaption><b>{{ g.label }}</b><span>{{ g.note }}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="principles" style="--c: var(--amber)">
+    <div class="wrap cols2">
+      <div class="principles-head">
+        <div class="sec-head" style="margin-bottom:28px"><p class="eyebrow">Принципы</p><h2>{{ about.principles_title }}</h2></div>
+        <blockquote class="manifest">{{ about.principles_quote }}</blockquote>
+      </div>
+      <ul class="list rv">
+        {%- for p in about.principles %}
+        <li><span><b>{{ p.title }}</b> {{ p.text }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+{% include "letters.njk" %}
+
+{{ quickForm("o-kompanii", site) }}
