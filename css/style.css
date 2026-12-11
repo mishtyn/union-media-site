@@ -115,12 +115,12 @@ body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
 @media (max-width: 560px) { .top .btn { display: none; } .top .wrap { gap: 14px; } header.top .phone-pair a { font-size: 12px; } header.top .phone-pair b { min-width: 46px; font-size: 9px; } header.top .ig { padding: 8px; } header.top .ig span { display: none; } }
 
 /* hero (главная) */
-.hero { border-top: 0; padding-block: clamp(56px, 10vw, 128px) clamp(56px, 8vw, 96px); position: relative; overflow: hidden; }
+.hero { border-top: 0; padding-block: clamp(40px, 6vw, 80px) clamp(56px, 8vw, 96px); position: relative; overflow: hidden; }
 .hero::before, .phero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; pointer-events: none; filter: blur(20px);
   background: radial-gradient(28% 34% at 22% 30%, rgba(255,181,71,.16), transparent 70%), radial-gradient(26% 32% at 62% 18%, rgba(255,154,60,.16), transparent 70%), radial-gradient(24% 30% at 84% 62%, rgba(255,181,71,.12), transparent 70%);
   animation: drift 22s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: end; position: relative; z-index: 1; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: start; position: relative; z-index: 1; }
 @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
 .hero-side { display: grid; gap: 28px; }
 .hero-video { display: block; width: 100%; max-width: 400px; height: auto; aspect-ratio: 1; justify-self: center; object-fit: cover; background: var(--ink);
