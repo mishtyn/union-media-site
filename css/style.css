@@ -96,7 +96,7 @@ body.nav-open .burger span { background: transparent; }
 body.nav-open .burger span::before { top: 0; transform: rotate(45deg); }
 body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
 .mnav { display: none; }
-@media (max-width: 1040px) {
+@media (max-width: 1180px) {
   nav.menu { display: none; }
   header.top .phone-pair { margin-left: auto; }
   .burger { display: grid; }
