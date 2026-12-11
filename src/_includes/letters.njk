@@ -1,0 +1,20 @@
+<section id="letters">
+  <div class="wrap">
+    <div class="sec-head row">
+      <div><p class="eyebrow">Благодарственные письма</p><h2>Что пишут клиенты</h2><p class="lede">Оригиналы с подписью и печатью открываются по ссылке. Реквизиты контрагентов на публичных копиях скрыты.</p></div>
+    </div>
+    <div class="letters rv">
+      {%- for l in collections.letters %}
+      <article class="letter">
+        <span class="q grad-text" aria-hidden="true">“</span>
+        <div class="who"><b>{{ l.data.client }}</b><span>{{ l.data.subtitle }}</span></div>
+        <p>{{ l.data.quote | safe }}</p>
+        <div class="src">
+          <span>Письмо · {{ l.data.date_label | safe }}</span>
+          {% if l.data.scan %}<a href="{{ l.data.scan }}" target="_blank" rel="noopener">Открыть скан</a>{% else %}<a href="#letters">Открыть скан</a>{% endif %}
+        </div>
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

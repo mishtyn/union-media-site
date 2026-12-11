@@ -1,0 +1,19 @@
+{% macro workCard(w) -%}
+<figure class="work" data-t="{{ w.data.type }}" data-seg="{{ w.data.segments | joinSpaces }}">
+  <div class="shot">
+    {%- if w.data.image %}
+    <img src="{{ w.data.image }}" alt="{{ w.data.title }}" loading="lazy">
+    {%- else %}
+    <div class="scene {{ w.data.stub_bg or 'f-dark' }}">
+      {%- if w.data.stub_style == 'nav' -%}
+      <div class="s-nav" aria-hidden="true"><div>Фуд-корт <i>→</i></div><div>Кинотеатр <i>↑ 3</i></div><div>Парковка <i>↓ −1</i></div></div>
+      {%- else -%}
+      <span class="{{ w.data.stub_style or 's-box' }}">{{ (w.data.stub_text or w.data.title) | safe }}</span>
+      {%- endif -%}
+    </div>
+    <span class="ph">заглушка</span>
+    {%- endif %}
+  </div>
+  <figcaption><b>{{ w.data.title }}</b><span>{{ w.data.caption | safe }}</span></figcaption>
+</figure>
+{%- endmacro %}

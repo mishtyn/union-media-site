@@ -1,0 +1,68 @@
+---
+layout: base.njk
+title: Услуги — Union Media
+permalink: /uslugi/
+---
+{% from "icons.njk" import serviceIcon -%}
+{% from "visuals.njk" import serviceVisual -%}
+{% set signServices = collections.services | byGroup("signs") -%}
+{% set extraServices = collections.services | byGroup("service") -%}
+  <section class="phero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Услуги</li></ol>
+      <div class="phero-grid">
+        <div>
+          <p class="eyebrow" style="margin-top:28px">Услуги</p>
+          <h1>Всё, что светится на фасаде и внутри. И всё, что нужно, чтобы это повесить</h1>
+          <p class="lede">Одиннадцать видов конструкций и пять сервисов вокруг них. <em>Не знаете, что выбрать? Опишите задачу менеджеру, подберём вместе.</em></p>
+          <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="btn" href="/ceny/">Смотреть цены</a></div>
+        </div>
+        <div class="facts-strip" style="margin-top:0">
+          <div><b>от 2 дней</b><span>изготовление</span></div><div><b>1 день</b><span>монтаж</span></div><div><b>24 мес</b><span>гарантия</span></div><div><b class="grad-text">0 BYN</b><span>дизайн при заказе</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tight" style="--c: var(--amber)">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Вывески и конструкции</p><h2>Что изготавливаем</h2></div>
+      <div class="svc-grid">
+        {%- for s in signServices %}
+        <a class="svc rv" href="/uslugi/{{ s.data.slug or s.fileSlug }}/" style="--pc:{{ s.data.color }}">
+          <span class="n">{{ serviceIcon(s.data.icon) }}{{ "0" if s.data.order < 10 }}{{ s.data.order }}</span>
+          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}</div>
+          <h3>{{ s.data.title }}</h3>
+          <p>{{ s.data.short }}</p>
+          <span class="tag mono" style="color:var(--pc);font-size:var(--s-xs)">{{ s.data.price_from }}</span>
+          <span class="more arrow">Подробнее</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  <section class="tight" style="--c: var(--pink)">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Сервис</p><h2>Что берём на себя вокруг вывески</h2></div>
+      <div class="svc-grid">
+        {%- for s in extraServices %}
+        <a class="svc rv" href="/uslugi/{{ s.data.slug or s.fileSlug }}/" style="--pc:{{ s.data.color }}">
+          <span class="n">{{ serviceIcon(s.data.icon) }}{{ "0" if s.data.order < 10 }}{{ s.data.order }}</span>
+          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}</div>
+          <h3>{{ s.data.title }}</h3>
+          <p>{{ s.data.short }}</p>
+          <span class="tag mono" style="color:var(--pc);font-size:var(--s-xs)">{{ s.data.price_from }}</span>
+          <span class="more arrow">Подробнее</span>
+        </a>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+{% include "process.njk" %}
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>Посчитаем вашу вывеску за один рабочий день</h2><p>Пришлите размеры, файл макета или просто фото фасада. Цену и срок назовём до начала работ и зафиксируем в договоре.</p></div>
+    <div class="acts"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="top-phone" href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a></div>
+  </div>
+</section>

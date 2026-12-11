@@ -1,0 +1,259 @@
+backend:
+  name: git-gateway
+  branch: main
+
+local_backend: true
+
+locale: ru
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "works"
+    label: "Работы"
+    label_singular: "Работа"
+    folder: "src/content/works"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{type}})"
+    sortable_fields: ["order", "title", "type"]
+    fields:
+      - { label: "Название / клиент", name: "title", widget: "string" }
+      - label: "Тип вывески"
+        name: "type"
+        widget: "select"
+        options:
+          - { label: "Объёмные буквы", value: "letters" }
+          - { label: "Световые короба", value: "box" }
+          - { label: "Неон", value: "neon" }
+          - { label: "Навигация и таблички", value: "nav" }
+          - { label: "Крышные и пилоны", value: "other" }
+      - label: "Сферы"
+        name: "segments"
+        widget: "select"
+        multiple: true
+        required: false
+        options:
+          - { label: "Магазины", value: "retail" }
+          - { label: "Торговые центры", value: "mall" }
+          - { label: "Салоны", value: "beauty" }
+          - { label: "Кафе и рестораны", value: "horeca" }
+          - { label: "Медицина", value: "med" }
+          - { label: "Офисы и БЦ", value: "office" }
+          - { label: "Развлечения", value: "fun" }
+      - { label: "Подпись (тип · место)", name: "caption", widget: "string" }
+      - { label: "Фото", name: "image", widget: "image", required: false }
+      - { label: "Показывать на главной", name: "featured", widget: "boolean", default: false }
+      - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 50 }
+
+  - name: "services"
+    label: "Услуги"
+    label_singular: "Услуга"
+    folder: "src/content/services"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{order}}. {{title}} — {{price_from}}"
+    sortable_fields: ["order", "title"]
+    fields:
+      - { label: "URL-слаг (латиницей)", name: "slug", widget: "string" }
+      - { label: "Название", name: "title", widget: "string" }
+      - label: "Группа"
+        name: "group"
+        widget: "select"
+        options:
+          - { label: "Вывески и конструкции", value: "signs" }
+          - { label: "Сервис", value: "service" }
+      - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 20 }
+      - { label: "Цена «от»", name: "price_from", widget: "string" }
+      - { label: "Короткое описание", name: "short", widget: "string" }
+      - label: "Иконка"
+        name: "icon"
+        widget: "select"
+        options:
+          - { label: "Буквы", value: "letters" }
+          - { label: "Короб", value: "box" }
+          - { label: "Неон", value: "neon" }
+          - { label: "Интерьер", value: "interior" }
+          - { label: "LED-строка", value: "led" }
+          - { label: "Крышная", value: "roof" }
+          - { label: "Пилон", value: "pylon" }
+          - { label: "Навигация", value: "nav" }
+          - { label: "Витрина", value: "window" }
+          - { label: "Штендер", value: "stand" }
+          - { label: "Подсветка", value: "arch" }
+          - { label: "Под ключ", value: "turnkey" }
+          - { label: "Дизайн", value: "design" }
+          - { label: "Паспорт", value: "passport" }
+          - { label: "Монтаж", value: "mount" }
+          - { label: "Ремонт", value: "repair" }
+      - label: "Визуал карточки"
+        name: "visual"
+        widget: "select"
+        options:
+          - { label: "Буква (лицевая)", value: "face" }
+          - { label: "Буква (контражур)", value: "halo" }
+          - { label: "Короб", value: "box" }
+          - { label: "Неон", value: "neon" }
+          - { label: "Без подсветки", value: "steel" }
+          - { label: "LED-строка", value: "led" }
+          - { label: "Крыша", value: "roof" }
+          - { label: "Пилон", value: "pylon" }
+          - { label: "Навигация", value: "nav" }
+          - { label: "Витрина", value: "window" }
+          - { label: "Штендер", value: "stand" }
+          - { label: "Архитектура", value: "arch" }
+          - { label: "Магазин", value: "shop" }
+          - { label: "Макет", value: "sketch" }
+          - { label: "Документ", value: "doc" }
+          - { label: "Монтаж", value: "mount" }
+          - { label: "Ремонт", value: "repair" }
+      - label: "Акцентный цвет"
+        name: "color"
+        widget: "select"
+        default: "var(--amber)"
+        options:
+          - { label: "Янтарный", value: "var(--amber)" }
+          - { label: "Розовый", value: "var(--pink)" }
+          - { label: "Фиолетовый", value: "var(--violet)" }
+          - { label: "Голубой", value: "var(--cyan)" }
+          - { label: "Тёплый жёлтый", value: "#ffb547" }
+      - label: "Тип работ для примеров"
+        name: "work_type"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Объёмные буквы", value: "letters" }
+          - { label: "Световые короба", value: "box" }
+          - { label: "Неон", value: "neon" }
+          - { label: "Навигация и таблички", value: "nav" }
+          - { label: "Крышные и пилоны", value: "other" }
+      - label: "Группа прайса"
+        name: "price_group"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Объёмные буквы", value: "letters" }
+          - { label: "Световые короба", value: "box" }
+          - { label: "Несветовые и таблички", value: "nonlit" }
+          - { label: "Крышные и пилоны", value: "roof" }
+          - { label: "Сервис", value: "service" }
+      - { label: "Заголовок H1 (необязательно)", name: "h1", widget: "string", required: false }
+      - { label: "Подзаголовок (необязательно)", name: "lede", widget: "text", required: false }
+
+  - name: "prices"
+    label: "Цены"
+    label_singular: "Строка прайса"
+    folder: "src/content/prices"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{price}} BYN"
+    sortable_fields: ["order", "group", "title"]
+    fields:
+      - label: "Группа"
+        name: "group"
+        widget: "select"
+        options:
+          - { label: "Объёмные буквы", value: "letters" }
+          - { label: "Световые короба", value: "box" }
+          - { label: "Несветовые вывески и таблички", value: "nonlit" }
+          - { label: "Крышные установки и пилоны", value: "roof" }
+          - { label: "Сервис", value: "service" }
+      - { label: "Конструкция / услуга", name: "title", widget: "string" }
+      - { label: "Размер / особенность", name: "size", widget: "string" }
+      - { label: "Цена (например: от 1 200)", name: "price", widget: "string" }
+      - { label: "Срок", name: "days", widget: "string" }
+      - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 50 }
+
+  - name: "letters"
+    label: "Письма"
+    label_singular: "Письмо"
+    folder: "src/content/letters"
+    create: true
+    slug: "{{slug}}"
+    summary: "{{client}} ({{subtitle}})"
+    sortable_fields: ["order", "client"]
+    fields:
+      - { label: "Клиент", name: "client", widget: "string" }
+      - { label: "Подпись (юрлицо / сфера)", name: "subtitle", widget: "string" }
+      - { label: "Цитата", name: "quote", widget: "text" }
+      - { label: "Дата", name: "date_label", widget: "string" }
+      - { label: "Скан письма", name: "scan", widget: "image", required: false }
+      - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 10 }
+
+  - name: "faq"
+    label: "Вопросы (FAQ)"
+    label_singular: "Вопрос"
+    folder: "src/content/faq"
+    create: true
+    slug: "{{slug}}"
+    summary: "[{{place}}] {{question}}"
+    sortable_fields: ["order", "place"]
+    fields:
+      - { label: "Где показывать (home, ceny или слаг услуги)", name: "place", widget: "string", default: "home" }
+      - { label: "Вопрос", name: "question", widget: "string" }
+      - { label: "Ответ", name: "answer", widget: "text" }
+      - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 50 }
+
+  - name: "pages"
+    label: "Страницы и контакты"
+    files:
+      - label: "Главная страница"
+        name: "home"
+        file: "src/_data/home.yml"
+        fields:
+          - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+          - { label: "Заголовок (светящаяся строка)", name: "hero_lit", widget: "string" }
+          - { label: "Заголовок (вторая строка)", name: "hero_unlit", widget: "string" }
+          - { label: "Подзаголовок", name: "hero_sub", widget: "text" }
+          - label: "Факты в герое"
+            name: "facts"
+            widget: "list"
+            fields:
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Текст", name: "text", widget: "string" }
+              - { label: "Выделить", name: "free", widget: "boolean", default: false }
+          - label: "Клиенты в бегущей строке"
+            name: "clients"
+            widget: "list"
+            field: { label: "Клиент", name: "name", widget: "string" }
+          - { label: "Заголовок блока «Что делаем»", name: "products_title", widget: "string" }
+          - { label: "Подзаголовок «Что делаем»", name: "products_lede", widget: "text" }
+          - label: "Четыре карточки «Что делаем»"
+            name: "products"
+            widget: "list"
+            fields:
+              - { label: "Название", name: "title", widget: "string" }
+              - { label: "Описание", name: "text", widget: "text" }
+              - { label: "Цена и срок", name: "tag", widget: "string" }
+              - { label: "Глиф", name: "glyph", widget: "select", options: ["g-face", "g-halo", "g-box", "g-neon"] }
+              - { label: "Цвет", name: "color", widget: "string" }
+              - { label: "Ссылка", name: "url", widget: "string" }
+          - { label: "О компании — заголовок", name: "about_title", widget: "string" }
+          - { label: "О компании — текст", name: "about_text", widget: "text" }
+
+      - label: "Контакты и общие данные"
+        name: "site"
+        file: "src/_data/site.yml"
+        fields:
+          - { label: "Бренд", name: "brand", widget: "string" }
+          - { label: "Слоган", name: "tagline", widget: "string" }
+          - { label: "Описание (meta description)", name: "description", widget: "text" }
+          - { label: "Текст в подвале", name: "footer_about", widget: "text" }
+          - { label: "Телефон 1 (текст)", name: "phone1", widget: "string" }
+          - { label: "Телефон 1 (tel:)", name: "phone1_href", widget: "string" }
+          - { label: "Телефон 2 (текст)", name: "phone2", widget: "string" }
+          - { label: "Телефон 2 (tel:)", name: "phone2_href", widget: "string" }
+          - { label: "Почта", name: "email", widget: "string" }
+          - { label: "Telegram URL", name: "telegram_url", widget: "string" }
+          - { label: "Viber URL", name: "viber_url", widget: "string" }
+          - { label: "WhatsApp URL", name: "whatsapp_url", widget: "string" }
+          - { label: "Instagram URL", name: "instagram_url", widget: "string" }
+          - { label: "Instagram @handle", name: "instagram_handle", widget: "string" }
+          - { label: "Часы работы", name: "hours", widget: "string" }
+          - { label: "Адрес цеха", name: "address", widget: "string" }
+          - { label: "Пояснение к адресу", name: "address_note", widget: "string" }
+          - { label: "Реквизиты", name: "legal", widget: "string" }
+          - { label: "Инициалы менеджера", name: "manager_initials", widget: "string" }
+          - { label: "Имя менеджера", name: "manager_name", widget: "string" }
+          - { label: "Статус менеджера", name: "manager_status", widget: "string" }

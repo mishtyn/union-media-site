@@ -1,0 +1,37 @@
+{% macro serviceIcon(name) -%}
+{%- if name == 'letters' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 12 4l8 16M7.5 14h9"/></svg>
+{%- elif name == 'box' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 12h8"/></svg>
+{%- elif name == 'neon' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13c2.5-6 5.5-6 8 0s5.5 6 8 0"/><path d="M19 17v3"/></svg>
+{%- elif name == 'interior' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V9h12v12M9.5 13h5"/></svg>
+{%- elif name == 'led' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 12h.01M11 12h.01M15 12h.01"/></svg>
+{%- elif name == 'roof' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V11h14v10M8 11V7h8v4"/></svg>
+{%- elif name == 'pylon' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="3" width="8" height="13" rx="1"/><path d="M12 16v5M7 21h10M11 7h2M11 11h2"/></svg>
+{%- elif name == 'nav' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11l4 4-4 4H4z"/><path d="M8 21v-5"/></svg>
+{%- elif name == 'window' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9h18M12 9v10"/></svg>
+{%- elif name == 'stand' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 21M12 3l7 18M7.5 14.5h9"/></svg>
+{%- elif name == 'arch' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 21V10h12v11M12 3v2M6.5 5.5 8 7M17.5 5.5 16 7"/></svg>
+{%- elif name == 'turnkey' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M3 9v12h18V9M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0M10 21v-6h4v6"/></svg>
+{%- elif name == 'design' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM13 6l3 3"/></svg>
+{%- elif name == 'passport' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9.5 15l2 2 4-4"/></svg>
+{%- elif name == 'mount' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L3 18l3 3 6.2-6.2a4 4 0 0 0 5.3-5.3L15 12l-2.2-.8L12 9z"/></svg>
+{%- elif name == 'repair' -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>
+{%- else -%}
+<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+{%- endif -%}
+{%- endmacro %}

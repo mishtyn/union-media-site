@@ -1,0 +1,130 @@
+{% from "icons.njk" import serviceIcon -%}
+{% set signServices = collections.services | byGroup("signs") -%}
+{% set extraServices = collections.services | byGroup("service") -%}
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title or site.brand }}</title>
+<meta name="description" content="{{ description or site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Marck+Script&display=swap">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs><linearGradient id="um-ring" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffd38a"/><stop offset=".5" stop-color="#ffb547"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs>
+  <symbol id="um" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="url(#um-ring)" stroke-width="2.6"/>
+    <circle cx="50" cy="50" r="42.5" fill="none" stroke="#fff" stroke-width="1.1"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 32 V54 a10.5 10.5 0 0 0 21 0 V32 M49 64 V43 a8.5 8.5 0 0 1 17 0 V64 M66 43 a8.5 8.5 0 0 1 17 0 V64" stroke="#fff" stroke-width="6"/>
+      <path d="M22 32 V54 a10.5 10.5 0 0 0 21 0 V32 M49 64 V43 a8.5 8.5 0 0 1 17 0 V64 M66 43 a8.5 8.5 0 0 1 17 0 V64" stroke="#0b0d10" stroke-width="3"/>
+    </g>
+  </symbol>
+</svg>
+<header class="top" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="{{ site.brand }}, на главную"><svg><use href="#um"/></svg><span><b>{{ site.brand }}</b><small>{{ site.tagline }}</small></span></a>
+    <nav class="menu" aria-label="Разделы">
+      <div class="has-sub">
+        <a href="/uslugi/" aria-haspopup="true" aria-expanded="false">Услуги</a>
+        <div class="sub">
+          <div class="two">
+            <h4>Вывески и конструкции</h4>
+            <ul>
+              {%- for s in signServices %}
+              <li><a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}{{ s.data.title }}</a></li>
+              {%- endfor %}
+            </ul>
+          </div>
+          <div>
+            <h4>Сервис</h4>
+            <ul>
+              {%- for s in extraServices %}
+              <li><a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}{{ s.data.title }}</a></li>
+              {%- endfor %}
+            </ul>
+            <div class="all"><a href="/uslugi/" class="arrow">Все услуги</a></div>
+          </div>
+        </div>
+      </div>
+      <a href="/ceny/">Цены</a>
+      <a href="/raboty/">Работы</a>
+      <a href="/#about">О компании</a>
+      <a href="/kontakty/">Контакты</a>
+    </nav>
+    <a class="top-phone" href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a>
+    <a class="btn btn-lit" href="/ceny/#raschet">Рассчитать</a>
+    <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+<nav class="mnav" aria-label="Мобильное меню">
+  <a href="/uslugi/">Все услуги</a>
+  <div class="group">
+    <h4>Вывески и конструкции</h4>
+    {%- for s in signServices %}
+    <a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}{{ s.data.title }}</a>
+    {%- endfor %}
+  </div>
+  <div class="group">
+    <h4>Сервис</h4>
+    {%- for s in extraServices %}
+    <a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}{{ s.data.title }}</a>
+    {%- endfor %}
+  </div>
+  <a href="/ceny/">Цены</a>
+  <a href="/raboty/">Работы</a>
+  <a href="/#about">О компании</a>
+  <a href="/kontakty/">Контакты</a>
+  <div class="mcontact">
+    <a href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a>
+    <a href="tel:{{ site.phone2_href }}">{{ site.phone2 }}</a>
+  </div>
+</nav>
+<main id="top">
+{{ content | safe }}
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="/" aria-label="{{ site.brand }}, на главную"><svg><use href="#um"/></svg><span><b>{{ site.brand }}</b><small>{{ site.tagline }}</small></span></a>
+        <p style="margin-top:16px;color:var(--mute);max-width:34ch">{{ site.footer_about }}</p>
+        <p style="margin-top:12px;color:var(--mute)">{{ site.hours | safe }}</p>
+      </div>
+      <div>
+        <h4>Вывески</h4>
+        {%- for s in signServices.slice(0, 6) %}
+        <a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ s.data.title }}</a>
+        {%- endfor %}
+        <a href="/uslugi/">Все вывески →</a>
+      </div>
+      <div>
+        <h4>Сервис</h4>
+        {%- for s in extraServices %}
+        <a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ s.data.title }}</a>
+        {%- endfor %}
+        <a href="/ceny/">Цены</a>
+        <a href="/raboty/">Работы</a>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <a href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a>
+        <a href="tel:{{ site.phone2_href }}">{{ site.phone2 }}</a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram {{ site.instagram_handle }}</a>
+        <a href="/kontakty/">Как добраться →</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>{{ site.legal | safe }} · <a href="/politika/">Политика конфиденциальности</a></span>
+      <span>© {{ site.brand }}</span>
+    </div>
+  </div>
+</footer>
+<div class="mbar"><a class="btn" href="tel:{{ site.phone1_href }}">Позвонить</a><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать</a></div>
+<script src="/js/main.js"></script>
+</body></html>

@@ -1,0 +1,40 @@
+{% macro serviceVisual(name, big=false) -%}
+{%- set bigClass = ' big' if big else '' -%}
+{%- if name == 'face' -%}
+<span class="glyph g-face{{ bigClass }}">Б</span>
+{%- elif name == 'halo' -%}
+<span class="glyph g-halo{{ bigClass }}">Б</span>
+{%- elif name == 'box' -%}
+<span class="glyph g-box{{ bigClass }}">Б</span>
+{%- elif name == 'neon' -%}
+<span class="glyph g-neon{{ bigClass }}">Б</span>
+{%- elif name == 'steel' -%}
+<span class="glyph g-steel{{ bigClass }}">Б</span>
+{%- elif name == 'led' -%}
+<span class="g-led">АКЦИЯ −20%</span>
+{%- elif name == 'roof' -%}
+<div class="g-roof"><span class="word">ОТЕЛЬ</span><div class="building"></div></div>
+{%- elif name == 'pylon' -%}
+<div class="g-pylon"><i></i><i></i><i></i></div>
+{%- elif name == 'nav' -%}
+<div class="g-nav"><div>Ресепшн <i>→</i></div><div>Касса <i>↑ 2</i></div></div>
+{%- elif name == 'window' -%}
+<div class="g-window"><span>open</span></div>
+{%- elif name == 'stand' -%}
+<div class="g-stand">КОФЕ<br>С СОБОЙ</div>
+{%- elif name == 'arch' -%}
+<div class="g-arch"></div>
+{%- elif name == 'shop' -%}
+<div class="g-shop"><b>МАГАЗИН</b><i></i><i></i><i></i></div>
+{%- elif name == 'sketch' -%}
+<div class="g-sketch"><span>ЦВЕТЫ</span><small>макет на фасаде · v2</small></div>
+{%- elif name == 'doc' -%}
+<div class="g-doc"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+{%- elif name == 'mount' -%}
+<div class="g-tools"><b>Замер</b> <span class="ok">✓</span><b>Крепёж, электрика</b> <span class="ok">✓</span><b>Автовышка</b> <span class="ok">✓</span><b>Монтаж</b> 1 день</div>
+{%- elif name == 'repair' -%}
+<div class="g-tools"><b>Замена модулей</b> <span class="ok">✓</span><b>Блок питания</b> <span class="ok">✓</span><b>Мойка, покраска</b> <span class="ok">✓</span><b>Выезд</b> 1–2 дня</div>
+{%- else -%}
+<span class="glyph g-face{{ bigClass }}">Б</span>
+{%- endif -%}
+{%- endmacro %}

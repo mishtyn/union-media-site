@@ -1,0 +1,136 @@
+---
+layout: base.njk
+title: Цены на вывески и наружную рекламу в Минске — Union Media
+permalink: /ceny/
+---
+{% from "faq-list.njk" import faqSection -%}
+{% set cenyFaq = collections.faq | byPlace("ceny") -%}
+{% set priceGroups = [
+  { key: "letters", title: "Объёмные буквы", color: "var(--amber)" },
+  { key: "box", title: "Световые короба", color: "var(--pink)" },
+  { key: "nonlit", title: "Несветовые вывески и таблички", color: "var(--cyan)" },
+  { key: "roof", title: "Крышные установки и пилоны", color: "#ffb547" },
+  { key: "service", title: "Сервис", color: "var(--violet)" }
+] -%}
+  <section class="phero" style="--c: var(--amber)">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Цены</li></ol>
+      <div class="phero-grid">
+        <div>
+          <p class="eyebrow" style="margin-top:28px">Цены и сроки</p>
+          <h1>Ориентировочные цены на вывески и наружную рекламу</h1>
+          <p class="lede">Чтобы вы понимали порядок сумм ещё до звонка. <em>Точную стоимость считаем индивидуально после согласования проекта: она зависит от размеров, материалов и монтажа.</em></p>
+          <div class="hero-cta"><a class="btn btn-lit" href="#raschet">Рассчитать точно</a><a class="btn" href="/uslugi/">Все услуги</a></div>
+        </div>
+        <div class="facts-strip" style="margin-top:0">
+          <div><b class="grad-text">0 BYN</b><span>дизайн при заказе</span></div><div><b>от 2 дней</b><span>изготовление</span></div><div><b>1 день</b><span>монтаж</span></div><div><b>24 мес</b><span>гарантия</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="prices-sec tight">
+    <div class="wrap">
+      <p class="pnote" style="margin-bottom:32px">Цены указаны «от» за типовую конструкцию, в BYN с учётом материалов и работы цеха. Монтаж, паспортизация и доставка считаются отдельно.</p>
+      {%- for g in priceGroups %}
+        {% set rows = collections.prices | byGroup(g.key) %}
+        {% if rows.length %}
+        <div class="pgroup rv" style="--gc:{{ g.color }}">
+          <h3>{{ g.title }}</h3>
+          <div class="price-card"><table class="ptable"><thead><tr><th>Конструкция</th><th>Размер</th><th>Цена</th><th>Срок изготовления</th></tr></thead><tbody>
+            {%- for r in rows %}
+            <tr><td>{{ r.data.title }}</td><td class="size">{{ r.data.size }}</td><td class="price"><b>{{ r.data.price }}</b> BYN</td><td class="days">{{ r.data.days }}</td></tr>
+            {%- endfor %}
+          </tbody></table></div>
+        </div>
+        {% endif %}
+      {%- endfor %}
+    </div>
+  </section>
+
+<section class="order-sec" id="raschet">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Расчёт</p><h2>Посчитаем именно вашу вывеску. Выберите, с чего начать</h2></div>
+    <div class="order-grid">
+      <div class="form-card">
+        <form id="order-form" novalidate>
+          <div class="tabs" role="tablist" aria-label="Способ расчёта">
+            <span class="tab-ind" aria-hidden="true"></span>
+            <button class="tab" type="button" role="tab" id="tab-dims" aria-controls="p-dims" aria-selected="true">Знаю размеры<small>посчитаем по ним</small></button>
+            <button class="tab" type="button" role="tab" id="tab-file" aria-controls="p-file" aria-selected="false">Есть макет<small>пришлите файл</small></button>
+            <button class="tab" type="button" role="tab" id="tab-quiz" aria-controls="p-quiz" aria-selected="false">Пока не знаю<small>подберём вместе</small></button>
+          </div>
+          <fieldset id="p-dims" role="tabpanel" aria-labelledby="tab-dims">
+            <div class="fgrid">
+              <div class="field col-3"><label for="d-type">Изделие</label>
+                <select id="d-type">
+                  <option data-s="face" data-kind="face">Объёмные буквы с лицевой подсветкой</option>
+                  <option data-s="halo" data-kind="halo">Буквы с контражурной подсветкой</option>
+                  <option data-s="plain" data-kind="plain">Объёмные буквы без подсветки</option>
+                  <option data-s="box" data-kind="box1">Световой короб, односторонний</option>
+                  <option data-s="box" data-kind="box2">Световой короб, двухсторонний</option>
+                  <option data-s="neon" data-kind="neon">Неоновая вывеска</option>
+                  <option data-s="face" data-kind="other">Другое</option>
+                </select></div>
+              <div class="field col-3"><label for="d-text">Текст вывески <span class="opt">если есть</span></label><input id="d-text" type="text" value="ЦВЕТЫ" placeholder="Например, ЦВЕТЫ" maxlength="40"></div>
+              <div class="field col-6"><span class="lbl">Размеры: высота × ширина × глубина</span>
+                <div class="dims"><div class="unit" data-u="см"><input id="d-h" type="number" inputmode="decimal" min="0" value="60" aria-label="Высота, см" placeholder="Высота"></div><div class="unit" data-u="см"><input id="d-w" type="number" inputmode="decimal" min="0" value="320" aria-label="Ширина, см" placeholder="Ширина"></div><div class="unit" data-u="см"><input id="d-d" type="number" inputmode="decimal" min="0" value="8" aria-label="Глубина, см" placeholder="Глубина"></div></div></div>
+              <div class="field col-6"><span class="lbl">Превью пропорций</span>
+                <div class="preview" aria-live="polite"><div class="pv-stage" id="pv-stage"><div class="pv-sign face" id="pv-sign"><span id="pv-text">ЦВЕТЫ</span><i class="pv-w" id="pv-w"></i><i class="pv-h" id="pv-h"></i></div></div>
+                <div class="pv-meta"><span>Габарит <b id="pv-dims">60 × 320 см</b></span><span>Площадь по габариту <b id="pv-area">1,92 м²</b></span></div></div></div>
+              <div class="field col-6"><span class="lbl">Монтаж нашими специалистами</span>
+                <div class="choices"><label class="choice"><input type="radio" name="d-mount" value="Нужен" checked><span>Нужен</span></label><label class="choice"><input type="radio" name="d-mount" value="Не нужен"><span>Не нужен</span></label><label class="choice"><input type="radio" name="d-mount" value="Нужен демонтаж старой"><span>Нужен, и снять старую</span></label></div></div>
+            </div>
+          </fieldset>
+          <fieldset id="p-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+            <div class="fgrid">
+              <div class="field col-6"><span class="lbl">Макет, эскиз или фото фасада</span>
+                <label class="drop" id="drop" for="f-file"><input id="f-file" type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg"><b>Перетащите файлы сюда или выберите на устройстве</b><span>PDF, AI, CDR, EPS, SVG, JPG, PNG</span><span class="file-list" id="file-list"></span></label></div>
+              <div class="field col-6"><label for="f-note">Комментарий <span class="opt">необязательно</span></label><textarea id="f-note" placeholder="Где будет висеть, примерный размер, сроки"></textarea></div>
+            </div>
+          </fieldset>
+          <fieldset id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+            <div class="fgrid">
+              <div class="field col-6"><span class="lbl">Какая вывеска ближе</span>
+                <div class="types">
+                  <label class="choice"><input type="radio" name="q-type" value="Объёмные буквы" checked><span><i class="mini g-face" aria-hidden="true">Б</i>Объёмные буквы</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Контражур"><span><i class="mini g-halo" aria-hidden="true">Б</i>С контражуром</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Световой короб"><span><i class="mini g-box" aria-hidden="true">Б</i>Световой короб</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Неон"><span><i class="mini g-neon" aria-hidden="true">Б</i>Неон</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Не знаю"><span><i class="mini" aria-hidden="true" style="color:var(--mute)">?</i>Подскажите</span></label>
+                </div></div>
+              <div class="field col-6"><span class="lbl">Когда нужна</span>
+                <div class="choices"><label class="choice"><input type="radio" name="q-when" value="Ещё вчера"><span>Ещё вчера</span></label><label class="choice"><input type="radio" name="q-when" value="Через 1 неделю"><span>Через неделю</span></label><label class="choice"><input type="radio" name="q-when" value="Через 2–3 недели" checked><span>Через 2–3 недели</span></label><label class="choice"><input type="radio" name="q-when" value="Через 2–3 месяца"><span>Через 2–3 месяца</span></label></div></div>
+              <div class="field col-6"><span class="lbl">Монтаж нашими специалистами</span>
+                <div class="choices"><label class="choice"><input type="radio" name="q-mount" value="Нужен" checked><span>Нужен</span></label><label class="choice"><input type="radio" name="q-mount" value="Не нужен"><span>Не нужен</span></label></div></div>
+            </div>
+          </fieldset>
+          <div class="divider"></div>
+          <div class="fgrid">
+            <div class="field col-6"><span class="lbl">Куда прислать расчёт</span>
+              <div class="choices"><label class="choice"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label><label class="choice"><input type="radio" name="channel" value="Viber"><span>Viber</span></label><label class="choice"><input type="radio" name="channel" value="Звонок"><span>Позвонить</span></label></div></div>
+            <div class="field col-3"><label for="c-name">Имя <span class="opt">необязательно</span></label><input id="c-name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></div>
+            <div class="field col-3 phone-field"><label for="c-phone">Телефон</label><input id="c-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+375 (__) ___-__-__" required><span class="err" aria-live="polite"></span></div>
+            <div class="col-6"><label class="consent"><input type="checkbox" name="consent" checked> Согласен на обработку персональных данных по <a href="/politika/">политике конфиденциальности</a>.</label></div>
+          </div>
+          <div class="submit-row"><button class="btn btn-lit" type="submit">Получить расчёт</button><p class="discount">Дизайн-макет <b>бесплатно</b> при заказе вывески. Срок и цену фиксируем в договоре.</p></div>
+        </form>
+        <div class="done" id="done" hidden aria-live="polite">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32" fill="none" stroke="url(#um-ring)" stroke-width="2.5" stroke-linecap="round"/><path d="M24 37 l8 8 l16 -18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Заявка у менеджера</h3><p class="lede" id="done-text"></p><pre id="done-sum"></pre><div><button class="btn" type="button" id="again">Отправить ещё одну</button></div>
+        </div>
+      </div>
+      <aside class="aside">
+        <div class="next"><p class="eyebrow">Что будет дальше</p><ol>
+          <li><div><b>Менеджер проверит данные</b><span>Уточнит место монтажа и, если нужно, попросит фото фасада.</span></div></li>
+          <li><div><b>Пришлёт расчёт</b><span>Цену и срок изготовления — в выбранный мессенджер или звонком.</span></div></li>
+          <li><div><b>Нарисуем макет бесплатно</b><span>Покажем вывеску на вашем фасаде до оплаты.</span></div></li></ol></div>
+        <div class="contact"><p class="eyebrow">Отдел наружной рекламы</p>
+          <div class="num"><a href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a><button class="copy" type="button" data-copy="{{ site.phone1_href }}">Копировать</button></div>
+          <div class="num"><a href="tel:{{ site.phone2_href }}">{{ site.phone2 }}</a><button class="copy" type="button" data-copy="{{ site.phone2_href }}">Копировать</button></div>
+          <p class="alt">{{ site.email }} · <a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a></p></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{{ faqSection("Вопросы о цене", cenyFaq) }}

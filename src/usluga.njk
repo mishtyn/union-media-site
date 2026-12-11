@@ -1,0 +1,114 @@
+---
+pagination:
+  data: collections.services
+  size: 1
+  alias: svc
+permalink: "/uslugi/{{ svc.data.slug or svc.fileSlug }}/"
+layout: base.njk
+eleventyComputed:
+  title: "{{ svc.data.title }} в Минске — Union Media"
+---
+{% from "visuals.njk" import serviceVisual -%}
+{% from "work-card.njk" import workCard -%}
+{% from "quick-form.njk" import quickForm -%}
+{% from "faq-list.njk" import faqSection -%}
+{% set s = svc.data -%}
+{% set svcSlug = s.slug or svc.fileSlug -%}
+{% set svcPrices = collections.prices | byGroup(s.price_group) if s.price_group else [] -%}
+{% set svcWorks = collections.works | byType(s.work_type) if s.work_type else [] -%}
+{% set svcFaq = collections.faq | byPlace(svcSlug) -%}
+{% set relServices = collections.services | bySlugList(s.related) -%}
+  <section class="phero" style="--c: {{ s.color or 'var(--amber)' }}">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Главная</a></li><li><a href="/uslugi/">Услуги</a></li><li aria-current="page">{{ s.title }}</li></ol>
+      <div class="phero-grid">
+        <div>
+          <p class="eyebrow" style="margin-top:28px">{{ s.eyebrow or ('Вывески и конструкции' if s.group == 'signs' else 'Сервис') }}</p>
+          <h1>{{ s.h1 or s.title }}</h1>
+          <p class="lede">{{ (s.lede or s.short) | safe }}</p>
+          <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать по размерам</a><a class="btn" href="/ceny/?tab=file#raschet">У меня есть макет</a></div>
+          <div class="facts-strip">
+            {%- if s.facts and s.facts.length %}
+              {%- for f in s.facts %}
+              <div><b>{{ f.value }}{% if f.unit %} <small style="font-family:var(--f-mono);font-weight:400;color:var(--mute)">{{ f.unit }}</small>{% endif %}</b><span>{{ f.label }}</span></div>
+              {%- endfor %}
+            {%- else %}
+              <div><b>{{ s.price_from }}</b><span>ориентир</span></div>
+              <div><b>от 2 дней</b><span>изготовление</span></div>
+              <div><b>1 день</b><span>монтаж</span></div>
+              <div><b>24 мес</b><span>гарантия</span></div>
+            {%- endif %}
+          </div>
+        </div>
+        <div class="phero-vis rv" data-mode="night">{{ serviceVisual(s.visual, true) }}<span class="when">ночью · 22:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  {%- if s.variants and s.variants.length %}
+  <section style="--c: {{ s.color or 'var(--amber)' }}">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Варианты</p><h2>{{ s.variants_title or 'Варианты исполнения' }}</h2>{% if s.variants_lede %}<p class="lede">{{ s.variants_lede }}</p>{% endif %}</div>
+      <div class="variants rv">
+        {%- for v in s.variants %}
+        <article class="variant"{% if v.color %} style="--c: {{ v.color }}"{% endif %}><div class="prod-vis" style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line)">{{ serviceVisual(v.visual) }}</div><h3>{{ v.title }}</h3><p>{{ v.text }}</p>{% if v.for %}<span class="for">{{ v.for }}</span>{% endif %}</article>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if svcPrices and svcPrices.length %}
+  <section class="prices-sec tight">
+    <div class="wrap">
+      <div class="sec-head row"><div><p class="eyebrow">Цены</p><h2>Ориентиры: {{ s.title | lower }}</h2><p class="lede">Цены «от» за типовой комплект. Точную смету менеджер считает по размерам и месту монтажа.</p></div><a class="btn" href="/ceny/">Все цены</a></div>
+      <div class="price-card rv"><table class="ptable"><thead><tr><th>Конструкция</th><th>Размер / особенность</th><th>Цена</th><th>Срок</th></tr></thead><tbody>
+        {%- for p in svcPrices %}
+        <tr><td>{{ p.data.title }}</td><td class="size">{{ p.data.size }}</td><td class="price"><b>{{ p.data.price }}</b> BYN</td><td class="days">{{ p.data.days }}</td></tr>
+        {%- endfor %}
+      </tbody></table></div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if (s.price_factors and s.price_factors.length) or (s.use_cases and s.use_cases.length) %}
+  <section class="tight" style="--c: var(--cyan)">
+    <div class="wrap cols2">
+      {%- if s.price_factors and s.price_factors.length %}
+      <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Что влияет на цену</p><h2 style="font-size:1.5rem">Из чего складывается смета</h2></div>
+        <ul class="list">{% for item in s.price_factors %}<li><div><b>{{ item.title }}</b> {{ item.text }}</div></li>{% endfor %}</ul></div>
+      {%- endif %}
+      {%- if s.use_cases and s.use_cases.length %}
+      <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Где используют</p><h2 style="font-size:1.5rem">Кому подходит</h2></div>
+        <ul class="list plain">{% for item in s.use_cases %}<li><div><b>{{ item.title }}</b> {{ item.text }}</div></li>{% endfor %}</ul></div>
+      {%- endif %}
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if svcWorks and svcWorks.length %}
+  <section class="works-sec">
+    <div class="wrap">
+      <div class="sec-head row"><div><p class="eyebrow">Работы</p><h2>Примеры: {{ s.title | lower }}</h2></div><a class="btn" href="/raboty/#{{ s.work_type }}">Все работы</a></div>
+      <div class="works rv">
+        {%- for w in svcWorks.slice(0, 3) %}
+        {{ workCard(w) }}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+{{ faqSection("Вопросы: " + (s.title | lower), svcFaq) }}
+
+  {%- if relServices and relServices.length %}
+  <section class="related tight">
+    <div class="wrap"><div class="sec-head"><p class="eyebrow">Смотрите также</p><h2 style="font-size:1.5rem">Рядом с этой услугой</h2></div><div class="rel-grid">
+      {%- for r in relServices %}
+      <a class="rel" href="/uslugi/{{ r.data.slug or r.fileSlug }}/"><b>{{ r.data.title }}</b><span>{{ r.data.short }}</span></a>
+      {%- endfor %}
+    </div></div>
+  </section>
+  {%- endif %}
+
+{{ quickForm(svcSlug, site) }}

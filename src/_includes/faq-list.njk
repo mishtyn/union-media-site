@@ -1,0 +1,14 @@
+{% macro faqSection(heading, items) -%}
+{% if items and items.length %}
+<section class="faq-sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head"><p class="eyebrow">Вопросы</p><h2>{{ heading }}</h2></div>
+    <div class="faq">
+      {%- for q in items %}
+      <details{% if loop.first %} open{% endif %}><summary>{{ q.data.question }}</summary><p>{{ q.data.answer | safe }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{%- endmacro %}

@@ -1,0 +1,132 @@
+---
+layout: base.njk
+title: Union Media — вывески под ключ в Минске
+---
+{% from "work-card.njk" import workCard -%}
+{% from "quick-form.njk" import quickForm -%}
+{% from "faq-list.njk" import faqSection -%}
+{% set homeWorks = collections.works | featured -%}
+{% set homeFaq = collections.faq | byPlace("home") -%}
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">{{ home.eyebrow }}</p>
+        <h1 style="margin-top:22px"><span class="tube flicker">{{ home.hero_lit }}</span><span class="unlit">{{ home.hero_unlit }}</span></h1>
+        <p class="hero-sub">{{ home.hero_sub | safe }}</p>
+        <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="btn" href="/uslugi/">Смотреть услуги</a></div>
+      </div>
+      <ul class="facts" aria-label="Что входит">
+        {%- for f in home.facts %}
+        <li{% if f.free %} class="free"{% endif %}><b>{{ f.title }}</b><span>{{ f.text }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="clients" aria-label="Клиенты">
+    <div class="wrap"><span class="eyebrow">Работали с</span>
+      <div class="marquee"><div class="marquee-track">
+        <ul>{% for c in home.clients %}<li>{{ c }}</li>{% endfor %}</ul>
+        <ul aria-hidden="true">{% for c in home.clients %}<li>{{ c }}</li>{% endfor %}</ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="products" data-mode="night">
+    <div class="wrap">
+      <div class="sec-head row">
+        <div><p class="eyebrow">Что делаем</p><h2>{{ home.products_title }}</h2><p class="lede">{{ home.products_lede }}</p></div>
+        <div class="daynight" role="group" aria-label="Время суток"><span class="knob" aria-hidden="true"></span><button type="button" data-mode="night" aria-pressed="true">☾ Ночь</button><button type="button" data-mode="day" aria-pressed="false">☀ День</button></div>
+      </div>
+      <div class="products rv">
+        {%- for p in home.products %}
+        <a class="prod" href="{{ p.url }}" style="--pc: {{ p.color }}"><div class="prod-vis"><span class="glyph {{ p.glyph }}" aria-hidden="true">Б</span><span class="when"></span></div><div class="prod-body"><h3>{{ p.title }}</h3><p>{{ p.text }}</p><span class="tag">{{ p.tag }}</span><span class="more arrow">Подробнее</span></div></a>
+        {%- endfor %}
+      </div>
+      <div class="also"><p class="eyebrow">Ещё делаем</p><ul>
+        {%- for s in collections.services %}
+          {%- if s.data.order >= 5 %}
+          <li><a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ s.data.title }}</a></li>
+          {%- endif %}
+        {%- endfor %}
+        <li><a href="/uslugi/"><b>Все услуги →</b></a></li>
+      </ul></div>
+    </div>
+  </section>
+
+<section class="why-sec" id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Почему мы</p>
+      <h2>Одна команда от идеи до вывески на фасаде</h2>
+      <p class="lede">Не нужно искать дизайнера, согласователя, цех и монтажников по отдельности. Всё это одна компания и один менеджер.</p>
+    </div>
+    <ul class="why rv" style="margin:0;padding:0">
+      <li><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>Под задачу бизнеса</h3><p>Делаем вывески, которые заметны с дороги и приводят людей в точку, а не просто «висят».</p></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h5a2 2 0 1 0 0-4h0a2 2 0 0 0-2 2v13h13V9h-2a2 2 0 1 1 0-4"/></svg></div><h3>Полный цикл под ключ</h3><p>Макет, паспортизация, производство, монтаж и сервис. Без субподрядчиков.</p></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM13 6l3 3"/></svg></div><h3>Бесплатный дизайн</h3><p>При заказе вывески макет и визуализация на вашем фасаде бесплатно. Несколько вариантов на выбор.</p></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Своё производство</h3><p>Контроль качества на каждом этапе. Немецкие материалы для световых вывесок на солнечной стороне.</p></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1"/><rect x="17" y="13" width="4" height="6" rx="1"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></div><h3>Гарантия 24 месяца</h3><p>На все работы. Обслуживаем и после гарантии, в том числе вывески не нашего производства.</p></li>
+    </ul>
+    <div class="numbers rv">
+      <div><b>от 2<small>дней</small></b><span>изготовление вывески</span></div>
+      <div><b>1<small>день</small></b><span>монтаж на объекте</span></div>
+      <div><b>24<small>мес</small></b><span>гарантия на работы</span></div>
+      <div><b>0<small>BYN</small></b><span>дизайн-макет при заказе</span></div>
+    </div>
+  </div>
+</section>
+
+{% include "process.njk" %}
+
+  <section class="sun" aria-labelledby="sun-h">
+    <div class="wrap sun-grid">
+      <div class="sun-vis rv" role="img" aria-label="Световой короб на светлом фасаде, солнце проходит по фасаду в течение дня"><span class="daybox">ОТКРЫТО</span><span class="label">Южный фасад · прямое солнце</span></div>
+      <div>
+        <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Материалы</p><h2 id="sun-h">Вывеска, которую можно вешать на солнечную сторону</h2><p class="lede">Световые вывески собираем из немецких материалов. Они рассчитаны на прямое солнце, поэтому подходят для южных фасадов и витрин без навеса.</p></div>
+        <dl class="spec">
+          <div><dt>Пластик и плёнки</dt><dd>Немецкие производители <span class="todo">[уточнить марки]</span></dd></div>
+          <div><dt>Подсветка</dt><dd>Светодиодные модули <span class="todo">[уточнить]</span></dd></div>
+          <div><dt>Гарантия</dt><dd>24 месяца на все работы</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="works-sec">
+    <div class="wrap">
+      <div class="sec-head row"><div><p class="eyebrow">Работы</p><h2>Что уже висит на фасадах и в ТЦ</h2></div><a class="btn" href="/raboty/">Все работы</a></div>
+      <div class="filters" role="group" aria-label="Фильтр по типу"><button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
+<button class="chip" type="button" data-f="letters" aria-pressed="false" style="--fc: var(--amber)">Объёмные буквы</button>
+<button class="chip" type="button" data-f="box" aria-pressed="false" style="--fc: var(--pink)">Световые короба</button>
+<button class="chip" type="button" data-f="neon" aria-pressed="false" style="--fc: var(--violet)">Неон</button>
+<button class="chip" type="button" data-f="nav" aria-pressed="false" style="--fc: var(--cyan)">Навигация и таблички</button>
+<button class="chip" type="button" data-f="other" aria-pressed="false" style="--fc: #ffb547">Крышные и пилоны</button></div>
+      <div class="works rv">
+        {%- for w in homeWorks %}
+        {{ workCard(w) }}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+{% include "letters.njk" %}
+
+  <section id="about" class="tight" style="--c: var(--violet)">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head" style="margin-bottom:24px"><p class="eyebrow">О компании</p><h2>{{ home.about_title }}</h2></div>
+        <p class="lede">{{ home.about_text | safe }}</p>
+        <div class="hero-cta" style="margin-top:28px"><a class="btn" href="/kontakty/">Контакты и цех</a><a class="btn" href="/raboty/">Портфолио</a></div>
+      </div>
+      <div class="gallery">
+        <div class="shot"><div class="scene f-steel">Фото цеха<br>фрезер · лазер</div></div>
+        <div class="shot"><div class="scene f-dark">Сборка букв<br>электрика</div></div>
+        <div class="shot"><div class="scene f-plaster">Монтаж<br>автовышка</div></div>
+        <div class="shot"><div class="scene f-glass">Команда<br>менеджер · дизайнер</div></div>
+      </div>
+    </div>
+  </section>
+
+{{ quickForm("home", site) }}
+{{ faqSection("Коротко о главном", homeFaq) }}

@@ -1,0 +1,47 @@
+---
+layout: base.njk
+title: Работы — Union Media
+permalink: /raboty/
+---
+{% from "work-card.njk" import workCard -%}
+  <section class="phero" style="--c: var(--cyan)">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Работы</li></ol>
+      <div class="phero-grid">
+        <div>
+          <p class="eyebrow" style="margin-top:28px">Портфолио</p>
+          <h1>Что уже висит на фасадах и в ТЦ Минска</h1>
+          <p class="lede">У каждой работы подпись: клиент, тип изделия, место. <em>Фильтруйте по виду вывески или по своей сфере, чтобы увидеть похожие задачи.</em></p>
+          <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Хочу так же</a><a class="btn" href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a></div>
+        </div>
+        <div class="facts-strip" style="margin-top:0">
+          <div><b><span class="todo">[N]</span>+</b><span>вывесок с 20<span class="todo">[XX]</span></span></div><div><b>Минск</b><span>и область</span></div><div><b>ТЦ · ритейл</b><span>основные сегменты</span></div><div><b>24 мес</b><span>гарантия</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="works-sec tight" id="works">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Фильтр по типу"><span class="eyebrow" style="align-self:center;margin-right:8px">Тип</span><button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
+<button class="chip" type="button" data-f="letters" aria-pressed="false" style="--fc: var(--amber)">Объёмные буквы</button>
+<button class="chip" type="button" data-f="box" aria-pressed="false" style="--fc: var(--pink)">Световые короба</button>
+<button class="chip" type="button" data-f="neon" aria-pressed="false" style="--fc: var(--violet)">Неон</button>
+<button class="chip" type="button" data-f="nav" aria-pressed="false" style="--fc: var(--cyan)">Навигация и таблички</button>
+<button class="chip" type="button" data-f="other" aria-pressed="false" style="--fc: #ffb547">Крышные и пилоны</button></div>
+      <div class="filters" role="group" aria-label="Фильтр по сфере" style="margin-top:-16px"><span class="eyebrow" style="align-self:center;margin-right:8px">Сфера</span><button class="chip" type="button" data-f="retail" aria-pressed="false">Магазины</button><button class="chip" type="button" data-f="mall" aria-pressed="false">Торговые центры</button><button class="chip" type="button" data-f="beauty" aria-pressed="false">Салоны</button><button class="chip" type="button" data-f="horeca" aria-pressed="false">Кафе и рестораны</button><button class="chip" type="button" data-f="med" aria-pressed="false">Медицина</button><button class="chip" type="button" data-f="office" aria-pressed="false">Офисы и БЦ</button><button class="chip" type="button" data-f="fun" aria-pressed="false">Развлечения</button></div>
+      <div class="works">
+        {%- for w in collections.works %}
+        {{ workCard(w) }}
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+
+{% include "letters.njk" %}
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>Сделаем вывеску, которую не стыдно показать в портфолио</h2><p>Пришлите фото фасада. Нарисуем макет бесплатно и покажем, как вывеска встанет на ваше здание.</p></div>
+    <div class="acts"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="top-phone" href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a></div>
+  </div>
+</section>

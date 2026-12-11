@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Union Media — вывески под ключ в Минске</title>
+<meta name="description" content="Вывески, объёмные буквы, световые короба и неон под ключ: бесплатный макет, согласование в госорганах, своё производство и монтаж. Минск и область.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Marck+Script&display=swap">
+<style>
+/* Layout: one dark street at night on a 1160px column. Light is the accent: each kind of sign
+   has its own tube colour (amber, cyan, pink, violet), the brand gradient ties them together.
+   Single deliberate dark theme. */
+:root {
+  --ink: #0b0d10;        /* page, night facade */
+  --panel: #12151a;      /* raised surfaces */
+  --line: #22262d;       /* hairlines */
+  --mute: #8b919b;       /* secondary text */
+  --fg: #eceef1;         /* primary text */
+  --neon: #ffffff;       /* lit tube */
+  --glow: rgba(255,255,255,.55);
+
+  --amber: #ffb547;      /* face-lit letters, sun, discount */
+  --pink: #ff4f9a;       /* neon, selections */
+  --violet: #8f6bff;     /* brand gradient end */
+  --cyan: #3ee6ec;       /* halo / contre-jour */
+  --danger: #ff7b72;
+  --grad: linear-gradient(90deg, var(--amber), var(--pink) 52%, var(--violet));
+
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+
+  --s-xs: .8125rem; --s-sm: .9375rem; --s-md: 1.0625rem; --s-lg: 1.375rem;
+  --s-xl: clamp(1.75rem, 3.4vw, 2.75rem); --s-hero: clamp(2.6rem, 7.4vw, 6rem);
+  --r: 14px;
+  --ease: cubic-bezier(.3, .7, .2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--ink); color: var(--fg);
+  font: 400 var(--s-md)/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 3px; border-radius: 6px; }
+.wrap {
+  max-width: 1160px; margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+section { --c: var(--neon); padding-block: clamp(64px, 9vw, 120px); border-top: 1px solid var(--line); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 500; text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h2 { font-size: var(--s-xl); line-height: 1.15; }
+h3 { font-size: var(--s-lg); line-height: 1.25; }
+p { margin: 0; }
+.eyebrow { font: 500 var(--s-xs)/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.sec-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.sec-head .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c), 0 0 22px var(--c); }
+.lede { color: var(--mute); max-width: 58ch; font-size: var(--s-md); }
+.sec-head { display: grid; gap: 16px; margin-bottom: clamp(36px, 5vw, 56px); max-width: 760px; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 600 var(--s-sm)/1 var(--f-body); text-decoration: none; cursor: pointer;
+  padding: 16px 24px; border-radius: 999px; border: 1px solid var(--line);
+  background: transparent; color: var(--fg); transition: box-shadow .3s, background .3s, border-color .3s, transform .2s;
+}
+.btn:hover { border-color: #3a3f48; }
+.btn:active { transform: scale(.98); }
+.btn-lit {
+  background: var(--neon); color: var(--ink); border-color: var(--neon);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.15), 0 0 28px rgba(255,255,255,.22);
+}
+.btn-lit:hover { border-color: var(--neon); box-shadow: 0 0 0 1px rgba(255,255,255,.3), -14px 0 36px rgba(255,181,71,.45), 0 0 36px rgba(255,79,154,.45), 14px 0 36px rgba(143,107,255,.45); }
+
+/* header */
+header.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: rgba(11,13,16,.82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+header.top::after { /* page scroll progress */
+  content: ""; position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%;
+  background: var(--grad); transform-origin: left; transform: scaleX(var(--p, 0));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--ink); }
+.top .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand svg { width: 40px; height: 40px; filter: drop-shadow(0 0 6px rgba(255,79,154,.45)); }
+.brand b { font: 500 15px/1 var(--f-display); letter-spacing: .02em; }
+.brand small { display: block; font: 400 10px/1 var(--f-mono); letter-spacing: .16em; color: var(--mute); margin-top: 5px; text-transform: uppercase; }
+nav.menu { display: flex; gap: 24px; margin-left: auto; }
+nav.menu a { color: var(--mute); text-decoration: none; font-size: var(--s-sm); transition: color .2s; }
+nav.menu a:hover, nav.menu a.here { color: var(--fg); }
+.top-phone { font: 500 var(--s-sm)/1 var(--f-mono); text-decoration: none; white-space: nowrap; }
+.top .btn { padding: 12px 18px; }
+@media (max-width: 980px) { nav.menu { display: none; } .top-phone { margin-left: auto; } }
+@media (max-width: 560px) { .top .btn { display: none; } .brand small { display: none; } }
+
+/* hero */
+.hero { border-top: 0; padding-block: clamp(56px, 10vw, 128px) clamp(56px, 8vw, 96px); position: relative; overflow: hidden; }
+.hero::before { /* coloured street light, slow drift */
+  content: ""; position: absolute; inset: -20% -10% auto; height: 120%; pointer-events: none; filter: blur(20px);
+  background:
+    radial-gradient(28% 34% at 22% 30%, rgba(255,79,154,.16), transparent 70%),
+    radial-gradient(26% 32% at 62% 18%, rgba(143,107,255,.16), transparent 70%),
+    radial-gradient(24% 30% at 84% 62%, rgba(255,181,71,.12), transparent 70%);
+  animation: drift 22s ease-in-out infinite alternate;
+}
+@keyframes drift { to { transform: translate3d(4%, 3%, 0) scale(1.08); } }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: end; position: relative; z-index: 1; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+.hero h1 { font-size: var(--s-hero); line-height: 1.02; font-weight: 500; letter-spacing: -.025em; }
+.hero h1 span { display: block; }
+.tube {
+  color: transparent; -webkit-text-stroke: 1.6px #fff;
+  text-shadow: 0 0 5px rgba(255,255,255,.7), 0 0 20px rgba(255,79,154,.6), 0 0 56px rgba(143,107,255,.4);
+}
+.unlit { color: transparent; -webkit-text-stroke: 1.2px #3a3f47; }
+@supports not (-webkit-text-stroke: 1px #fff) { .tube { color: var(--neon); } .unlit { color: #3a3f47; } }
+.tube.flicker { animation: on 1.6s steps(1, end) .3s both; }
+@keyframes on {
+  0% { opacity: .15; } 8% { opacity: 1; } 12% { opacity: .2; } 20% { opacity: 1; } 24% { opacity: .35; } 30%, 100% { opacity: 1; }
+}
+.hero-sub { margin-top: 32px; font-size: var(--s-lg); line-height: 1.45; max-width: 30ch; color: var(--fg); }
+.hero-sub em { font-style: normal; color: var(--mute); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--line); }
+.facts li { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.facts b { font-weight: 500; }
+.facts span { font: 400 var(--s-xs)/1.3 var(--f-mono); color: var(--mute); text-align: right; letter-spacing: .04em; }
+.facts .free span { color: var(--amber); }
+
+/* clients marquee */
+.clients { padding-block: 26px; }
+.clients .wrap { display: flex; align-items: center; gap: 28px; }
+.clients .eyebrow { flex: none; }
+.marquee { overflow: hidden; flex: 1; min-width: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 34s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee ul { list-style: none; display: flex; gap: 48px; margin: 0; padding: 0 24px; }
+.marquee li { font: 500 var(--s-sm)/1 var(--f-display); color: #a9aeb6; letter-spacing: .02em; white-space: nowrap; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (max-width: 560px) { .clients .wrap { flex-direction: column; align-items: flex-start; gap: 14px; } .marquee { width: 100%; } }
+
+/* glyph styles — one per kind of light */
+.glyph { font: 700 96px/1 var(--f-display); position: relative; transition: color .7s, text-shadow .7s, box-shadow .7s, background .7s, -webkit-text-stroke-color .7s; }
+.g-face { color: #fff3da; text-shadow: 0 0 8px rgba(255,205,130,.95), 0 0 30px rgba(255,181,71,.6), 0 0 70px rgba(255,181,71,.28); }
+.g-halo { color: #0b0d10; text-shadow: 0 0 2px #eaffff, 0 0 14px rgba(62,230,236,.9), 0 0 40px rgba(62,230,236,.45); }
+.g-box { background: linear-gradient(#fffdf7, #f1eee6); color: #d41d68; padding: 14px 30px; border-radius: 6px; box-shadow: 0 0 30px rgba(255,250,235,.38), 0 0 90px rgba(255,79,154,.18); font-size: 72px; }
+.g-neon { color: transparent; -webkit-text-stroke: 2px #ffe0f0; font-weight: 300; text-shadow: 0 0 6px #ff8cc6, 0 0 20px rgba(255,79,154,.85), 0 0 50px rgba(255,79,154,.45); }
+
+/* products */
+#products { --c: var(--amber); }
+.prod-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: clamp(36px, 5vw, 56px); }
+.prod-head .sec-head { margin-bottom: 0; }
+.daynight { display: inline-flex; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); position: relative; }
+.daynight button { position: relative; z-index: 1; font: 500 var(--s-sm)/1 var(--f-body); color: var(--mute); background: transparent; border: 0; border-radius: 999px; padding: 11px 18px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; transition: color .3s; }
+.daynight button[aria-pressed="true"] { color: var(--ink); }
+.daynight .knob { position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--neon); box-shadow: 0 0 18px rgba(255,255,255,.3); transition: transform .45s var(--ease), background .45s; }
+[data-mode="day"] .daynight .knob { transform: translateX(100%); background: var(--amber); box-shadow: 0 0 18px rgba(255,181,71,.5); }
+.products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 980px) { .products { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .products { grid-template-columns: 1fr; } }
+.prod { --pc: var(--amber); background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; transition: border-color .3s, box-shadow .3s, transform .3s var(--ease); }
+.prod:hover { border-color: color-mix(in srgb, var(--pc) 45%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--pc) 20%, transparent), 0 18px 50px -20px color-mix(in srgb, var(--pc) 45%, transparent); transform: translateY(-3px); }
+.prod-vis {
+  position: relative; aspect-ratio: 4 / 3; max-width: 100%; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 110%, #1b1f26, #0d0f13 70%);
+  border-bottom: 1px solid var(--line);
+}
+.prod-vis::before { /* daylight layer */
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .7s;
+  background: radial-gradient(80% 70% at 70% 0%, rgba(255,236,200,.6), transparent 60%), linear-gradient(180deg, #d3d6da, #b4b8bd);
+}
+[data-mode="day"] .prod-vis::before { opacity: 1; }
+/* real photos: put <img class="night"> and <img class="day"> inside .prod-vis — the toggle swaps them */
+.prod-vis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s; z-index: 1; }
+[data-mode="night"] .prod-vis img.day, [data-mode="day"] .prod-vis img.night { opacity: 0; }
+.prod-vis:has(img) .glyph { display: none; }
+[data-mode="day"] .prod-vis .g-face { color: var(--amber); text-shadow: 0 3px 0 rgba(120,70,10,.35), 0 8px 14px rgba(0,0,0,.18); }
+[data-mode="day"] .prod-vis .g-halo { color: #15171b; text-shadow: 0 6px 10px rgba(0,0,0,.28); }
+[data-mode="day"] .prod-vis .g-box { box-shadow: 0 12px 26px rgba(0,0,0,.25); }
+[data-mode="day"] .prod-vis .g-neon { -webkit-text-stroke-color: rgba(255,255,255,.95); text-shadow: 0 3px 5px rgba(0,0,0,.25); }
+.prod-vis .when { position: absolute; left: 12px; bottom: 10px; z-index: 2; font: 500 10px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--mute); transition: color .7s; }
+[data-mode="day"] .prod-vis .when { color: #4b5058; }
+.prod-body { padding: 22px 22px 24px; display: grid; gap: 10px; flex: 1; align-content: start; }
+.prod-body h3 { font-size: 1.05rem; }
+.prod-body p { color: var(--mute); font-size: var(--s-sm); }
+.prod-body .tag { font: 400 var(--s-xs)/1.4 var(--f-mono); color: var(--pc); margin-top: auto; padding-top: 6px; }
+.also { margin-top: 40px; display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding-top: 28px; border-top: 1px dashed var(--line); }
+@media (max-width: 700px) { .also { grid-template-columns: 1fr; gap: 14px; } }
+.also ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.also li { border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; font-size: var(--s-sm); color: #c4c8cf; transition: border-color .25s, color .25s; }
+.also li:hover { border-color: #3a3f48; color: var(--fg); }
+
+/* process */
+#process { --c: var(--pink); }
+.track { height: 2px; background: var(--line); margin-bottom: -1px; position: relative; z-index: 1; overflow: hidden; }
+.track i { position: absolute; inset: 0; background: var(--grad); transform-origin: left; transform: scaleX(var(--p, 0)); box-shadow: 0 0 12px rgba(255,79,154,.6); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+@media (max-width: 860px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
+.steps li { padding: 28px 26px 32px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; gap: 12px; align-content: start; transition: background .6s; }
+.steps li:nth-child(1) { --sc: var(--amber); } .steps li:nth-child(2) { --sc: #ff8a6e; } .steps li:nth-child(3) { --sc: var(--pink); }
+.steps li:nth-child(4) { --sc: #c95cff; } .steps li:nth-child(5) { --sc: var(--violet); } .steps li:nth-child(6) { --sc: var(--cyan); }
+.steps .n { justify-self: start; font: 500 var(--s-xs)/1 var(--f-mono); color: var(--mute); letter-spacing: .1em; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; transition: color .5s, border-color .5s, box-shadow .5s; }
+.steps li.lit .n { color: var(--sc); border-color: var(--sc); box-shadow: 0 0 14px color-mix(in srgb, var(--sc) 45%, transparent); }
+.steps li.lit { background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--sc) 7%, transparent), transparent 60%); }
+.steps h3 { font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.steps p { color: var(--mute); font-size: var(--s-sm); }
+.free-tag { font: 500 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: 6px; color: var(--ink); background: var(--grad); }
+
+/* materials band */
+.sun { --c: var(--amber); background: linear-gradient(180deg, #0e1014, #0b0d10); }
+.sun-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+@media (max-width: 860px) { .sun-grid { grid-template-columns: 1fr; } }
+.sun-vis {
+  aspect-ratio: 16 / 10; max-width: 100%; border-radius: var(--r); position: relative; overflow: hidden; border: 1px solid var(--line);
+  background: linear-gradient(180deg, #8f9194, #64676a 60%, #47494c);
+  display: grid; place-items: center;
+}
+.sun-vis::before { /* facade panels */
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 79px, rgba(0,0,0,.18) 79px 80px), repeating-linear-gradient(0deg, transparent 0 59px, rgba(0,0,0,.12) 59px 60px);
+}
+.sun-vis::after { /* the sun crossing the facade during the day */
+  content: ""; position: absolute; width: 70%; aspect-ratio: 1; top: -45%; left: -20%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255,214,120,.75), rgba(255,181,71,.25) 45%, transparent);
+  mix-blend-mode: screen; animation: sunpath 14s ease-in-out infinite alternate;
+}
+@keyframes sunpath { from { transform: translate(0, 10%); } 50% { transform: translate(60%, -8%); } to { transform: translate(120%, 10%); } }
+.sun-vis .daybox {
+  position: relative; z-index: 1; font: 700 clamp(22px, 3.4vw, 38px)/1 var(--f-display); letter-spacing: .04em;
+  background: #fff; color: #d41d68; padding: 18px 28px; border-radius: 4px; box-shadow: 0 18px 40px rgba(0,0,0,.35);
+}
+.sun-vis .label { position: absolute; z-index: 1; left: 14px; bottom: 12px; font: 500 11px/1 var(--f-mono); color: rgba(255,255,255,.9); letter-spacing: .08em; text-transform: uppercase; }
+.sun dl { display: grid; gap: 0; margin: 28px 0 0; border-top: 1px solid var(--line); }
+.sun dl div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+@media (max-width: 480px) { .sun dl div { grid-template-columns: 1fr; gap: 4px; } }
+.sun dt { font: 400 var(--s-xs)/1.6 var(--f-mono); color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+.sun dd { margin: 0; font-size: var(--s-sm); }
+
+/* works */
+#works { --c: var(--cyan); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.chip {
+  --fc: var(--neon);
+  font: 500 var(--s-sm)/1 var(--f-body); padding: 10px 16px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: transparent; color: var(--mute); transition: color .25s, background .25s, border-color .25s, box-shadow .25s;
+}
+.chip:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fc) 40%, var(--line)); }
+.chip[aria-pressed="true"] { color: var(--ink); background: var(--fc); border-color: var(--fc); box-shadow: 0 0 18px color-mix(in srgb, var(--fc) 45%, transparent); }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .works { grid-template-columns: 1fr; } }
+.work { display: grid; gap: 14px; margin: 0; transition: opacity .25s, transform .25s var(--ease); }
+.work.out { opacity: 0; transform: scale(.96); }
+.shot { aspect-ratio: 4 / 3; max-width: 100%; border-radius: var(--r); overflow: hidden; position: relative; border: 1px solid var(--line); }
+.shot .scene, .shot img { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .8s var(--ease); }
+.shot .scene { display: grid; place-items: center; }
+.shot img { object-fit: cover; }
+.work:hover .scene, .work:hover .shot img { transform: scale(1.045); }
+.shot .ph { position: absolute; z-index: 1; right: 10px; top: 10px; font: 500 10px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); background: rgba(0,0,0,.45); padding: 5px 7px; border-radius: 5px; }
+.work figcaption { display: grid; gap: 4px; }
+.work figcaption b { font-weight: 600; }
+.work figcaption span { font: 400 var(--s-xs)/1.5 var(--f-mono); color: var(--mute); }
+.work figcaption span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--wc); box-shadow: 0 0 8px var(--wc); }
+.work[data-t="letters"] { --wc: var(--amber); } .work[data-t="box"] { --wc: var(--pink); } .work[data-t="neon"] { --wc: var(--violet); } .work[data-t="nav"] { --wc: var(--cyan); }
+/* placeholder facades */
+.f-plaster { background: radial-gradient(90% 70% at 50% 40%, #2a2d33, #121418); }
+.f-brick { background-color: #1c1412; background-image: linear-gradient(#0e0a09 2px, transparent 2px), linear-gradient(90deg, #0e0a09 2px, transparent 2px); background-size: 52px 22px, 52px 44px; }
+.f-dark { background: radial-gradient(70% 60% at 50% 50%, #191c22, #07080a); }
+.f-mall { background: linear-gradient(180deg, #e9e7e2, #cfccc5); }
+.f-wood { background: repeating-linear-gradient(90deg, #2b2119 0 34px, #261d16 34px 36px); }
+.f-steel { background: linear-gradient(180deg, #1a1d22, #101216); }
+.s-box { font: 700 clamp(18px, 2.4vw, 26px)/1 var(--f-display); letter-spacing: .06em; padding: 16px 22px; background: linear-gradient(#fffef9, #f1eee6); color: #d11a2a; border-radius: 4px; box-shadow: 0 0 28px rgba(255,250,235,.32), 0 0 80px rgba(255,250,235,.1); }
+.s-halo { font: 700 clamp(18px, 2.4vw, 26px)/1.1 var(--f-display); letter-spacing: .14em; color: #101010; text-align: center; text-shadow: 0 0 2px rgba(255,255,255,.95), 0 0 14px rgba(255,248,230,.75), 0 0 36px rgba(255,248,230,.35); }
+.s-cyan { font: 300 clamp(28px, 4vw, 44px)/1 var(--f-display); color: #e9ffff; letter-spacing: .02em; text-shadow: 0 0 4px #fff, 0 0 12px #35e3ea, 0 0 32px #35e3ea, 0 0 70px rgba(53,227,234,.4); animation: buzz 6s steps(1, end) infinite; }
+@keyframes buzz { 0%, 91%, 95%, 100% { opacity: 1; } 92% { opacity: .55; } 94% { opacity: .8; } }
+.s-pink { text-align: center; color: #ffeaf4; font: 400 clamp(30px, 4.2vw, 46px)/1 "Marck Script", cursive; text-shadow: 0 0 4px #fff, 0 0 12px #ff5fae, 0 0 32px #ff5fae, 0 0 70px rgba(255,95,174,.35); }
+.s-pink small { display: block; font: 300 12px/1 var(--f-display); letter-spacing: .4em; margin-top: 10px; text-transform: uppercase; }
+.s-nav { display: grid; gap: 6px; width: 70%; }
+.s-nav div { display: flex; justify-content: space-between; align-items: center; background: #17191d; color: #f4f4f4; padding: 10px 14px; border-radius: 4px; font: 500 13px/1 var(--f-body); }
+.s-nav div i { font-style: normal; font-family: var(--f-mono); color: #ffc94a; }
+.s-plate { background: linear-gradient(135deg, #d9dcdf, #a9adb2 45%, #e2e4e6 60%, #9ea2a7); color: #1b1d21; padding: 18px 24px; border-radius: 3px; font: 600 15px/1.35 var(--f-body); box-shadow: 0 12px 30px rgba(0,0,0,.4); }
+.s-plate small { display: block; font: 400 11px/1.4 var(--f-mono); margin-top: 6px; }
+.works-note { margin-top: 24px; font: 400 var(--s-xs)/1.5 var(--f-mono); color: var(--mute); }
+
+/* letters */
+#letters { --c: var(--violet); }
+.letters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .letters { grid-template-columns: 1fr; } }
+.letter { border: 1px solid var(--line); border-radius: var(--r); padding: 28px; display: grid; gap: 18px; align-content: start; background: var(--panel); }
+.letter .q { font: 700 48px/.6 var(--f-display); height: 22px; }
+.letter .who { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.letter .who b { font: 500 var(--s-md)/1.2 var(--f-display); }
+.letter .who span { font: 400 var(--s-xs)/1 var(--f-mono); color: var(--mute); white-space: nowrap; }
+.letter p { font-size: var(--s-lg); line-height: 1.4; }
+.letter .src { font: 400 var(--s-xs)/1.5 var(--f-mono); color: var(--mute); border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; }
+.letter .src a { color: var(--fg); }
+
+/* order form */
+#order { --c: var(--pink); }
+.order-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 940px) { .order-grid { grid-template-columns: 1fr; } }
+.form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 3.4vw, 36px); }
+.tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; background: var(--ink); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 28px; }
+.tab-ind { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 24px) / 3); border-radius: 10px; background: var(--panel); box-shadow: inset 0 0 0 1px #2e333b; transform: translateX(calc(var(--i, 0) * (100% + 6px))); transition: transform .4s var(--ease); overflow: hidden; }
+.tab-ind::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 2px; background: var(--grad); border-radius: 2px; box-shadow: 0 0 10px rgba(255,79,154,.7); }
+.tab { position: relative; z-index: 1; font: 500 var(--s-sm)/1.25 var(--f-body); color: var(--mute); background: transparent; border: 0; border-radius: 10px; padding: 12px 10px; cursor: pointer; text-align: center; transition: color .3s; }
+.tab small { display: block; font: 400 11px/1.3 var(--f-mono); margin-top: 4px; color: #6b717b; }
+.tab[aria-selected="true"] { color: var(--fg); }
+.tab[aria-selected="true"] small { color: var(--mute); }
+@media (max-width: 520px) { .tab small { display: none; } }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset:not([hidden]) { animation: rise .4s var(--ease); }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+.fgrid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.col-6 { grid-column: span 6; } .col-3 { grid-column: span 3; }
+@media (max-width: 560px) { .col-3 { grid-column: span 6; } }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field > label, .field > .lbl { font: 500 var(--s-xs)/1.2 var(--f-mono); color: var(--mute); text-transform: uppercase; letter-spacing: .08em; }
+.field .opt { text-transform: none; letter-spacing: 0; color: #646a73; }
+input[type="text"], input[type="tel"], input[type="number"], select, textarea {
+  width: 100%; font: 400 var(--s-md)/1.3 var(--f-body); color: var(--fg); background: var(--ink);
+  border: 1px solid var(--line); border-radius: 10px; padding: 14px; appearance: none; -webkit-appearance: none; transition: border-color .2s, box-shadow .2s;
+}
+select { background-image: linear-gradient(45deg, transparent 50%, var(--mute) 50%), linear-gradient(135deg, var(--mute) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 15px) 55%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 40px; }
+textarea { resize: vertical; min-height: 92px; }
+input:focus, select:focus, textarea:focus { outline: none; border-color: color-mix(in srgb, var(--pink) 60%, var(--line)); box-shadow: 0 0 0 3px rgba(255,79,154,.12); }
+input::placeholder, textarea::placeholder { color: #575d66; }
+.dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.unit { position: relative; }
+.unit input { padding-right: 42px; }
+.unit::after { content: attr(data-u); position: absolute; right: 14px; top: 50%; translate: 0 -50%; font: 400 var(--s-xs)/1 var(--f-mono); color: var(--mute); pointer-events: none; }
+/* live preview of the sign */
+.preview { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--ink); }
+.pv-stage { height: 180px; display: grid; place-items: center; position: relative; background: radial-gradient(90% 90% at 50% 110%, #1b1f26, #0b0d10 70%); }
+.pv-stage::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 29px, rgba(255,255,255,.025) 29px 30px), repeating-linear-gradient(90deg, transparent 0 29px, rgba(255,255,255,.025) 29px 30px); }
+.pv-sign { position: relative; display: grid; place-items: center; border-radius: 4px; transition: width .45s var(--ease), height .45s var(--ease), background .4s, box-shadow .4s; }
+.pv-sign span { font: 700 20px/1 var(--f-display); white-space: nowrap; letter-spacing: .02em; transition: font-size .45s var(--ease), color .4s, text-shadow .4s; }
+.pv-sign .pv-w, .pv-sign .pv-h { position: absolute; font: 400 10px/1 var(--f-mono); color: var(--mute); white-space: nowrap; }
+.pv-sign .pv-w { left: 0; right: 0; top: -16px; text-align: center; border-top: 1px dashed #3a3f48; padding-top: 0; translate: 0 -2px; }
+.pv-sign .pv-h { top: 0; bottom: 0; right: -10px; translate: 100% 0; display: grid; align-items: center; border-left: 1px dashed #3a3f48; padding-left: 6px; }
+.pv-sign.face span { color: #fff3da; text-shadow: 0 0 6px rgba(255,205,130,.95), 0 0 22px rgba(255,181,71,.6); }
+.pv-sign.halo span { color: #0b0d10; text-shadow: 0 0 2px #eaffff, 0 0 12px rgba(62,230,236,.9), 0 0 30px rgba(62,230,236,.45); }
+.pv-sign.plain span { color: #d9dce0; text-shadow: 0 2px 0 #000; }
+.pv-sign.box { background: linear-gradient(#fffdf7, #efece4); box-shadow: 0 0 24px rgba(255,250,235,.35), 0 0 60px rgba(255,79,154,.18); }
+.pv-sign.box span { color: #d41d68; }
+.pv-sign.neon span { color: transparent; -webkit-text-stroke: 1.2px #ffe0f0; font-weight: 300; text-shadow: 0 0 5px #ff8cc6, 0 0 16px rgba(255,79,154,.85), 0 0 36px rgba(255,79,154,.4); }
+.pv-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 14px; border-top: 1px solid var(--line); font: 400 var(--s-xs)/1.4 var(--f-mono); color: var(--mute); }
+.pv-meta b { color: var(--fg); font-weight: 500; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.choice span { display: inline-flex; align-items: center; gap: 8px; padding: 11px 15px; border: 1px solid var(--line); border-radius: 10px; font-size: var(--s-sm); color: #c4c8cf; background: var(--ink); transition: border-color .25s, box-shadow .25s, color .25s; }
+.choice:hover span { border-color: #3a3f48; }
+.choice input:checked + span { border-color: var(--pink); color: var(--fg); box-shadow: 0 0 0 1px var(--pink) inset, 0 0 18px rgba(255,79,154,.22); }
+.choice input:focus-visible + span { outline: 2px solid var(--neon); outline-offset: 2px; }
+.types { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 640px) { .types { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.types .choice { display: flex; }
+.types .choice span { flex-direction: column; width: 100%; padding: 14px 8px 12px; text-align: center; font-size: 13px; line-height: 1.25; height: 100%; }
+.types .mini { font: 700 30px/1 var(--f-display); height: 40px; display: grid; place-items: center; }
+.types .mini.g-box { font-size: 20px; padding: 6px 10px; height: auto; margin-block: 4px; }
+.drop {
+  position: relative; border: 1px dashed #3a3f48; border-radius: 14px; padding: 32px 20px; text-align: center; display: grid; gap: 8px; justify-items: center;
+  background: var(--ink); cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.drop:hover { border-color: #59606b; }
+.drop.over { border-color: var(--pink); background: #140f14; box-shadow: 0 0 0 4px rgba(255,79,154,.1); }
+.drop b { font-weight: 600; }
+.drop span { color: var(--mute); font-size: var(--s-sm); }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.file-list { font: 400 var(--s-xs)/1.5 var(--f-mono); color: var(--fg); }
+.divider { height: 1px; background: var(--line); margin: 28px 0; }
+.consent { display: flex; gap: 10px; align-items: flex-start; font-size: var(--s-xs); color: var(--mute); line-height: 1.5; }
+.consent input { margin-top: 2px; accent-color: var(--pink); width: 16px; height: 16px; flex: none; }
+.submit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
+.submit-row .btn { padding-inline: 32px; }
+.discount { font: 400 var(--s-xs)/1.5 var(--f-mono); color: var(--mute); max-width: 36ch; }
+.discount b { color: var(--amber); font-weight: 500; }
+.err { color: var(--danger); font-size: var(--s-xs); min-height: 1em; }
+.field.invalid input { border-color: var(--danger); animation: shake .35s; }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+.done { display: grid; gap: 18px; padding-block: 12px; }
+.done svg { width: 72px; height: 72px; filter: drop-shadow(0 0 10px rgba(255,79,154,.5)); }
+.done circle { stroke-dasharray: 202; stroke-dashoffset: 202; animation: draw .9s var(--ease) forwards; }
+.done path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s var(--ease) .7s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.done pre { margin: 0; white-space: pre-wrap; font: 400 var(--s-xs)/1.7 var(--f-mono); color: var(--mute); background: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+
+.aside { display: grid; gap: 16px; }
+.next { border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+.next ol { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 18px; counter-reset: s; }
+.next li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; counter-increment: s; }
+.next li::before { content: counter(s); font: 500 12px/26px var(--f-mono); width: 26px; height: 26px; border: 1px solid var(--pink); border-radius: 50%; text-align: center; color: var(--pink); }
+.next li b { display: block; font-weight: 600; margin-bottom: 2px; }
+.next li span { color: var(--mute); font-size: var(--s-sm); }
+.contact { border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: grid; gap: 14px; }
+.contact .num { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 500 var(--s-lg)/1 var(--f-mono); }
+.copy { font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; cursor: pointer; }
+.copy:hover { color: var(--fg); }
+.contact .alt { color: var(--mute); font-size: var(--s-sm); }
+
+/* faq */
+#faq { --c: var(--cyan); }
+.faq { display: grid; border-top: 1px solid var(--line); max-width: 860px; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px; padding: 22px 0; font: 500 var(--s-md)/1.4 var(--f-body); transition: color .2s; }
+.faq summary:hover { color: #fff; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 300 24px/1 var(--f-display); color: var(--mute); transition: rotate .3s var(--ease), color .3s; }
+.faq details[open] summary::after { rotate: 45deg; color: var(--cyan); }
+.faq details p { padding: 0 0 24px; color: var(--mute); max-width: 64ch; }
+.faq details[open] p { animation: rise .35s var(--ease); }
+
+/* footer */
+footer { border-top: 1px solid var(--line); padding-block: 56px 40px; position: relative; }
+footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 1px; background: var(--grad); opacity: .6; }
+.foot { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 860px) { .foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .foot { grid-template-columns: 1fr; } }
+.foot h4 { margin: 0 0 14px; font: 500 var(--s-xs)/1 var(--f-mono); color: var(--mute); text-transform: uppercase; letter-spacing: .12em; }
+.foot p, .foot a { font-size: var(--s-sm); color: #c4c8cf; text-decoration: none; display: block; line-height: 1.9; }
+.foot a:hover { color: var(--fg); }
+.legal { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font: 400 var(--s-xs)/1.5 var(--f-mono); color: #646a73; }
+.todo { color: var(--amber); }
+
+/* mobile sticky bar */
+.mbar { display: none; }
+@media (max-width: 720px) {
+  .mbar {
+    display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25;
+    padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    background: rgba(11,13,16,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+  }
+  .mbar .btn { flex: 1; padding: 14px; }
+  footer { padding-bottom: 110px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  .done circle, .done path { stroke-dashoffset: 0; }
+  .marquee-track { width: auto; }
+  .marquee ul[aria-hidden] { display: none; }
+  .marquee ul { flex-wrap: wrap; row-gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="um-ring" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb547"/><stop offset=".5" stop-color="#ff4f9a"/><stop offset="1" stop-color="#8f6bff"/>
+    </linearGradient>
+  </defs>
+  <symbol id="um" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="47" fill="none" stroke="url(#um-ring)" stroke-width="2.6"/>
+    <circle cx="50" cy="50" r="42.5" fill="none" stroke="#fff" stroke-width="1.1"/>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 32 V54 a10.5 10.5 0 0 0 21 0 V32 M49 64 V43 a8.5 8.5 0 0 1 17 0 V64 M66 43 a8.5 8.5 0 0 1 17 0 V64" stroke="#fff" stroke-width="6"/>
+      <path d="M22 32 V54 a10.5 10.5 0 0 0 21 0 V32 M49 64 V43 a8.5 8.5 0 0 1 17 0 V64 M66 43 a8.5 8.5 0 0 1 17 0 V64" stroke="#0b0d10" stroke-width="3"/>
+    </g>
+  </symbol>
+</svg>
+
+<header class="top" id="hdr">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Union Media, на главную">
+      <svg><use href="#um"/></svg>
+      <span><b>Union Media</b><small>Выделяем из толпы</small></span>
+    </a>
+    <nav class="menu" aria-label="Разделы">
+      <a href="#products">Что делаем</a>
+      <a href="#process">Под ключ</a>
+      <a href="#works">Работы</a>
+      <a href="#letters">Отзывы</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="top-phone" href="tel:+375291177448">+375 29 117-74-48</a>
+    <a class="btn btn-lit" href="#order">Рассчитать вывеску</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Наружная реклама · Минск и область</p>
+        <h1 style="margin-top:22px">
+          <span class="tube flicker">Вас либо видно.</span>
+          <span class="unlit">Либо нет.</span>
+        </h1>
+        <p class="hero-sub">Делаем вывески под ключ для магазинов, салонов и ТЦ. <em>От бесплатного макета до монтажа на фасаде.</em></p>
+        <div class="hero-cta">
+          <a class="btn btn-lit" href="#order">Рассчитать стоимость</a>
+          <a class="btn" href="#order" data-tab-link="file">У меня есть макет</a>
+        </div>
+      </div>
+      <ul class="facts" aria-label="Что входит">
+        <li class="free"><b>Дизайн-макет</b><span>бесплатно</span></li>
+        <li class="free"><b>Согласование в госорганах</b><span>бесплатно, берём на себя</span></li>
+        <li><b>Производство</b><span>свой цех</span></li>
+        <li><b>Монтаж и демонтаж</b><span>нашей бригадой</span></li>
+        <li><b>Ремонт и обслуживание</b><span>после сдачи</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="clients" aria-label="Клиенты">
+    <div class="wrap">
+      <span class="eyebrow">Работали с</span>
+      <div class="marquee">
+        <div class="marquee-track">
+          <ul><li>Евроопт</li><li>Альдента</li><li>Юркас</li><li>Вкусвэлл</li><li>ИнПериКа</li><li>CyberX</li><li>SAVE MOBILE</li><li>WE ARE BRANDS</li><li>Студия 56</li></ul>
+          <ul aria-hidden="true"><li>Евроопт</li><li>Альдента</li><li>Юркас</li><li>Вкусвэлл</li><li>ИнПериКа</li><li>CyberX</li><li>SAVE MOBILE</li><li>WE ARE BRANDS</li><li>Студия 56</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" data-mode="night">
+    <div class="wrap">
+      <div class="prod-head">
+        <div class="sec-head">
+          <p class="eyebrow">Что делаем</p>
+          <h2>Четыре вида вывески. Одна буква, четыре способа её зажечь.</h2>
+          <p class="lede">Отличаются тем, откуда идёт свет. Переключите день и ночь: так вывеска выглядит на фасаде в разное время суток.</p>
+        </div>
+        <div class="daynight" role="group" aria-label="Время суток">
+          <span class="knob" aria-hidden="true"></span>
+          <button type="button" data-mode="night" aria-pressed="true">☾ Ночь</button>
+          <button type="button" data-mode="day" aria-pressed="false">☀ День</button>
+        </div>
+      </div>
+      <div class="products">
+        <!-- Реальные фото: внутрь .prod-vis положить
+             <img class="night" src="img/face-night.webp" alt="Объёмные буквы с лицевой подсветкой ночью" loading="lazy" width="800" height="600">
+             <img class="day" src="img/face-day.webp" alt="Те же буквы днём" loading="lazy" width="800" height="600">
+             — буква-заглушка скроется сама, переключатель будет менять фото. -->
+        <article class="prod" style="--pc: var(--amber)">
+          <div class="prod-vis"><span class="glyph g-face" aria-hidden="true">Б</span><span class="when" data-when></span></div>
+          <div class="prod-body">
+            <h3>Объёмные буквы с лицевой подсветкой</h3>
+            <p>Светится лицевая часть буквы. Читается издалека, подходит для фасадов и вывесок над входом.</p>
+            <span class="tag">фасад · ТЦ · вход</span>
+          </div>
+        </article>
+        <article class="prod" style="--pc: var(--cyan)">
+          <div class="prod-vis"><span class="glyph g-halo" aria-hidden="true">Б</span><span class="when" data-when></span></div>
+          <div class="prod-body">
+            <h3>Буквы с контражурной подсветкой</h3>
+            <p>Свет уходит назад, на стену, и обводит букву ореолом. Выглядит дороже, любят салоны и бренды.</p>
+            <span class="tag">салон · офис · ресепшн</span>
+          </div>
+        </article>
+        <article class="prod" style="--pc: var(--pink)">
+          <div class="prod-vis"><span class="glyph g-box" aria-hidden="true">Б</span><span class="when" data-when></span></div>
+          <div class="prod-body">
+            <h3>Световой короб</h3>
+            <p>Одна плоскость с подсветкой изнутри. Односторонний на фасад или двухсторонний консольный поперёк улицы.</p>
+            <span class="tag">1 или 2 стороны · консоль</span>
+          </div>
+        </article>
+        <article class="prod" style="--pc: var(--violet)">
+          <div class="prod-vis"><span class="glyph g-neon" aria-hidden="true">Б</span><span class="when" data-when></span></div>
+          <div class="prod-body">
+            <h3>Неоновая вывеска</h3>
+            <p>Гибкий неон на подложке. Для интерьера, витрины, фотозоны и надписей сложной формы.</p>
+            <span class="tag">интерьер · витрина · фотозона</span>
+          </div>
+        </article>
+      </div>
+      <div class="also">
+        <p class="eyebrow">Ещё делаем</p>
+        <ul>
+          <li>Крышные конструкции</li><li>Рекламные пилоны</li><li>Металлоконструкции</li><li>Светодиодные строки</li>
+          <li>Таблички и указатели</li><li>Навигация в зданиях</li><li>Информационные стенды</li><li>Оформление витрин</li>
+          <li>Штендеры</li><li>Ростовые фигуры</li><li>Архитектурная подсветка</li><li>Ремонт и модернизация старых вывесок</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Под ключ</p>
+        <h2>Магазин, салон или точка в ТЦ: от замера до ремонта через год</h2>
+        <p class="lede">Вы общаетесь с одним менеджером. Макет, согласование, цех и монтаж остаются на нашей стороне.</p>
+      </div>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <ol class="steps">
+        <li><span class="n">ШАГ 1</span><h3>Расчёт</h3><p>По размерам, по готовому файлу или по фото фасада. Ответ в Telegram, Viber или звонком.</p></li>
+        <li><span class="n">ШАГ 2</span><h3>Дизайн-макет <span class="free-tag">Бесплатно</span></h3><p>Нет дизайнера — нарисуем вывеску на фото вашего фасада, чтобы было видно, как она встанет.</p></li>
+        <li><span class="n">ШАГ 3</span><h3>Согласование <span class="free-tag">Бесплатно</span></h3><p>Согласуем сюжет наружной рекламы в государственных органах. Документы готовим сами.</p></li>
+        <li><span class="n">ШАГ 4</span><h3>Производство</h3><p>Изготавливаем в собственном цехе. Срок называем до начала работ и фиксируем в договоре.</p></li>
+        <li><span class="n">ШАГ 5</span><h3>Монтаж</h3><p>Привозим и вешаем своей бригадой. Снимем и вывезем старую вывеску, если нужно.</p></li>
+        <li><span class="n">ШАГ 6</span><h3>Обслуживание</h3><p>Ремонтируем, меняем подсветку, обновляем старые конструкции, в том числе не нашего производства.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- MATERIALS -->
+  <section class="sun" aria-labelledby="sun-h">
+    <div class="wrap sun-grid">
+      <div class="sun-vis" role="img" aria-label="Световой короб на светлом фасаде, солнце проходит по фасаду в течение дня">
+        <span class="daybox">ОТКРЫТО</span>
+        <span class="label">Южный фасад · прямое солнце</span>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="eyebrow">Материалы</p>
+          <h2 id="sun-h">Вывеска, которую можно вешать на солнечную сторону</h2>
+          <p class="lede">Световые вывески собираем из немецких материалов. Они рассчитаны на прямое солнце, поэтому подходят для южных фасадов и витрин без навеса.</p>
+        </div>
+        <dl>
+          <div><dt>Пластик и плёнки</dt><dd>Немецкие производители <span class="todo">[уточнить марки]</span></dd></div>
+          <div><dt>Подсветка</dt><dd>Светодиодные модули <span class="todo">[уточнить]</span></dd></div>
+          <div><dt>Гарантия</dt><dd><span class="todo">[срок гарантии]</span></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Работы</p>
+        <h2>Что уже висит на фасадах и в ТЦ</h2>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр по типу">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
+        <button class="chip" type="button" data-f="letters" aria-pressed="false" style="--fc: var(--amber)">Объёмные буквы</button>
+        <button class="chip" type="button" data-f="box" aria-pressed="false" style="--fc: var(--pink)">Световые короба</button>
+        <button class="chip" type="button" data-f="neon" aria-pressed="false" style="--fc: var(--violet)">Неон</button>
+        <button class="chip" type="button" data-f="nav" aria-pressed="false" style="--fc: var(--cyan)">Навигация и таблички</button>
+      </div>
+      <!-- Реальное фото: заменить <div class="scene …">…</div> на
+           <img src="works/save-mobile.webp" alt="Световой короб SAVE MOBILE на фасаде, Минск" loading="lazy" width="1200" height="900">
+           и убрать <span class="ph">. -->
+      <div class="works" id="works-grid">
+        <figure class="work" data-t="box">
+          <div class="shot"><div class="scene f-plaster"><span class="s-box">SAVE MOBILE</span></div><span class="ph">заглушка</span></div>
+          <figcaption><b>SAVE MOBILE</b><span>Световой короб · фасад · Минск</span></figcaption>
+        </figure>
+        <figure class="work" data-t="letters">
+          <div class="shot"><div class="scene f-dark"><span class="s-halo">WE ARE<br>BRANDS</span></div><span class="ph">заглушка</span></div>
+          <figcaption><b>WE ARE BRANDS</b><span>Объёмные буквы, контражур · интерьер</span></figcaption>
+        </figure>
+        <figure class="work" data-t="neon">
+          <div class="shot"><div class="scene f-brick"><span class="s-cyan">CyberX</span></div><span class="ph">заглушка</span></div>
+          <figcaption><b>CyberX</b><span>Неоновая вывеска · компьютерный клуб</span></figcaption>
+        </figure>
+        <figure class="work" data-t="neon">
+          <div class="shot"><div class="scene f-wood"><span class="s-pink">Студия 56<small>Beauty Zone</small></span></div><span class="ph">заглушка</span></div>
+          <figcaption><b>Студия 56 Beauty Zone</b><span>Неон в интерьере · салон красоты</span></figcaption>
+        </figure>
+        <figure class="work" data-t="nav">
+          <div class="shot"><div class="scene f-mall">
+            <div class="s-nav" aria-hidden="true"><div>Фуд-корт <i>→</i></div><div>Кинотеатр <i>↑ 3</i></div><div>Парковка <i>↓ −1</i></div></div>
+          </div><span class="ph">заглушка</span></div>
+          <figcaption><b>Торговый центр</b><span>Навигация и указатели · интерьер</span></figcaption>
+        </figure>
+        <figure class="work" data-t="nav">
+          <div class="shot"><div class="scene f-steel"><span class="s-plate">Медицинский центр<small>пн–пт 8:00–20:00</small></span></div><span class="ph">заглушка</span></div>
+          <figcaption><b>Медицинский центр</b><span>Фасадная табличка · металл</span></figcaption>
+        </figure>
+      </div>
+      <p class="works-note">Прототип: вместо фото стоят макеты-заглушки. Подписи — образец формата «клиент · тип изделия · место».</p>
+    </div>
+  </section>
+
+  <!-- LETTERS -->
+  <section id="letters">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Благодарственные письма</p>
+        <h2>Что пишут клиенты</h2>
+        <p class="lede">Оригиналы с подписью и печатью открываются по ссылке. Реквизиты контрагентов на публичных копиях скрыты.</p>
+      </div>
+      <div class="letters">
+        <article class="letter">
+          <span class="q grad-text" aria-hidden="true">“</span>
+          <div class="who"><b>Евроопт</b><span>ООО «Евроторг»</span></div>
+          <p><span class="todo">[Цитата из письма дословно.]</span> Отмечают оперативность и полный комплекс работ.</p>
+          <div class="src"><span>Письмо · <span class="todo">[дата]</span></span><a href="#letters">Открыть скан</a></div>
+        </article>
+        <article class="letter">
+          <span class="q grad-text" aria-hidden="true">“</span>
+          <div class="who"><b>Альдента</b><span>медицинский центр</span></div>
+          <p><span class="todo">[Цитата из письма дословно.]</span> Отмечают организованность и быструю реакцию.</p>
+          <div class="src"><span>Письмо · <span class="todo">[дата]</span></span><a href="#letters">Открыть скан</a></div>
+        </article>
+        <article class="letter">
+          <span class="q grad-text" aria-hidden="true">“</span>
+          <div class="who"><b>Вкусвэлл</b><span>сеть</span></div>
+          <p><span class="todo">[Цитата из письма дословно.]</span> Отмечают нестандартные задачи и умение слышать заказчика.</p>
+          <div class="src"><span>Письмо · 2024</span><a href="#letters">Открыть скан</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Заявка на расчёт</p>
+        <h2>Посчитаем вывеску. Выберите, с чего начать</h2>
+      </div>
+      <div class="order-grid">
+        <div class="form-card">
+          <form id="order-form" novalidate>
+            <div class="tabs" role="tablist" aria-label="Способ расчёта">
+              <span class="tab-ind" aria-hidden="true"></span>
+              <button class="tab" type="button" role="tab" id="tab-dims" aria-controls="p-dims" aria-selected="true">Знаю размеры<small>посчитаем по ним</small></button>
+              <button class="tab" type="button" role="tab" id="tab-file" aria-controls="p-file" aria-selected="false">Есть макет<small>пришлите файл</small></button>
+              <button class="tab" type="button" role="tab" id="tab-quiz" aria-controls="p-quiz" aria-selected="false">Пока не знаю<small>подберём вместе</small></button>
+            </div>
+
+            <fieldset id="p-dims" role="tabpanel" aria-labelledby="tab-dims">
+              <div class="fgrid">
+                <div class="field col-3">
+                  <label for="d-type">Изделие</label>
+                  <select id="d-type">
+                    <option data-s="face">Объёмные буквы с лицевой подсветкой</option>
+                    <option data-s="halo">Буквы с контражурной подсветкой</option>
+                    <option data-s="plain">Объёмные буквы без подсветки</option>
+                    <option data-s="box">Световой короб, односторонний</option>
+                    <option data-s="box">Световой короб, двухсторонний</option>
+                    <option data-s="neon">Неоновая вывеска</option>
+                    <option data-s="face">Другое</option>
+                  </select>
+                </div>
+                <div class="field col-3">
+                  <label for="d-text">Текст вывески <span class="opt">если есть</span></label>
+                  <input id="d-text" type="text" value="ЦВЕТЫ" placeholder="Например, ЦВЕТЫ" maxlength="40">
+                </div>
+                <div class="field col-6">
+                  <span class="lbl">Размеры: высота × ширина × глубина</span>
+                  <div class="dims">
+                    <div class="unit" data-u="см"><input id="d-h" type="number" inputmode="decimal" min="0" value="60" aria-label="Высота, см" placeholder="Высота"></div>
+                    <div class="unit" data-u="см"><input id="d-w" type="number" inputmode="decimal" min="0" value="320" aria-label="Ширина, см" placeholder="Ширина"></div>
+                    <div class="unit" data-u="см"><input id="d-d" type="number" inputmode="decimal" min="0" value="8" aria-label="Глубина, см" placeholder="Глубина"></div>
+                  </div>
+                </div>
+                <div class="field col-6">
+                  <span class="lbl">Превью пропорций</span>
+                  <div class="preview" aria-live="polite">
+                    <div class="pv-stage" id="pv-stage">
+                      <div class="pv-sign face" id="pv-sign"><span id="pv-text">ЦВЕТЫ</span><i class="pv-w" id="pv-w"></i><i class="pv-h" id="pv-h"></i></div>
+                    </div>
+                    <div class="pv-meta"><span>Габарит <b id="pv-dims">60 × 320 см</b></span><span>Площадь по габариту <b id="pv-area">1,92 м²</b></span></div>
+                  </div>
+                </div>
+                <div class="field col-6">
+                  <span class="lbl">Монтаж нашими специалистами</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="d-mount" value="Нужен" checked><span>Нужен</span></label>
+                    <label class="choice"><input type="radio" name="d-mount" value="Не нужен"><span>Не нужен</span></label>
+                    <label class="choice"><input type="radio" name="d-mount" value="Нужен демонтаж старой"><span>Нужен, и снять старую</span></label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset id="p-file" role="tabpanel" aria-labelledby="tab-file" hidden>
+              <div class="fgrid">
+                <div class="field col-6">
+                  <span class="lbl">Макет, эскиз или фото фасада</span>
+                  <label class="drop" id="drop" for="f-file">
+                    <input id="f-file" type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg">
+                    <b>Перетащите файлы сюда или выберите на устройстве</b>
+                    <span>PDF, AI, CDR, EPS, SVG, JPG, PNG</span>
+                    <span class="file-list" id="file-list"></span>
+                  </label>
+                </div>
+                <div class="field col-6">
+                  <label for="f-note">Комментарий <span class="opt">необязательно</span></label>
+                  <textarea id="f-note" placeholder="Где будет висеть, примерный размер, сроки"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+              <div class="fgrid">
+                <div class="field col-6">
+                  <span class="lbl">Какая вывеска ближе</span>
+                  <div class="types">
+                    <label class="choice"><input type="radio" name="q-type" value="Объёмные буквы" checked><span><i class="mini g-face" aria-hidden="true">Б</i>Объёмные буквы</span></label>
+                    <label class="choice"><input type="radio" name="q-type" value="Контражур"><span><i class="mini g-halo" aria-hidden="true">Б</i>С контражуром</span></label>
+                    <label class="choice"><input type="radio" name="q-type" value="Световой короб"><span><i class="mini g-box" aria-hidden="true">Б</i>Световой короб</span></label>
+                    <label class="choice"><input type="radio" name="q-type" value="Неон"><span><i class="mini g-neon" aria-hidden="true">Б</i>Неон</span></label>
+                    <label class="choice"><input type="radio" name="q-type" value="Не знаю"><span><i class="mini" aria-hidden="true" style="color:var(--mute)">?</i>Подскажите</span></label>
+                  </div>
+                </div>
+                <div class="field col-6">
+                  <span class="lbl">Когда нужна</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="q-when" value="Ещё вчера"><span>Ещё вчера</span></label>
+                    <label class="choice"><input type="radio" name="q-when" value="Через 1 неделю"><span>Через неделю</span></label>
+                    <label class="choice"><input type="radio" name="q-when" value="Через 2–3 недели" checked><span>Через 2–3 недели</span></label>
+                    <label class="choice"><input type="radio" name="q-when" value="Через 2–3 месяца"><span>Через 2–3 месяца</span></label>
+                  </div>
+                </div>
+                <div class="field col-6">
+                  <span class="lbl">Монтаж нашими специалистами</span>
+                  <div class="choices">
+                    <label class="choice"><input type="radio" name="q-mount" value="Нужен" checked><span>Нужен</span></label>
+                    <label class="choice"><input type="radio" name="q-mount" value="Не нужен"><span>Не нужен</span></label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="divider"></div>
+
+            <div class="fgrid">
+              <div class="field col-6">
+                <span class="lbl">Куда прислать расчёт</span>
+                <div class="choices">
+                  <label class="choice"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
+                  <label class="choice"><input type="radio" name="channel" value="Viber"><span>Viber</span></label>
+                  <label class="choice"><input type="radio" name="channel" value="Звонок"><span>Позвонить</span></label>
+                </div>
+              </div>
+              <div class="field col-3">
+                <label for="c-name">Имя <span class="opt">необязательно</span></label>
+                <input id="c-name" type="text" autocomplete="name" placeholder="Как к вам обращаться">
+              </div>
+              <div class="field col-3" id="phone-field">
+                <label for="c-phone">Телефон</label>
+                <input id="c-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+375 (__) ___-__-__" required>
+                <span class="err" id="phone-err" aria-live="polite"></span>
+              </div>
+              <div class="col-6">
+                <label class="consent"><input id="c-consent" type="checkbox" checked> Согласен на обработку персональных данных по <a href="#order">политике конфиденциальности</a>.</label>
+              </div>
+            </div>
+
+            <div class="submit-row">
+              <button class="btn btn-lit" type="submit">Получить расчёт</button>
+              <p class="discount"><b>−15%</b> на заказ: скидка закрепляется за номером на 30 дней после заявки.</p>
+            </div>
+          </form>
+
+          <div class="done" id="done" hidden aria-live="polite">
+            <svg viewBox="0 0 72 72" aria-hidden="true">
+              <circle cx="36" cy="36" r="32" fill="none" stroke="url(#um-ring)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M24 37 l8 8 l16 -18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Заявка у менеджера</h3>
+            <p class="lede" id="done-text"></p>
+            <pre id="done-sum"></pre>
+            <div><button class="btn" type="button" id="again">Отправить ещё одну</button></div>
+          </div>
+        </div>
+
+        <aside class="aside">
+          <div class="next">
+            <p class="eyebrow">Что будет дальше</p>
+            <ol>
+              <li><div><b>Менеджер проверит данные</b><span>Уточнит место монтажа и, если нужно, попросит фото фасада.</span></div></li>
+              <li><div><b>Пришлёт расчёт</b><span>Цену и срок изготовления — в выбранный мессенджер или звонком.</span></div></li>
+              <li><div><b>Нарисуем макет бесплатно</b><span>Покажем вывеску на вашем фасаде до оплаты.</span></div></li>
+            </ol>
+          </div>
+          <div class="contact">
+            <p class="eyebrow">Отдел наружной рекламы</p>
+            <div class="num"><span>+375 29 117-74-48</span><button class="copy" type="button" data-copy="+375291177448">Копировать</button></div>
+            <div class="num"><span>+375 33 350-89-84</span><button class="copy" type="button" data-copy="+375333508984">Копировать</button></div>
+            <p class="alt">unionmedia26@gmail.com · <a href="https://www.instagram.com/union_media.by/" target="_blank" rel="noopener">Instagram</a></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Вопросы</p>
+        <h2>Коротко о главном</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Почему на сайте нет цены сразу?</summary>
+          <p>Цена зависит от размера, типа подсветки, материала и места монтажа: высота, крепление к фасаду, нужна ли автовышка. Менеджер проверяет эти данные и присылает точный расчёт, а не вилку «от».</p>
+        </details>
+        <details>
+          <summary>Нужно ли согласовывать вывеску?</summary>
+          <p>Да, сюжет наружной рекламы согласуют в государственных органах. Мы готовим документы и проходим согласование сами, бесплатно для вас.</p>
+        </details>
+        <details>
+          <summary>У меня нет дизайнера. Что делать?</summary>
+          <p>Пришлите фото фасада и логотип, если он есть. Макет нарисуем бесплатно и покажем, как вывеска встанет на здание.</p>
+        </details>
+        <details>
+          <summary>Чините вывески, которые делали не вы?</summary>
+          <p>Да. Ремонтируем, меняем подсветку и модернизируем старые вывески, а также берём конструкции на обслуживание.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" aria-label="Union Media, наверх">
+          <svg><use href="#um"/></svg>
+          <span><b>Union Media</b><small>Выделяем из толпы</small></span>
+        </a>
+        <p style="margin-top:16px;color:var(--mute);max-width:34ch">Производство наружной и интерьерной рекламы. Минск и Минская область.</p>
+      </div>
+      <div>
+        <h4>Вывески</h4>
+        <a href="#products">Объёмные буквы</a><a href="#products">Световые короба</a><a href="#products">Неон</a><a href="#products">Навигация</a>
+      </div>
+      <div>
+        <h4>Услуги</h4>
+        <a href="#process">Под ключ</a><a href="#process">Согласование</a><a href="#process">Монтаж</a><a href="#process">Ремонт</a>
+      </div>
+      <div>
+        <h4>Связь</h4>
+        <p>+375 29 117-74-48</p><p>+375 33 350-89-84</p><p>unionmedia26@gmail.com</p>
+        <a href="https://www.instagram.com/union_media.by/" target="_blank" rel="noopener">Instagram @union_media.by</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>ИП Савицкий Иван Геннадьевич · УНП <span class="todo">[—]</span> · <span class="todo">[юр. адрес / адрес цеха]</span></span>
+      <span>Прототип дизайна · декабрь 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn" href="tel:+375291177448">Позвонить</a>
+  <a class="btn btn-lit" href="#order">Рассчитать</a>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll-linked: header progress, process track, active menu item
+  const hdr = $('hdr'), proc = $('process'), track = proc.querySelector('.track');
+  const navLinks = [...document.querySelectorAll('nav.menu a')];
+  const navTargets = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const doc = document.documentElement, vh = innerHeight;
+    hdr.style.setProperty('--p', (scrollY / Math.max(1, doc.scrollHeight - vh)).toFixed(4));
+    const r = proc.getBoundingClientRect();
+    track.style.setProperty('--p', Math.min(1, Math.max(0, (vh * .75 - r.top) / r.height)).toFixed(4));
+    let cur = -1;
+    navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < vh * .4) cur = i; });
+    navLinks.forEach((a, i) => a.classList.toggle('here', i === cur));
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
+
+  // process steps light up as they enter the viewport (stay lit)
+  const steps = proc.querySelectorAll('.steps li');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); } }), { threshold: .6 });
+    steps.forEach(s => io.observe(s));
+  } else steps.forEach(s => s.classList.add('lit'));
+
+  // day / night
+  const prodSec = $('products');
+  const whenLabels = prodSec.querySelectorAll('[data-when]');
+  const setMode = m => {
+    prodSec.dataset.mode = m;
+    prodSec.querySelectorAll('.daynight button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+    whenLabels.forEach(l => (l.textContent = m === 'day' ? 'днём · 13:00' : 'ночью · 22:00'));
+  };
+  prodSec.querySelectorAll('.daynight button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+  setMode('night');
+
+  // works filter with fade
+  const chips = document.querySelectorAll('.chip');
+  const works = document.querySelectorAll('.work');
+  chips.forEach(c => c.addEventListener('click', () => {
+    chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    const f = c.dataset.f;
+    works.forEach(w => {
+      const show = f === 'all' || w.dataset.t === f;
+      if (show) {
+        if (w.hidden) { w.hidden = false; w.classList.add('out'); void w.offsetWidth; }
+        w.classList.remove('out');
+      } else if (!w.hidden) {
+        w.classList.add('out');
+        setTimeout(() => { if (w.classList.contains('out')) w.hidden = true; }, reduce ? 0 : 250);
+      }
+    });
+  }));
+
+  // tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  const ind = document.querySelector('.tab-ind');
+  let mode = 'dims';
+  function selectTab(name) {
+    mode = name;
+    tabs.forEach((t, i) => {
+      const on = t.id === 'tab-' + name;
+      t.setAttribute('aria-selected', String(on));
+      if (on) ind.style.setProperty('--i', i);
+      $(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (name === 'dims') updatePreview();
+  }
+  tabs.forEach(t => t.addEventListener('click', () => selectTab(t.id.slice(4))));
+  document.querySelectorAll('[data-tab-link]').forEach(a => a.addEventListener('click', () => selectTab(a.dataset.tabLink)));
+
+  // live sign preview
+  const dType = $('d-type'), dText = $('d-text'), dH = $('d-h'), dW = $('d-w'), dD = $('d-d');
+  const stage = $('pv-stage'), sign = $('pv-sign'), pvText = $('pv-text');
+  const nf = n => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+  function updatePreview() {
+    const H = parseFloat(dH.value) || 0, W = parseFloat(dW.value) || 0;
+    const style = dType.selectedOptions[0].dataset.s;
+    const sw = stage.clientWidth, sh = stage.clientHeight;
+    if (!sw) return;
+    const ratio = H > 0 && W > 0 ? Math.min(14, Math.max(.3, W / H)) : 4;
+    const w = Math.min(sw * .78, sh * .66 * ratio), h = w / ratio;
+    sign.className = 'pv-sign ' + style;
+    sign.style.width = w + 'px'; sign.style.height = h + 'px';
+    const txt = dText.value.trim() || 'ВЫВЕСКА';
+    pvText.textContent = txt;
+    const k = style === 'box' ? .8 : .98;
+    pvText.style.fontSize = Math.max(8, Math.min(h * .62 * k, (w * k) / (txt.length * .82))) + 'px';
+    $('pv-w').textContent = W ? nf(W) + ' см' : '';
+    $('pv-h').textContent = H ? nf(H) + ' см' : '';
+    $('pv-dims').textContent = `${H ? nf(H) : '—'} × ${W ? nf(W) : '—'}${dD.value ? ' × ' + nf(+dD.value) : ''} см`;
+    $('pv-area').textContent = H && W ? nf(H * W / 10000) + ' м²' : '—';
+  }
+  [dType, dText, dH, dW, dD].forEach(el => el.addEventListener('input', updatePreview));
+  addEventListener('resize', updatePreview);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(updatePreview);
+  updatePreview();
+
+  // file drop
+  const drop = $('drop'), fileInput = $('f-file'), fileList = $('file-list');
+  let files = [];
+  const showFiles = () => { fileList.textContent = files.map(f => f.name).join(' · '); };
+  fileInput.addEventListener('change', () => { files = [...fileInput.files]; showFiles(); });
+  ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
+  drop.addEventListener('drop', ev => { files = [...ev.dataTransfer.files]; showFiles(); });
+
+  // phone mask: +375 (XX) XXX-XX-XX
+  const phone = $('c-phone');
+  const digits = v => { let d = v.replace(/\D/g, ''); if (d.startsWith('375')) d = d.slice(3); else if (d.startsWith('80')) d = d.slice(2); return d.slice(0, 9); };
+  function fmt(d) {
+    let s = '+375';
+    if (d.length) s += ' (' + d.slice(0, 2);
+    if (d.length >= 2) s += ')';
+    if (d.length > 2) s += ' ' + d.slice(2, 5);
+    if (d.length > 5) s += '-' + d.slice(5, 7);
+    if (d.length > 7) s += '-' + d.slice(7, 9);
+    return s;
+  }
+  phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+375 ('; });
+  phone.addEventListener('input', () => { phone.value = fmt(digits(phone.value)); });
+
+  // submit
+  const form = $('order-form'), done = $('done'), err = $('phone-err'), pf = $('phone-field');
+  const val = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (digits(phone.value).length !== 9) {
+      pf.classList.remove('invalid'); void pf.offsetWidth; pf.classList.add('invalid');
+      err.textContent = 'Введите номер полностью: код оператора и 7 цифр.'; phone.focus(); return;
+    }
+    if (!$('c-consent').checked) {
+      pf.classList.remove('invalid'); err.textContent = 'Отметьте согласие на обработку данных, чтобы отправить заявку.'; return;
+    }
+    pf.classList.remove('invalid'); err.textContent = '';
+    const lines = [];
+    if (mode === 'dims') {
+      lines.push('Изделие: ' + dType.value);
+      const t = dText.value.trim(); if (t) lines.push('Текст: ' + t);
+      lines.push('Размер: ' + $('pv-dims').textContent);
+      lines.push('Монтаж: ' + val('d-mount'));
+    } else if (mode === 'file') {
+      lines.push('Файлы: ' + (files.length ? files.map(f => f.name).join(', ') : 'не приложены'));
+      const n = $('f-note').value.trim(); if (n) lines.push('Комментарий: ' + n);
+    } else {
+      lines.push('Тип: ' + val('q-type'), 'Срок: ' + val('q-when'), 'Монтаж: ' + val('q-mount'));
+    }
+    const ch = val('channel');
+    lines.push('Канал: ' + ch, 'Телефон: ' + phone.value);
+    const name = $('c-name').value.trim(); if (name) lines.push('Имя: ' + name);
+    $('done-text').textContent = ch === 'Звонок'
+      ? `Менеджер перезвонит на ${phone.value} и назовёт цену и срок. Скидка 15% закреплена за номером на 30 дней.`
+      : `Менеджер пришлёт расчёт в ${ch} на ${phone.value}. Скидка 15% закреплена за номером на 30 дней.`;
+    $('done-sum').textContent = lines.join('\n');
+    form.hidden = true; done.hidden = false;
+    done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+  $('again').addEventListener('click', () => { done.hidden = true; form.hidden = false; updatePreview(); });
+
+  // copy phone
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const ok = () => { b.textContent = 'Скопировано'; setTimeout(() => (b.textContent = 'Копировать'), 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(ok, () => {});
+  }));
+})();
+</script>
+</body>
+</html>

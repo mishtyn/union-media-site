@@ -1,0 +1,28 @@
+{% macro quickForm(source, site) -%}
+<section class="quick tight" id="konsultaciya">
+  <div class="wrap">
+    <div class="quick-card rv">
+      <div>
+        <p class="eyebrow">Консультация</p>
+        <h2 style="margin-top:14px">Бесплатная консультация</h2>
+        <p class="lede">Ответим на вопросы, подскажем тип вывески и материалы под ваш фасад. Менеджер свяжется в рабочее время и подробно проконсультирует.</p>
+        <div class="manager">
+          <div class="ava" aria-hidden="true">{{ site.manager_initials }}</div>
+          <div><b>{{ site.manager_name }}</b><span>{{ site.manager_status | safe }}</span></div>
+        </div>
+      </div>
+      <form class="quick-form" data-source="{{ source }}" novalidate>
+        <div class="field"><span class="lbl">Куда написать</span><div class="choices" style="margin-bottom:4px">
+          <label class="choice"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
+          <label class="choice"><input type="radio" name="channel" value="Viber"><span>Viber</span></label>
+          <label class="choice"><input type="radio" name="channel" value="Звонок"><span>Позвонить</span></label>
+        </div></div>
+        <div class="field phone-field"><label for="q-phone-{{ source }}">Телефон</label>
+          <div class="row"><input id="q-phone-{{ source }}" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required><button class="btn btn-lit" type="submit">Заказать консультацию</button></div>
+          <span class="err" aria-live="polite"></span></div>
+        <label class="consent"><input type="checkbox" name="consent" checked> Согласен на обработку персональных данных по <a href="/politika/">политике конфиденциальности</a>.</label>
+      </form>
+    </div>
+  </div>
+</section>
+{%- endmacro %}

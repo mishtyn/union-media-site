@@ -1,0 +1,52 @@
+---
+layout: base.njk
+title: Контакты — Union Media
+permalink: /kontakty/
+---
+  <section class="phero" style="--c: var(--pink)">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Контакты</li></ol>
+      <p class="eyebrow" style="margin-top:28px">Контакты</p>
+      <h1>Напишите в мессенджер или приезжайте в цех</h1>
+      <p class="lede">Отвечаем в рабочее время в течение часа. <em>В цеху можно посмотреть материалы и образцы подсветки вживую.</em></p>
+    </div>
+  </section>
+  <section class="tight" style="--c: var(--pink)">
+    <div class="wrap contacts-grid">
+      <div class="ccard rv">
+        <div class="row"><span class="eyebrow">Отдел наружной рекламы</span><a href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a><a href="tel:{{ site.phone2_href }}">{{ site.phone2 }}</a><small>{{ site.hours | safe }}</small></div>
+        <div class="row"><span class="eyebrow">Мессенджеры</span>
+          <div class="msgs"><a href="{{ site.telegram_url }}" style="--mc:#ffe7bd"><i></i>Telegram</a><a href="{{ site.viber_url }}" style="--mc:#ff9a3c"><i></i>Viber</a><a href="{{ site.whatsapp_url }}" style="--mc:#ffb547"><i></i>WhatsApp</a><a href="{{ site.instagram_url }}" target="_blank" rel="noopener" style="--mc:#ffb547"><i></i>Instagram</a></div></div>
+        <div class="row"><span class="eyebrow">Почта</span><a href="mailto:{{ site.email }}">{{ site.email }}</a><small>Для макетов и счетов</small></div>
+        <div class="row"><span class="eyebrow">Цех и офис</span><p>{{ site.address | safe }}</p><small>{{ site.address_note | safe }}</small></div>
+        <div class="row"><span class="eyebrow">Реквизиты</span><small>{{ site.legal | safe }}</small></div>
+      </div>
+      <div style="display:grid;gap:16px">
+        <div class="map rv"><div class="pin"><i></i>Карта: Яндекс или Google<br><span class="todo">[вставить iframe после адреса]</span></div></div>
+        <div class="form-card">
+          <p class="eyebrow">Задать вопрос</p>
+          <form class="quick-form" data-source="kontakty" novalidate style="margin-top:18px">
+            <div class="fgrid">
+              <div class="field col-3"><label for="k-name">Имя</label><input id="k-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></div>
+              <div class="field col-3 phone-field"><label for="k-phone">Телефон</label><input id="k-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required><span class="err" aria-live="polite"></span></div>
+              <div class="field col-6"><label for="k-q">Вопрос</label><textarea id="k-q" name="question" placeholder="Например: нужна вывеска на салон, фасад 6 метров, какие варианты?"></textarea></div>
+              <div class="field col-6"><span class="lbl">Куда ответить</span><div class="choices" style="margin-bottom:4px">
+                <label class="choice"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
+                <label class="choice"><input type="radio" name="channel" value="Viber"><span>Viber</span></label>
+                <label class="choice"><input type="radio" name="channel" value="Звонок"><span>Позвонить</span></label>
+              </div></div>
+              <div class="col-6"><label class="consent"><input type="checkbox" name="consent" checked> Согласен на обработку персональных данных по <a href="/politika/">политике конфиденциальности</a>.</label></div>
+            </div>
+            <div class="submit-row"><button class="btn btn-lit" type="submit">Отправить вопрос</button></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>Удобнее посчитать сразу?</h2><p>Форма расчёта: по размерам, по готовому файлу или по фото фасада. Ответ в Telegram, Viber или звонком.</p></div>
+    <div class="acts"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="top-phone" href="tel:{{ site.phone1_href }}">{{ site.phone1 }}</a></div>
+  </div>
+</section>
