@@ -123,6 +123,13 @@
     </div>
   </div>
 </footer>
-<div class="mbar"><a class="btn" href="tel:{{ site.phone1_href }}">{{ site.phone1_label }}</a><a class="btn" href="tel:{{ site.phone2_href }}">{{ site.phone2_label }}</a><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать</a></div>
+<div class="mbar">
+  <div class="call-sheet" id="callSheet" hidden>
+    <a href="tel:{{ site.phone1_href }}"><b>{{ site.phone1_label }}</b><span>{{ site.phone1 }}</span></a>
+    <a href="tel:{{ site.phone2_href }}"><b>{{ site.phone2_label }}</b><span>{{ site.phone2 }}</span></a>
+  </div>
+  <button class="btn" id="callBtn" type="button" aria-expanded="false" aria-controls="callSheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Позвонить</button>
+  <a class="btn btn-lit" href="/ceny/#raschet">Рассчитать цену</a>
+</div>
 <script src="/js/main.js"></script>
 </body></html>

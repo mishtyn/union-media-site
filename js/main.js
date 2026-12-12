@@ -41,6 +41,15 @@
     burger.setAttribute('aria-expanded', String(on));
   });
 
+  /* --- нижняя панель: «Позвонить» открывает выбор номера --- */
+  const callBtn = $('callBtn'), callSheet = $('callSheet');
+  if (callBtn && callSheet) {
+    const setCall = on => { callSheet.hidden = !on; callBtn.setAttribute('aria-expanded', String(on)); };
+    callBtn.addEventListener('click', e => { e.stopPropagation(); setCall(callSheet.hidden); });
+    document.addEventListener('click', e => { if (!callSheet.hidden && !callSheet.contains(e.target)) setCall(false); });
+    document.addEventListener('keydown', e => { if (e.code === 'Escape') setCall(false); });
+  }
+
   /* --- появление блоков при прокрутке --- */
   const rv = document.querySelectorAll('.rv');
   if (rv.length) {
