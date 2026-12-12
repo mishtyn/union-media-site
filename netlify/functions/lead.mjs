@@ -89,7 +89,7 @@ function format(lead) {
 async function sendTelegram(lead) {
   const token = Netlify.env.get('TELEGRAM_BOT_TOKEN');
   const chat = Netlify.env.get('TELEGRAM_LEADS_CHAT_ID');
-  if (!token || !chat) return false;
+  if (!token || !chat) { console.error('lead: TELEGRAM_BOT_TOKEN или TELEGRAM_LEADS_CHAT_ID не заданы'); return false; }
   try {
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
@@ -97,8 +97,12 @@ async function sendTelegram(lead) {
       body: JSON.stringify({ chat_id: chat, text: format(lead), parse_mode: 'HTML', disable_web_page_preview: true }),
       signal: AbortSignal.timeout(8000),
     });
+    if (!r.ok) {
+      const d = await r.json().catch(() => ({}));
+      console.error('lead: Telegram', r.status, d.description); // без токена
+    }
     return r.ok;
-  } catch { return false; }
+  } catch (e) { console.error('lead: Telegram недоступен', e.name); return false; }
 }
 
 export default async (req, context) => {
