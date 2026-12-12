@@ -128,9 +128,9 @@ body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
 @media (max-width: 900px) { .hero-video { max-width: 320px; } }
 .hero h1 { font-size: var(--s-hero); line-height: 1.02; letter-spacing: -.025em; }
 .hero h1 span { display: block; }
-.tube { color: transparent; -webkit-text-stroke: 1.6px #fff; text-shadow: 0 0 5px rgba(255,255,255,.7), 0 0 20px rgba(255,181,71,.6), 0 0 56px rgba(255,154,60,.4); }
-.unlit { color: transparent; -webkit-text-stroke: 1.2px #3a3f47; }
-@supports not (-webkit-text-stroke: 1px #fff) { .tube { color: var(--neon); } .unlit { color: #3a3f47; } }
+/* без text-stroke: у Unbounded пересекающиеся контуры, обводка рисует их внутри букв (прежний вид — prototype/hero/backup-tube-stroke.css) */
+.tube { color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.5), 0 0 22px rgba(255,181,71,.55), 0 0 64px rgba(255,154,60,.35); }
+.unlit { color: #1e2127; text-shadow: 0 1px 0 #2b2f36; }
 .tube.flicker { animation: on 1.6s steps(1, end) .3s both; }
 @keyframes on { 0% { opacity: .15; } 8% { opacity: 1; } 12% { opacity: .2; } 20% { opacity: 1; } 24% { opacity: .35; } 30%, 100% { opacity: 1; } }
 .hero-sub { margin-top: 32px; font-size: var(--s-lg); line-height: 1.45; max-width: 30ch; color: var(--fg); }
