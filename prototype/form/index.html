@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Форма заявки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --ink: #0b0d10; --panel: #12151a; --panel-2: #171b21; --line: #22262d; --line-2: #2f343d;
+  --mute: #8b919b; --fg: #eceef1; --amber: #ffb547; --danger: #ff7b72;
+  --grad: linear-gradient(90deg, #ffd38a, #ffb547 50%, #ff9a3c);
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --r: 14px; --ease: cubic-bezier(.3, .7, .2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #070809; color: var(--fg); font: 400 16px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+button, input, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 500; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+.eyebrow { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); margin: 0; }
+
+/* оболочка прототипа */
+.top { max-width: 1280px; margin: 0 auto; padding: 24px 16px 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.top h1 { font-size: 20px; }
+.top p { margin: 4px 0 0; color: var(--mute); font-size: 14px; }
+.switch { display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.switch button { border: 0; background: transparent; color: var(--mute); padding: 10px 16px; border-radius: 999px; cursor: pointer; font-weight: 500; }
+.switch button[aria-pressed="true"] { background: var(--fg); color: var(--ink); }
+.stage { max-width: 1280px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(3, 390px); gap: 28px; justify-content: center; }
+.col { display: grid; gap: 12px; align-content: start; }
+.col-head b { font: 500 15px/1.2 var(--f-display); display: block; }
+.col-head span { color: var(--mute); font-size: 13px; }
+.phone { position: relative; width: 390px; height: 780px; border: 1px solid var(--line-2); border-radius: 40px; background: var(--ink); overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+@media (max-width: 1260px) {
+  .stage { grid-template-columns: 390px; }
+  .col:not(.on) { display: none; }
+}
+@media (min-width: 1261px) { .switch { display: none; } }
+@media (max-width: 500px) {
+  .top { padding-top: 16px; }
+  .stage { padding: 0; grid-template-columns: 1fr; }
+  .col-head { padding: 0 16px; }
+  .phone { width: 100%; height: calc(100dvh - 150px); min-height: 560px; border-radius: 0; border-inline: 0; }
+}
+
+/* общие элементы формы */
+.scroll { flex: 1; overflow-y: auto; padding: 20px 16px 24px; }
+.foot { padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(11,13,16,.96); display: grid; gap: 8px; }
+.btn { width: 100%; min-height: 54px; border: 0; border-radius: 14px; background: var(--grad); color: #1a1205; font: 600 16px/1 var(--f-body); cursor: pointer; transition: opacity .2s, transform .15s; }
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .35; cursor: not-allowed; }
+.btn.ghost { background: var(--panel-2); color: var(--fg); border: 1px solid var(--line-2); }
+.legal { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--mute); text-align: center; }
+.legal a { color: var(--mute); }
+.lbl { display: block; font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin: 0 0 10px; }
+.lbl em { font-style: normal; text-transform: none; letter-spacing: 0; color: #646a73; }
+.input { width: 100%; min-height: 54px; padding: 0 16px; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; outline: none; font-size: 17px; transition: border-color .2s; }
+.input:focus { border-color: var(--amber); }
+.input.bad { border-color: var(--danger); }
+textarea.input { padding: 14px 16px; min-height: 96px; resize: vertical; }
+.err { color: var(--danger); font-size: 13px; min-height: 18px; margin-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; gap: 8px; transition: border-color .2s, background .2s; }
+.chip[aria-pressed="true"] { border-color: var(--amber); background: rgba(255,181,71,.1); color: #ffe2b3; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.seg button { min-height: 46px; border: 0; border-radius: 10px; background: transparent; color: var(--mute); cursor: pointer; font-weight: 500; }
+.seg button[aria-pressed="true"] { background: var(--fg); color: var(--ink); }
+.field { margin-bottom: 22px; }
+.dims { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; }
+.dims .x { color: var(--mute); }
+.unit { position: relative; }
+.unit::after { content: "см"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font: 400 13px var(--f-mono); color: var(--mute); pointer-events: none; }
+.unit .input { padding-right: 40px; }
+.attach { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 12px 16px; border: 1px dashed var(--line-2); border-radius: 14px; background: var(--panel); cursor: pointer; text-align: left; }
+.attach svg { flex: none; width: 26px; height: 26px; stroke: var(--amber); fill: none; stroke-width: 1.7; }
+.attach b { display: block; font-weight: 500; }
+.attach span { color: var(--mute); font-size: 13px; }
+.attach input { display: none; }
+.link { background: none; border: 0; padding: 8px 0; color: var(--amber); cursor: pointer; font-size: 15px; }
+
+/* глифы вывесок, как на сайте */
+.mini { font: 700 34px/1 var(--f-display); height: 46px; display: grid; place-items: center; }
+.g-face { color: #fff3da; text-shadow: 0 0 8px rgba(255,205,130,.95), 0 0 24px rgba(255,181,71,.6); }
+.g-halo { color: #0b0d10; text-shadow: 0 0 2px #fff8ea, 0 0 12px rgba(255,231,189,.9), 0 0 30px rgba(255,231,189,.45); }
+.g-box { background: linear-gradient(#fffdf7, #f1eee6); color: #1a1d22; font-size: 20px; padding: 6px 12px; border-radius: 5px; height: auto; margin-block: 6px; box-shadow: 0 0 20px rgba(255,250,235,.3); }
+.g-neon { color: transparent; -webkit-text-stroke: 1.5px #fff1d6; font-weight: 300; text-shadow: 0 0 6px #ffd591, 0 0 16px rgba(255,181,71,.85); }
+.g-plain { color: #c9ccd1; text-shadow: 0 3px 0 #5a5f68; }
+.g-q { color: var(--mute); font-weight: 500; }
+
+/* финальный экран */
+.done { flex: 1; display: grid; align-content: center; gap: 18px; padding: 24px; text-align: center; }
+.done svg { width: 72px; height: 72px; margin: 0 auto; }
+.done h2 { font-size: 22px; }
+.done p { margin: 0; color: var(--mute); }
+.next { text-align: left; border: 1px solid var(--line); border-radius: var(--r); padding: 16px; background: var(--panel); display: grid; gap: 12px; margin: 0; list-style: none; counter-reset: n; }
+.next li { display: grid; grid-template-columns: 28px 1fr; gap: 10px; font-size: 14px; counter-increment: n; }
+.next li::before { content: counter(n); width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; font: 500 12px var(--f-mono); color: var(--amber); }
+.next b { display: block; font-weight: 500; }
+.next span { color: var(--mute); }
+
+/* ====== A: мастер ====== */
+.a-head { padding: 18px 16px 0; display: grid; gap: 14px; }
+.a-bar { display: flex; align-items: center; gap: 12px; }
+.a-back { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line-2); background: var(--panel); cursor: pointer; display: grid; place-items: center; }
+.a-back svg { width: 18px; height: 18px; stroke: var(--fg); fill: none; stroke-width: 2; }
+.a-back[hidden] { display: grid; visibility: hidden; }
+.a-prog { flex: 1; height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.a-prog i { display: block; height: 100%; background: var(--grad); width: 25%; transition: width .4s var(--ease); }
+.a-step-n { font: 500 12px var(--f-mono); color: var(--mute); }
+.a-q { font-size: 23px; line-height: 1.2; }
+.a-sub { color: var(--mute); margin: 8px 0 0; font-size: 15px; }
+.a-step { display: none; animation: in .35s var(--ease); }
+.a-step.on { display: block; }
+@keyframes in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.big-opts { display: grid; gap: 10px; }
+.big-opt { display: grid; grid-template-columns: 48px 1fr 16px; gap: 14px; align-items: center; min-height: 82px; padding: 14px 16px; border: 1px solid var(--line-2); border-radius: 16px; background: var(--panel); cursor: pointer; text-align: left; transition: border-color .2s, background .2s; }
+.big-opt:active, .big-opt[aria-pressed="true"] { border-color: var(--amber); background: rgba(255,181,71,.07); }
+.big-opt .ico { width: 48px; height: 48px; border-radius: 12px; background: var(--panel-2); display: grid; place-items: center; }
+.big-opt .ico svg { width: 24px; height: 24px; stroke: var(--amber); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.big-opt b { display: block; font-weight: 600; font-size: 16px; }
+.big-opt span { color: var(--mute); font-size: 14px; }
+.big-opt .chev { width: 16px; height: 16px; stroke: var(--mute); fill: none; stroke-width: 2; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tile { display: grid; gap: 6px; justify-items: center; text-align: center; padding: 16px 10px 14px; border: 1px solid var(--line-2); border-radius: 16px; background: radial-gradient(120% 90% at 50% 110%, #1b1f26, #0d0f13 70%); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.tile[aria-pressed="true"] { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber) inset; }
+.tile b { font-weight: 500; font-size: 14px; line-height: 1.25; }
+.tile span { font: 400 12px var(--f-mono); color: var(--amber); }
+.tile.wide { grid-column: 1 / -1; grid-template-columns: auto 1fr; justify-items: start; text-align: left; align-items: center; gap: 14px; padding: 12px 16px; }
+.tile.wide .mini { height: auto; font-size: 26px; }
+.summary { display: flex; flex-wrap: wrap; gap: 6px; }
+.summary button { border: 0; background: var(--panel-2); color: var(--mute); padding: 6px 10px; border-radius: 8px; font-size: 12.5px; cursor: pointer; }
+.summary button::after { content: " ✎"; opacity: .6; }
+.or { display: flex; align-items: center; gap: 10px; color: var(--mute); font-size: 13px; margin: 18px 0 12px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* ====== B: экспресс ====== */
+.b-hero { margin-bottom: 22px; }
+.b-hero h2 { font-size: 23px; line-height: 1.2; }
+.b-hero p { color: var(--mute); margin: 8px 0 0; font-size: 15px; }
+.b-promise { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border-radius: 12px; background: rgba(255,181,71,.07); border: 1px solid rgba(255,181,71,.25); font-size: 14px; margin-bottom: 22px; }
+.b-promise b { color: #ffe2b3; font-weight: 500; }
+.b-more { overflow: hidden; max-height: 0; transition: max-height .4s var(--ease); }
+.b-more.open { max-height: 260px; }
+
+/* ====== C: диалог ====== */
+.c-top { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.c-ava { width: 40px; height: 40px; border-radius: 50%; background: var(--grad); display: grid; place-items: center; font: 700 13px var(--f-display); color: #1a1205; }
+.c-top b { display: block; font-weight: 600; font-size: 15px; }
+.c-top span { color: #7fd28b; font-size: 12.5px; }
+.c-feed { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 8px; scroll-behavior: smooth; }
+.msg { max-width: 82%; padding: 10px 14px; border-radius: 18px; font-size: 15px; line-height: 1.4; animation: pop .3s var(--ease); }
+.msg.bot { align-self: flex-start; background: var(--panel-2); border-bottom-left-radius: 6px; }
+.msg.me { align-self: flex-end; background: rgba(255,181,71,.16); color: #ffe7c2; border-bottom-right-radius: 6px; cursor: pointer; }
+.msg.me::after { content: "изменить"; display: block; font-size: 11px; color: rgba(255,231,194,.55); margin-top: 2px; text-align: right; }
+.msg.me.locked { cursor: default; } .msg.me.locked::after { content: none; }
+.typing { align-self: flex-start; display: flex; gap: 4px; padding: 14px 16px; background: var(--panel-2); border-radius: 18px; border-bottom-left-radius: 6px; }
+.typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--mute); animation: dot 1s infinite; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dot { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+@keyframes pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.c-dock { border-top: 1px solid var(--line); padding: 12px 16px calc(14px + env(safe-area-inset-bottom)); background: rgba(11,13,16,.96); min-height: 76px; }
+.c-dock .chips { justify-content: flex-end; }
+.c-dock .chip .mini { font-size: 18px; height: auto; }
+.c-dock .chip .mini.g-box { font-size: 11px; padding: 2px 6px; margin: 0; }
+.c-row { display: flex; gap: 8px; }
+.c-row .input { min-height: 50px; border-radius: 999px; }
+.c-send { flex: none; width: 50px; height: 50px; border-radius: 50%; border: 0; background: var(--grad); cursor: pointer; display: grid; place-items: center; }
+.c-send svg { width: 20px; height: 20px; stroke: #1a1205; fill: none; stroke-width: 2.2; }
+.c-send[disabled] { opacity: .35; }
+.c-dock .err { text-align: center; margin: 6px 0 0; min-height: 0; }
+.c-dock .legal { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div><h1>Форма заявки: 3 варианта</h1><p>Прототип для согласования. Всё кликается, данные никуда не уходят.</p></div>
+  <div class="switch" role="group" aria-label="Вариант">
+    <button type="button" data-v="a" aria-pressed="true">A · Мастер</button>
+    <button type="button" data-v="b" aria-pressed="false">B · Экспресс</button>
+    <button type="button" data-v="c" aria-pressed="false">C · Диалог</button>
+  </div>
+</header>
+
+<main class="stage">
+
+  <!-- ============ A ============ -->
+  <section class="col on" data-col="a">
+    <div class="col-head"><b>A. Пошаговый мастер</b><span>Один вопрос на экран, 4 шага. Рекомендую.</span></div>
+    <div class="phone"><div class="screen" id="A">
+      <div class="a-head">
+        <div class="a-bar">
+          <button class="a-back" type="button" aria-label="Назад" hidden><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="a-prog"><i></i></div>
+          <span class="a-step-n">1 / 4</span>
+        </div>
+        <div class="summary"></div>
+      </div>
+      <div class="scroll">
+        <!-- шаг 1 -->
+        <div class="a-step on" data-step="start">
+          <p class="eyebrow">Расчёт за 1 минуту</p>
+          <h2 class="a-q" style="margin-top:10px">С чего начнём?</h2>
+          <p class="a-sub">Выберите, что у вас уже есть.</p>
+          <div class="big-opts" style="margin-top:20px">
+            <button class="big-opt" type="button" data-start="dims"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 17h18M3 17V7M21 17V7M7 17v-3M11 17v-4M15 17v-3M19 17v-4"/></svg></span><span><b>Знаю размеры</b><span>Посчитаем по ширине и высоте</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button class="big-opt" type="button" data-start="file"><span class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/></svg></span><span><b>Есть макет или фото</b><span>Пришлёте файл, посчитаем по нему</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+            <button class="big-opt" type="button" data-start="help"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/></svg></span><span><b>Пока не знаю</b><span>Подберём вывеску вместе</span></span><svg class="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+        <!-- шаг 2 -->
+        <div class="a-step" data-step="type">
+          <h2 class="a-q">Какая вывеска нужна?</h2>
+          <p class="a-sub">Цена ориентировочная, точную назовёт менеджер.</p>
+          <div class="tiles" style="margin-top:20px">
+            <button class="tile" type="button" data-type="Буквы с лицевой подсветкой"><i class="mini g-face">Б</i><b>Буквы, светится лицо</b><span>от 1 200 BYN</span></button>
+            <button class="tile" type="button" data-type="Буквы с контражуром"><i class="mini g-halo">Б</i><b>Буквы с контражуром</b><span>от 1 300 BYN</span></button>
+            <button class="tile" type="button" data-type="Световой короб"><i class="mini g-box">Б</i><b>Световой короб</b><span>от 1 200 BYN</span></button>
+            <button class="tile" type="button" data-type="Неоновая вывеска"><i class="mini g-neon">Б</i><b>Неоновая вывеска</b><span>под расчёт</span></button>
+            <button class="tile" type="button" data-type="Буквы без подсветки"><i class="mini g-plain">Б</i><b>Буквы без подсветки</b><span>от 300 BYN</span></button>
+            <button class="tile" type="button" data-type="Табличка или указатель"><i class="mini g-plain" style="font-size:22px">▭</i><b>Табличка, указатель</b><span>от 25 BYN</span></button>
+            <button class="tile wide" type="button" data-type="Не знаю, подскажите"><i class="mini g-q">?</i><b>Не знаю, подскажите, что лучше</b></button>
+          </div>
+        </div>
+        <!-- шаг 3: размеры -->
+        <div class="a-step" data-step="dims">
+          <h2 class="a-q">Какого размера?</h2>
+          <p class="a-sub">Можно примерно, менеджер уточнит на замере.</p>
+          <div class="field" style="margin-top:20px">
+            <div class="dims">
+              <div><span class="lbl">Ширина</span><div class="unit"><input class="input" id="a-w" type="number" inputmode="numeric" placeholder="320"></div></div>
+              <span class="x" style="padding-top:22px">×</span>
+              <div><span class="lbl">Высота</span><div class="unit"><input class="input" id="a-h" type="number" inputmode="numeric" placeholder="60"></div></div>
+            </div>
+          </div>
+          <div class="or">или примерно по ширине</div>
+          <div class="chips" data-group="approx">
+            <button class="chip" type="button" aria-pressed="false">до 1 м</button>
+            <button class="chip" type="button" aria-pressed="false">1–3 м</button>
+            <button class="chip" type="button" aria-pressed="false">3–6 м</button>
+            <button class="chip" type="button" aria-pressed="false">больше 6 м</button>
+          </div>
+          <div class="field" style="margin-top:26px">
+            <span class="lbl">Монтаж</span>
+            <div class="seg" data-group="mount"><button type="button" aria-pressed="true">Нужен</button><button type="button" aria-pressed="false">Не нужен</button><button type="button" aria-pressed="false">Нужен + снять старую</button></div>
+          </div>
+        </div>
+        <!-- шаг 3: файл -->
+        <div class="a-step" data-step="file">
+          <h2 class="a-q">Пришлите макет или фото фасада</h2>
+          <p class="a-sub">Подойдёт даже фото с телефона или эскиз от руки.</p>
+          <div class="field" style="margin-top:20px">
+            <label class="attach"><input type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg" data-files><svg viewBox="0 0 24 24"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8.5-8.5"/></svg><span><b data-fname>Выбрать файлы</b><span>PDF, AI, CDR, JPG, PNG</span></span></label>
+          </div>
+          <div class="field"><span class="lbl">Комментарий <em>необязательно</em></span><textarea class="input" placeholder="Где будет висеть, примерный размер, сроки"></textarea></div>
+        </div>
+        <!-- шаг 3: не знаю -->
+        <div class="a-step" data-step="help">
+          <h2 class="a-q">Когда нужна вывеска?</h2>
+          <p class="a-sub">От срока зависит, что успеем сделать.</p>
+          <div class="big-opts" style="margin-top:20px" data-group="when">
+            <button class="big-opt" type="button" aria-pressed="false" style="grid-template-columns:1fr;min-height:60px"><b>Срочно, на этой неделе</b></button>
+            <button class="big-opt" type="button" aria-pressed="true" style="grid-template-columns:1fr;min-height:60px"><b>В течение 2–3 недель</b></button>
+            <button class="big-opt" type="button" aria-pressed="false" style="grid-template-columns:1fr;min-height:60px"><b>Через 1–3 месяца</b></button>
+          </div>
+          <div class="field" style="margin-top:26px">
+            <span class="lbl">Монтаж</span>
+            <div class="seg" data-group="mount" style="grid-template-columns:1fr 1fr"><button type="button" aria-pressed="true">Нужен</button><button type="button" aria-pressed="false">Не нужен</button></div>
+          </div>
+        </div>
+        <!-- шаг 4: контакт -->
+        <div class="a-step" data-step="contact">
+          <h2 class="a-q">Куда прислать расчёт?</h2>
+          <p class="a-sub">Ответим в течение часа в рабочее время.</p>
+          <div class="field" style="margin-top:20px">
+            <div class="seg" data-group="channel"><button type="button" aria-pressed="true">Telegram</button><button type="button" aria-pressed="false">Viber</button><button type="button" aria-pressed="false">Звонок</button></div>
+          </div>
+          <div class="field"><span class="lbl">Телефон</span><input class="input" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" data-phone><div class="err"></div></div>
+          <div class="field"><span class="lbl">Имя <em>необязательно</em></span><input class="input" type="text" autocomplete="name" placeholder="Как к вам обращаться"></div>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn" type="button" data-next hidden>Далее</button>
+        <p class="legal" data-legal hidden>Нажимая кнопку, вы соглашаетесь с <a href="#">политикой обработки данных</a>. Макет бесплатно при заказе.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ============ B ============ -->
+  <section class="col" data-col="b">
+    <div class="col-head"><b>B. Экспресс</b><span>Один короткий экран, минимум полей.</span></div>
+    <div class="phone"><div class="screen" id="B">
+      <div class="scroll">
+        <div class="b-hero">
+          <p class="eyebrow">Расчёт</p>
+          <h2 style="margin-top:10px">Оставьте телефон, посчитаем вывеску</h2>
+          <p>Менеджер сам уточнит детали и пришлёт цену и срок.</p>
+        </div>
+        <div class="b-promise"><span>✦</span><span><b>Макет бесплатно</b> при заказе. Цену фиксируем в договоре.</span></div>
+        <div class="field">
+          <span class="lbl">Что нужно <em>можно несколько</em></span>
+          <div class="chips" data-multi>
+            <button class="chip" type="button" aria-pressed="false">Объёмные буквы</button>
+            <button class="chip" type="button" aria-pressed="false">Световой короб</button>
+            <button class="chip" type="button" aria-pressed="false">Неон</button>
+            <button class="chip" type="button" aria-pressed="false">Табличка</button>
+            <button class="chip" type="button" aria-pressed="false">Пока не знаю</button>
+          </div>
+        </div>
+        <div class="field">
+          <label class="attach"><input type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg" data-files><svg viewBox="0 0 24 24"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8.5-8.5"/></svg><span><b data-fname>Прикрепить фото фасада или макет</b><span>Необязательно, но так посчитаем точнее</span></span></label>
+          <button class="link" type="button" data-more>+ Указать размеры</button>
+          <div class="b-more">
+            <div class="dims" style="padding-top:6px">
+              <div class="unit"><input class="input" type="number" inputmode="numeric" placeholder="Ширина" aria-label="Ширина, см"></div>
+              <span class="x">×</span>
+              <div class="unit"><input class="input" type="number" inputmode="numeric" placeholder="Высота" aria-label="Высота, см"></div>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <span class="lbl">Куда прислать расчёт</span>
+          <div class="seg" data-group="channel" style="margin-bottom:10px"><button type="button" aria-pressed="true">Telegram</button><button type="button" aria-pressed="false">Viber</button><button type="button" aria-pressed="false">Звонок</button></div>
+          <input class="input" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" aria-label="Телефон" data-phone><div class="err"></div>
+        </div>
+      </div>
+      <div class="foot">
+        <button class="btn" type="button" data-submit>Получить расчёт</button>
+        <p class="legal">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой обработки данных</a>.</p>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- ============ C ============ -->
+  <section class="col" data-col="c">
+    <div class="col-head"><b>C. Диалог</b><span>Как переписка в мессенджере, ответы кнопками.</span></div>
+    <div class="phone"><div class="screen" id="C">
+      <div class="c-top"><div class="c-ava">UM</div><div><b>Менеджер Union Media</b><span>● на связи, отвечаем за час</span></div></div>
+      <div class="c-feed" aria-live="polite"></div>
+      <div class="c-dock"></div>
+    </div></div>
+  </section>
+
+</main>
+
+<template id="done-tpl">
+  <div class="done">
+    <svg viewBox="0 0 72 72" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffd38a"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs><circle cx="36" cy="36" r="32" fill="none" stroke="url(#g)" stroke-width="2.5"/><path d="M24 37l8 8 16-18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>Заявка у менеджера</h2>
+    <p data-done-text></p>
+    <ol class="next">
+      <li><div><b>Проверим данные</b><span>Уточним место монтажа, попросим фото фасада.</span></div></li>
+      <li><div><b>Пришлём расчёт</b><span>Цена и срок изготовления.</span></div></li>
+      <li><div><b>Нарисуем макет бесплатно</b><span>Покажем вывеску на вашем фасаде до оплаты.</span></div></li>
+    </ol>
+    <button class="btn ghost" type="button" data-reset>Начать заново</button>
+  </div>
+</template>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* переключатель вариантов (на узких экранах) */
+  $$('.switch button').forEach(b => b.addEventListener('click', () => {
+    $$('.switch button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('.col').forEach(c => c.classList.toggle('on', c.dataset.col === b.dataset.v));
+  }));
+
+  /* общие: одиночный выбор, маска телефона, файлы */
+  const single = root => $$('[data-group]', root).forEach(g => g.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    $$('button', g).forEach(x => x.setAttribute('aria-pressed', x === b));
+    g.dispatchEvent(new CustomEvent('pick', { detail: b.textContent.trim(), bubbles: true }));
+  }));
+  const mask = v => {
+    let d = v.replace(/\D/g, '');
+    if (d.startsWith('80')) d = '375' + d.slice(2);
+    if (!d.startsWith('375')) d = '375' + d.replace(/^3?7?5?/, '');
+    d = d.slice(0, 12);
+    const p = [d.slice(3, 5), d.slice(5, 8), d.slice(8, 10), d.slice(10, 12)];
+    let s = '+375';
+    if (p[0]) s += ' (' + p[0] + (p[0].length === 2 ? ')' : '');
+    if (p[1]) s += ' ' + p[1];
+    if (p[2]) s += '-' + p[2];
+    if (p[3]) s += '-' + p[3];
+    return s;
+  };
+  const phoneOk = v => v.replace(/\D/g, '').length === 12;
+  const bindPhone = inp => {
+    inp.addEventListener('focus', () => { if (!inp.value) inp.value = '+375 ('; });
+    inp.addEventListener('input', () => { inp.value = mask(inp.value); inp.classList.remove('bad'); const e = inp.nextElementSibling; if (e?.classList.contains('err')) e.textContent = ''; });
+  };
+  const checkPhone = inp => {
+    if (phoneOk(inp.value)) return true;
+    inp.classList.add('bad');
+    const e = inp.nextElementSibling; if (e?.classList.contains('err')) e.textContent = 'Проверьте номер: нужно 9 цифр после +375';
+    inp.focus(); return false;
+  };
+  $$('[data-phone]').forEach(bindPhone);
+  $$('[data-files]').forEach(inp => inp.addEventListener('change', () => {
+    const n = inp.files.length; const t = $('[data-fname]', inp.closest('.attach'));
+    t.textContent = n ? (n === 1 ? inp.files[0].name : `Выбрано файлов: ${n}`) : 'Выбрать файлы';
+  }));
+  const done = (screen, text, reset) => {
+    const node = $('#done-tpl').content.cloneNode(true);
+    $('[data-done-text]', node).textContent = text;
+    $('[data-reset]', node).addEventListener('click', reset);
+    screen.dataset.html ??= screen.innerHTML;
+    screen.replaceChildren(node);
+  };
+  const doneText = (ch, ph) => ch === 'Звонок' ? `Перезвоним на ${ph} и назовём цену и срок.` : `Пришлём расчёт в ${ch} на ${ph}.`;
+
+  /* ====== A ====== */
+  function initA() {
+    const A = $('#A');
+    single(A);
+    const st = { start: null, type: null, size: null };
+    let path = ['start'];
+    const flows = { dims: ['start', 'type', 'dims', 'contact'], file: ['start', 'file', 'contact'], help: ['start', 'type', 'help', 'contact'] };
+    const labels = { dims: 'Знаю размеры', file: 'Есть макет', help: 'Пока не знаю' };
+    const next = $('[data-next]', A), back = $('.a-back', A), legal = $('[data-legal]', A);
+    const w = $('#a-w', A), h = $('#a-h', A), approx = $('[data-group="approx"]', A);
+
+    const render = () => {
+      const cur = path.at(-1), flow = flows[st.start] || flows.dims;
+      $$('.a-step', A).forEach(s => s.classList.toggle('on', s.dataset.step === cur));
+      const i = flow.indexOf(cur) + 1;
+      $('.a-prog i', A).style.width = (i / flow.length * 100) + '%';
+      $('.a-step-n', A).textContent = `${i} / ${flow.length}`;
+      back.hidden = path.length === 1;
+      // в шагах с карточками переход по тапу, кнопка не нужна
+      next.hidden = cur === 'start' || cur === 'type';
+      next.textContent = cur === 'contact' ? 'Получить расчёт' : 'Далее';
+      legal.hidden = cur !== 'contact';
+      if (cur === 'dims') next.disabled = !(w.value && h.value) && !st.size;
+      else next.disabled = false;
+      const chips = [];
+      if (st.start && path.length > 1) chips.push(['start', labels[st.start]]);
+      if (st.type && path.indexOf('type') > -1 && cur !== 'type') chips.push(['type', st.type]);
+      if (path.includes('contact') && st.size) chips.push(['dims', st.size]);
+      $('.summary', A).innerHTML = chips.map(([k, t]) => `<button type="button" data-go="${k}">${t}</button>`).join('');
+      $('.scroll', A).scrollTop = 0;
+    };
+    const go = step => { path.push(step); render(); };
+
+    A.addEventListener('click', e => {
+      const s = e.target.closest('[data-start]');
+      if (s) { st.start = s.dataset.start; path = ['start']; go(flows[st.start][1]); return; }
+      const t = e.target.closest('[data-type]');
+      if (t) { $$('.tile', A).forEach(x => x.setAttribute('aria-pressed', x === t)); st.type = t.dataset.type; setTimeout(() => go(flows[st.start][2]), 180); return; }
+      const g = e.target.closest('[data-go]');
+      if (g) { path = path.slice(0, path.indexOf(g.dataset.go) + 1); render(); }
+    });
+    back.addEventListener('click', () => { path.pop(); render(); });
+    [w, h].forEach(inp => inp.addEventListener('input', () => {
+      $$('button', approx).forEach(x => x.setAttribute('aria-pressed', false));
+      st.size = w.value && h.value ? `${w.value} × ${h.value} см` : null; render();
+    }));
+    approx.addEventListener('pick', e => { w.value = h.value = ''; st.size = 'ширина ' + e.detail; render(); });
+    next.addEventListener('click', () => {
+      const cur = path.at(-1), flow = flows[st.start];
+      if (cur === 'contact') {
+        const ph = $('[data-phone]', A); if (!checkPhone(ph)) return;
+        const ch = $('[data-group="channel"] [aria-pressed="true"]', A).textContent;
+        done(A, doneText(ch, ph.value), () => { A.innerHTML = A.dataset.html; delete A.dataset.html; initA(); $$('[data-phone]', A).forEach(bindPhone); });
+        return;
+      }
+      go(flow[flow.indexOf(cur) + 1]);
+    });
+    $$('[data-files]', A).forEach(inp => inp.addEventListener('change', () => {
+      const n = inp.files.length; $('[data-fname]', inp.closest('.attach')).textContent = n ? (n === 1 ? inp.files[0].name : `Выбрано файлов: ${n}`) : 'Выбрать файлы';
+    }));
+    render();
+  }
+  initA();
+
+  /* ====== B ====== */
+  function initB() {
+    const B = $('#B');
+    single(B);
+    $('[data-multi]', B).addEventListener('click', e => {
+      const b = e.target.closest('.chip'); if (b) b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    });
+    $('[data-more]', B).addEventListener('click', e => { $('.b-more', B).classList.add('open'); e.target.remove(); });
+    $('[data-submit]', B).addEventListener('click', () => {
+      const ph = $('[data-phone]', B); if (!checkPhone(ph)) return;
+      const ch = $('[data-group="channel"] [aria-pressed="true"]', B).textContent;
+      done(B, doneText(ch, ph.value), () => { B.innerHTML = B.dataset.html; delete B.dataset.html; initB(); $$('[data-phone]', B).forEach(bindPhone); $$('[data-files]', B).forEach(inp => inp.addEventListener('change', () => { const n = inp.files.length; $('[data-fname]', inp.closest('.attach')).textContent = n ? (n === 1 ? inp.files[0].name : `Выбрано файлов: ${n}`) : 'Прикрепить фото фасада или макет'; })); });
+    });
+  }
+  initB();
+
+  /* ====== C ====== */
+  const C = $('#C'), feed = $('.c-feed', C), dock = $('.c-dock', C);
+  const glyph = { 'Буквы с подсветкой': 'g-face', 'Контражур': 'g-halo', 'Световой короб': 'g-box', 'Неон': 'g-neon', 'Без подсветки': 'g-plain' };
+  const Q = {
+    start: { say: ['Здравствуйте! Посчитаю вывеску за минуту.', 'С чего начнём?'], opts: ['Знаю размеры', 'Есть макет или фото', 'Пока не знаю'], next: a => a === 'Есть макет или фото' ? 'file' : 'type' },
+    type: { say: ['Какая вывеска ближе?'], opts: ['Буквы с подсветкой', 'Контражур', 'Световой короб', 'Неон', 'Без подсветки', 'Подскажите'], next: () => C.state.start === 'Знаю размеры' ? 'size' : 'when' },
+    size: { say: ['Какой примерно размер? Напишите ширину × высоту в см или выберите.'], opts: ['до 1 м', '1–3 м', '3–6 м', 'больше 6 м'], input: { ph: 'Например, 320 × 60', mode: 'text' }, next: () => 'mount' },
+    file: { say: ['Отлично, пришлите файл. Подойдёт даже фото фасада с телефона.'], file: true, next: () => 'mount' },
+    when: { say: ['Когда нужна вывеска?'], opts: ['Срочно', 'Через 2–3 недели', 'Через 1–3 месяца'], next: () => 'mount' },
+    mount: { say: ['Монтаж делаем сами. Нужен?'], opts: ['Да, нужен', 'Нужен, и снять старую', 'Не нужен'], next: () => 'channel' },
+    channel: { say: ['Почти всё. Куда прислать расчёт?'], opts: ['Telegram', 'Viber', 'Позвоните мне'], next: () => 'phone' },
+    phone: { say: ['Оставьте номер телефона:'], phone: true, next: () => null }
+  };
+  const order = [];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const scrollDown = () => feed.scrollTop = feed.scrollHeight;
+  async function ask(key) {
+    const q = Q[key]; dock.innerHTML = '';
+    for (const line of q.say) {
+      const t = document.createElement('div'); t.className = 'typing'; t.innerHTML = '<i></i><i></i><i></i>';
+      feed.append(t); scrollDown(); await wait(550); t.remove();
+      const m = document.createElement('div'); m.className = 'msg bot'; m.textContent = line; m.dataset.q = key;
+      feed.append(m); scrollDown(); await wait(120);
+    }
+    renderDock(key);
+  }
+  function renderDock(key) {
+    const q = Q[key]; dock.innerHTML = '';
+    if (q.opts) {
+      const c = document.createElement('div'); c.className = 'chips';
+      q.opts.forEach(o => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'chip';
+        b.innerHTML = (glyph[o] ? `<i class="mini ${glyph[o]}">Б</i>` : '') + o;
+        b.addEventListener('click', () => answer(key, o)); c.append(b);
+      });
+      dock.append(c);
+    }
+    if (q.input || q.phone) {
+      const row = document.createElement('div'); row.className = 'c-row'; if (q.opts) row.style.marginTop = '10px';
+      row.innerHTML = `<input class="input" ${q.phone ? 'type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__"' : `type="text" placeholder="${q.input.ph}"`}><button class="c-send" type="button" aria-label="Отправить" disabled><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`;
+      const inp = $('input', row), send = $('button', row);
+      if (q.phone) bindPhone(inp);
+      inp.addEventListener('input', () => send.disabled = q.phone ? !phoneOk(inp.value) : !inp.value.trim());
+      const go = () => { if (send.disabled) { if (q.phone) err.textContent = 'Нужно 9 цифр после +375'; return; } answer(key, inp.value.trim()); };
+      send.addEventListener('click', go); inp.addEventListener('keydown', e => e.key === 'Enter' && go());
+      dock.append(row);
+      const err = document.createElement('p'); err.className = 'err'; dock.append(err);
+      if (q.phone) { const l = document.createElement('p'); l.className = 'legal'; l.innerHTML = 'Отправляя номер, вы соглашаетесь с <a href="#">политикой обработки данных</a>.'; dock.append(l); }
+    }
+    if (q.file) {
+      const c = document.createElement('div'); c.className = 'chips';
+      c.innerHTML = `<label class="chip"><input type="file" multiple hidden>📎 Прикрепить файл</label><button class="chip" type="button">Пришлю позже</button>`;
+      $('input', c).addEventListener('change', e => e.target.files.length && answer(key, '📎 ' + (e.target.files.length === 1 ? e.target.files[0].name : `Файлов: ${e.target.files.length}`)));
+      $('button', c).addEventListener('click', () => answer(key, 'Пришлю позже в мессенджер'));
+      dock.append(c);
+    }
+    scrollDown();
+  }
+  function answer(key, text) {
+    C.state[key] = text;
+    const m = document.createElement('div'); m.className = 'msg me'; m.textContent = text; m.dataset.a = key;
+    m.addEventListener('click', () => {
+      if (m.classList.contains('locked')) return;
+      // откатываем ленту к этому вопросу и задаём его заново
+      const firstQ = $$(`.msg.bot[data-q="${key}"]`, feed).at(-1);
+      while (firstQ.nextSibling) firstQ.nextSibling.remove();
+      order.splice(order.indexOf(key) + 1);
+      renderDock(key);
+    });
+    feed.append(m); order.push(key); scrollDown();
+    const nk = Q[key].next(text);
+    if (nk) ask(nk); else finish();
+  }
+  async function finish() {
+    dock.innerHTML = ''; $$('.msg.me', feed).forEach(m => m.classList.add('locked'));
+    await wait(400);
+    const ch = C.state.channel === 'Позвоните мне' ? 'Звонок' : C.state.channel;
+    const m = document.createElement('div'); m.className = 'msg bot';
+    m.textContent = 'Спасибо! Заявка у менеджера. ' + doneText(ch, C.state.phone) + ' Макет нарисуем бесплатно.';
+    feed.append(m); scrollDown();
+    dock.innerHTML = '<button class="btn ghost" type="button">Начать заново</button>';
+    $('button', dock).addEventListener('click', startC);
+  }
+  function startC() { feed.innerHTML = ''; order.length = 0; C.state = {}; ask('start'); }
+  startC();
+})();
+</script>
+</body>
+</html>

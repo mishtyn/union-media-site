@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Заголовок главной</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root {
+  --ink: #0b0d10; --panel: #12151a; --line: #22262d; --line-2: #2f343d;
+  --mute: #8b919b; --fg: #eceef1; --amber: #ffb547;
+  --grad: linear-gradient(90deg, #ffd38a, #ffb547 50%, #ff9a3c);
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "Onest", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #070809; color: var(--fg); font: 400 16px/1.5 var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+button { font: inherit; color: inherit; }
+p { margin: 0; }
+
+/* оболочка прототипа */
+.top { max-width: 1280px; margin: 0 auto; padding: 24px 16px 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+.top h1 { font: 500 20px/1.2 var(--f-display); margin: 0; }
+.top p { margin-top: 4px; color: var(--mute); font-size: 14px; max-width: 70ch; }
+.tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.switch { display: inline-flex; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+.switch button { border: 0; background: transparent; color: var(--mute); padding: 10px 16px; border-radius: 999px; cursor: pointer; font-weight: 500; }
+.switch button[aria-pressed="true"] { background: var(--fg); color: var(--ink); }
+.stage { max-width: 1280px; margin: 0 auto; padding: 16px; display: grid; grid-template-columns: repeat(auto-fill, 390px); gap: 36px 28px; justify-content: center; }
+.col { display: grid; gap: 12px; align-content: start; }
+.col-head b { font: 500 15px/1.2 var(--f-display); display: block; }
+.col-head span { color: var(--mute); font-size: 13px; }
+.frame { position: relative; width: 390px; height: 720px; border: 1px solid var(--line-2); border-radius: 40px; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); container-type: inline-size; background: var(--ink); }
+body.desk .stage { grid-template-columns: minmax(0, 1160px); }
+body.desk .frame { width: 100%; height: auto; min-height: 620px; border-radius: 18px; }
+
+/* мини-шапка */
+.bar { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--line); background: rgba(11,13,16,.6); }
+.logo { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); display: grid; place-items: center; font: 700 13px/1 var(--f-display); background: #0f1216; }
+.bar .ph { font: 400 12px/1.5 var(--f-mono); color: var(--fg); text-align: right; }
+.bar .ph b { font-weight: 400; color: var(--mute); font-size: 9px; letter-spacing: .12em; margin-right: 6px; }
+
+/* общий герой */
+.hero { position: relative; padding: 44px 20px 48px; overflow: hidden; isolation: isolate; }
+body.desk .hero { padding: 88px 64px 96px; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.eyebrow { font: 500 11px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.hero h2 { margin: 22px 0 0; font-family: var(--f-display); font-weight: 500; font-size: clamp(38px, 11.6cqi, 92px); line-height: 1.04; letter-spacing: -.025em; }
+.hero h2 span { display: block; }
+.sub { margin-top: 28px; font-size: 19px; line-height: 1.45; max-width: 30ch; }
+body.desk .sub { font-size: 22px; }
+.sub em { font-style: normal; color: var(--mute); }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.btn { display: inline-flex; align-items: center; padding: 15px 24px; border-radius: 999px; border: 1px solid var(--line-2); font-weight: 500; font-size: 15px; text-decoration: none; }
+.btn-lit { background: #fff; color: var(--ink); border-color: #fff; box-shadow: 0 0 0 1px rgba(255,255,255,.4), 0 0 30px rgba(255,181,71,.35); }
+
+.flicker { animation: on 1.6s steps(1, end) .3s both; }
+@keyframes on { 0% { opacity: .15; } 8% { opacity: 1; } 12% { opacity: .2; } 20% { opacity: 1; } 24% { opacity: .35; } 30%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .flicker { animation: none; } }
+
+/* A — заливка + свечение (без обводки) */
+.v-a .hero::before { filter: blur(20px); inset: -20% -10% auto; height: 120%;
+  background: radial-gradient(34% 30% at 22% 30%, rgba(255,181,71,.16), transparent 70%), radial-gradient(30% 28% at 70% 18%, rgba(255,154,60,.14), transparent 70%), radial-gradient(30% 30% at 84% 70%, rgba(255,181,71,.10), transparent 70%); }
+.v-a .lit { color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.5), 0 0 22px rgba(255,181,71,.55), 0 0 64px rgba(255,154,60,.35); }
+.v-a .off { color: #1e2127; text-shadow: 0 1px 0 #2b2f36; }
+
+/* B — тонкая неоновая трубка на кирпиче */
+.v-b .frame { background: #120f0d; }
+.v-b .hero::before { background:
+  radial-gradient(70% 45% at 30% 30%, rgba(255,170,80,.20), transparent 70%),
+  radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(0,0,0,.75)),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='56'%3E%3Cg fill='none' stroke='%23000' stroke-opacity='.55' stroke-width='2'%3E%3Cpath d='M0 1H64M0 29H64M1 0V28M33 28V56'/%3E%3C/g%3E%3C/svg%3E"),
+  linear-gradient(#1d1714, #141110); }
+.v-b .hero h2 { font-weight: 300; letter-spacing: -.01em; }
+.v-b .lit { color: #fff4e0; text-shadow: 0 0 2px #fff, 0 0 8px rgba(255,214,150,.9), 0 0 18px rgba(255,181,71,.85), 0 0 40px rgba(255,154,60,.6), 0 0 80px rgba(255,154,60,.35); }
+.v-b .off { color: #3a332d; text-shadow: 0 1px 0 rgba(0,0,0,.6); }
+
+/* C — контражур: тёмные буквы, свет за ними */
+.v-c .frame { background: #15171b; }
+.v-c .hero::before { background:
+  radial-gradient(90% 40% at 35% 32%, rgba(255,181,71,.10), transparent 70%),
+  repeating-linear-gradient(0deg, rgba(255,255,255,.012) 0 2px, transparent 2px 5px),
+  linear-gradient(180deg, #1b1e23, #101215 80%); }
+.v-c .lit { color: #121418; text-shadow: 0 0 1px rgba(255,220,170,.9), 0 0 10px rgba(255,190,100,.85), 0 0 28px rgba(255,170,70,.7), 0 0 60px rgba(255,154,60,.5), 0 0 110px rgba(255,154,60,.3); }
+.v-c .off { color: #121418; text-shadow: 0 1px 0 #262a31, 0 -1px 0 #0a0b0d; }
+
+/* D — объёмные буквы с лицевой подсветкой */
+.v-d .hero::before { background:
+  radial-gradient(60% 38% at 40% 0%, rgba(255,226,180,.16), transparent 75%),
+  linear-gradient(180deg, #111418, #0b0d10 70%); }
+.v-d .hero h2 { font-weight: 700; letter-spacing: -.03em; }
+.v-d .lit { color: #ffd38a; text-shadow: 1px 1px 0 #e09a3a, 2px 2px 0 #b9771f, 3px 3px 0 #96601a, 4px 4px 0 #764b14, 5px 5px 0 #57370e, 0 0 36px rgba(255,181,71,.35), 8px 16px 30px rgba(0,0,0,.8); }
+.v-d .off { color: #22262c; text-shadow: 1px 1px 0 #1a1d22, 2px 2px 0 #16181c, 3px 3px 0 #121418, 4px 4px 0 #0e1013, 6px 12px 22px rgba(0,0,0,.7); }
+
+/* E — одно слово крупно, прожектор сверху */
+.v-e .hero::before { background:
+  conic-gradient(from 160deg at 60% -10%, transparent 0deg, rgba(255,214,160,.10) 15deg, rgba(255,214,160,.16) 22deg, rgba(255,214,160,.10) 30deg, transparent 45deg),
+  radial-gradient(50% 30% at 55% 38%, rgba(255,181,71,.14), transparent 70%); }
+.v-e .hero h2 .small { font-size: .62em; color: var(--fg); letter-spacing: -.01em; }
+.v-e .hero h2 .big { font-size: clamp(64px, 19cqi, 168px); line-height: .98; font-weight: 700; letter-spacing: -.04em;
+  background: linear-gradient(180deg, #fff3da, #ffc766 45%, #ff9a3c); -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 14px rgba(255,181,71,.45)) drop-shadow(0 0 40px rgba(255,154,60,.3)); }
+.v-e .hero h2 .off { font-size: .62em; font-weight: 300; color: #4a4f58; margin-top: .25em; }
+
+/* F — лайтбокс: «видно» горит табличкой, «нет» — погасшая */
+.v-f .hero::before { background: radial-gradient(60% 40% at 30% 30%, rgba(255,181,71,.12), transparent 70%); }
+.v-f .hero h2 { font-size: clamp(34px, 10.4cqi, 84px); }
+.v-f .box { display: inline-block !important; padding: .16em .32em .2em; border-radius: .14em; }
+.v-f .box + .box { margin-top: .18em; }
+.v-f .lit { color: var(--ink); background: linear-gradient(180deg, #fffaf0, #ffe2b0); box-shadow: 0 0 0 1px rgba(255,255,255,.6) inset, 0 0 28px rgba(255,190,100,.55), 0 0 90px rgba(255,154,60,.35); }
+.v-f .off { color: #3a3f47; background: #14171c; box-shadow: 0 0 0 1px #262a31 inset; }
+
+/* заметки */
+.note { color: var(--mute); font-size: 13px; line-height: 1.5; }
+.note b { color: var(--fg); font-weight: 500; }
+.intro { max-width: 1280px; margin: 0 auto; padding: 0 16px 8px; }
+.intro .note { max-width: 80ch; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Заголовок главной — 6 вариантов</h1>
+    <p>Тот же текст, разные способы «зажечь» буквы и разный фон. Палитра прежняя: графит, белый, янтарь.</p>
+  </div>
+  <div class="tools">
+    <div class="switch" role="group" aria-label="Ширина">
+      <button type="button" data-mode="phone" aria-pressed="true">Телефон</button>
+      <button type="button" data-mode="desk" aria-pressed="false">Десктоп</button>
+    </div>
+    <div class="switch"><button type="button" id="replay">↻ Зажечь заново</button></div>
+  </div>
+</header>
+<div class="intro"><p class="note"><b>Почему сейчас выглядит «грязно»:</b> шрифт Unbounded собран из пересекающихся контуров, а обводка (<code>text-stroke</code>) рисует и эти внутренние линии — отсюда лишние штрихи внутри «В», «Д», «б». Во всех вариантах ниже обводки нет, поэтому артефактов нет.</p></div>
+
+<main class="stage" id="stage"></main>
+
+<template id="tpl">
+  <div class="frame">
+    <div class="bar"><div class="logo">UM</div><div class="ph"><div><b>МТС</b>+375 33 350-89-84</div><div><b>ВЕЛКОМ</b>+375 29 117-74-48</div></div></div>
+    <section class="hero">
+      <p class="eyebrow">Наружная реклама · вся Беларусь</p>
+      <h2></h2>
+      <p class="sub">Вывески под ключ для магазинов, салонов и ТЦ. <em>Дизайн бесплатно, изготовление от 2 дней, монтаж за день, гарантия 24 месяца.</em></p>
+      <div class="cta"><a class="btn btn-lit" href="#">Рассчитать стоимость</a><a class="btn" href="#">Смотреть услуги</a></div>
+    </section>
+  </div>
+</template>
+
+<script>
+const std = '<span class="lit flicker">Вас либо видно.</span><span class="off">Либо нет.</span>';
+const variants = [
+  { k: 'a', t: 'A · Заливка + свечение', d: 'Самый близкий к текущему: белые буквы со светом вокруг, без обводки. Чисто и читается на любом экране.', h: std },
+  { k: 'b', t: 'B · Тонкая трубка на кирпиче', d: 'Тонкое начертание как настоящий неон, тёплый ореол. Фон — тёмная кирпичная стена с пятном света.', h: std },
+  { k: 'c', t: 'C · Контражур', d: 'Буквы тёмные, свет идёт из-за них на стену — так выглядят объёмные буквы с контражурной подсветкой.', h: std },
+  { k: 'd', t: 'D · Объёмные буквы', d: 'Буквы с торцом и лицевой подсветкой янтарём. «Либо нет.» — те же буквы, но выключенные.', h: std },
+  { k: 'e', t: 'E · Одно слово крупно', d: 'Главное слово «видно.» огромное и горит, остальное мельче. Сверху — луч прожектора.', h: '<span class="small">Вас либо</span><span class="big flicker">видно.</span><span class="off">Либо нет.</span>' },
+  { k: 'f', t: 'F · Лайтбокс', d: 'Фраза на светящейся табличке, «Либо нет.» — на погасшей. Максимальный контраст, «вывесочная» подача.', h: '<span class="box lit flicker">Вас либо видно.</span><br><span class="box off">Либо нет.</span>' },
+];
+const stage = document.getElementById('stage'), tpl = document.getElementById('tpl');
+for (const v of variants) {
+  const col = document.createElement('div');
+  col.className = 'col v-' + v.k;
+  col.innerHTML = `<div class="col-head"><b>${v.t}</b><span>${v.d}</span></div>`;
+  const f = tpl.content.cloneNode(true);
+  f.querySelector('h2').innerHTML = v.h;
+  col.appendChild(f);
+  stage.appendChild(col);
+}
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => {
+  document.body.classList.toggle('desk', b.dataset.mode === 'desk');
+  document.querySelectorAll('[data-mode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+}));
+document.getElementById('replay').addEventListener('click', () => {
+  document.querySelectorAll('.flicker').forEach(el => { el.classList.remove('flicker'); void el.offsetWidth; el.classList.add('flicker'); });
+});
+</script>
+</body>
+</html>

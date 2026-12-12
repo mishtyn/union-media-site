@@ -1,0 +1,5 @@
+/* Резервная копия: прежний вид заголовка главной (обводка-«трубка»), до перехода на вариант A — 12.12.2026.
+   Чтобы вернуть, заменить этими тремя строками правила .tube / .unlit / @supports в css/style.css (раздел «hero (главная)»). */
+.tube { color: transparent; -webkit-text-stroke: 1.6px #fff; text-shadow: 0 0 5px rgba(255,255,255,.7), 0 0 20px rgba(255,181,71,.6), 0 0 56px rgba(255,154,60,.4); }
+.unlit { color: transparent; -webkit-text-stroke: 1.2px #3a3f47; }
+@supports not (-webkit-text-stroke: 1px #fff) { .tube { color: var(--neon); } .unlit { color: #3a3f47; } }
