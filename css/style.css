@@ -591,6 +591,15 @@ footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; 
   header.top .brand span { display: block; }
   header.top .ig { margin-left: auto; padding: 10px; }
   header.top .ig span { display: none; }
+  /* герой на телефоне: видео-логотип фоном за заголовком, короткий текст, одна главная кнопка, факты сразу под ней */
+  .hero { padding-block: 32px 48px; }
+  .hero-video { position: absolute; top: -24px; right: -110px; width: 320px; max-width: none; opacity: .4; z-index: -1; pointer-events: none; }
+  .hero-sub { margin-top: 24px; }
+  .hero-sub em { display: none; }
+  .hero-cta { margin-top: 28px; }
+  .hero-cta .btn { flex: 1 1 100%; justify-content: center; }
+  .hero-cta .hero-ig { display: none; }
+  .hero-grid { gap: 36px; }
   footer { padding-bottom: 110px; }
 }
 
