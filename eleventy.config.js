@@ -1,6 +1,6 @@
 import yaml from "js-yaml";
 
-// Префикс для GitHub Pages (например, /union-media-site). Локально пустой
+// Префикс для GitHub Pages (например, /union-media-site). Локально пустой.
 const PATH_PREFIX = (process.env.PATH_PREFIX || "").replace(/\/$/, "");
 
 export default function (eleventyConfig) {
