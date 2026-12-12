@@ -588,6 +588,8 @@ footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; 
 @media (max-width: 720px) {
   .mbar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); background: rgba(11,13,16,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
   .mbar .btn { flex: 1; padding: 14px; }
+  header.top .phone-pair, header.top .ig { display: none; }
+  header.top .burger { margin-left: auto; }
   footer { padding-bottom: 110px; }
 }
 
