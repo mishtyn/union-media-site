@@ -312,3 +312,4 @@ collections:
           - { label: "Инициалы менеджера", name: "manager_initials", widget: "string" }
           - { label: "Имя менеджера", name: "manager_name", widget: "string" }
           - { label: "Статус менеджера", name: "manager_status", widget: "string" }
+          - { label: "Форма расчёта на мобилке", name: "order_form_mobile", widget: "select", options: [{ label: "Пошаговый мастер", value: "wizard" }, { label: "Прежняя форма с вкладками", value: "classic" }], default: "wizard" }

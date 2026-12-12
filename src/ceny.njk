@@ -51,8 +51,8 @@ permalink: /ceny/
 <section class="order-sec" id="raschet">
   <div class="wrap">
     <div class="sec-head"><p class="eyebrow">Расчёт</p><h2>Посчитаем именно вашу вывеску. Выберите, с чего начать</h2></div>
-    <div class="order-grid">
-      <div class="form-card">
+    <div class="order-grid" data-form-mobile="{{ site.order_form_mobile or 'classic' }}">
+      <div class="form-card form-classic">
         <form id="order-form" data-endpoint="/api/lead" novalidate>
         {{ antispam(site) }}
           <div class="tabs" role="tablist" aria-label="Способ расчёта">
@@ -121,6 +121,7 @@ permalink: /ceny/
           <h3>Заявка у менеджера</h3><p class="lede" id="done-text"></p><pre id="done-sum"></pre><div><button class="btn" type="button" id="again">Отправить ещё одну</button></div>
         </div>
       </div>
+      <div class="form-card form-wizard">{% include "order-wizard.njk" %}</div>
       <aside class="aside">
         <div class="next"><p class="eyebrow">Что будет дальше</p><ol>
           <li><div><b>Менеджер проверит данные</b><span>Уточнит место монтажа и, если нужно, попросит фото фасада.</span></div></li>

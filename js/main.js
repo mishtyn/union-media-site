@@ -253,6 +253,116 @@
     $('again')?.addEventListener('click', () => { done.hidden = true; form.hidden = false; updatePreview(); });
   }
 
+  /* --- флаг формы на мобилке: ?form=wizard|classic переопределяет site.order_form_mobile и запоминается --- */
+  const grid = document.querySelector('[data-form-mobile]');
+  if (grid) {
+    const want = new URLSearchParams(location.search).get('form');
+    try {
+      if (want === 'reset') localStorage.removeItem('um-form');
+      else if (want === 'wizard' || want === 'classic') localStorage.setItem('um-form', want);
+      const saved = localStorage.getItem('um-form');
+      if (saved) grid.dataset.formMobile = saved;
+    } catch {}
+  }
+
+  /* --- мастер расчёта: один вопрос на экран --- */
+  const wz = $('wz-form');
+  if (wz) {
+    const q = s => wz.querySelector(s), qa = s => [...wz.querySelectorAll(s)];
+    const flows = { dims: ['start', 'type', 'dims', 'contact'], file: ['start', 'file', 'contact'], help: ['start', 'type', 'help', 'contact'] };
+    const startLabel = { dims: 'Знаю размеры', file: 'Есть макет', help: 'Пока не знаю' };
+    const st = { start: null, product: null };
+    let path = ['start'];
+    const next = q('.wz-next'), submit = q('.wz-submit'), back = q('.wz-back');
+    const w = $('wz-w'), h = $('wz-h'), fileInput = $('wz-file');
+    const checked = name => (q(`input[name="${name}"]:checked`) || {}).value;
+    const size = () => (w.value && h.value) ? `${w.value} × ${h.value} см` : checked('wz-approx');
+
+    function render(scroll) {
+      const cur = path.at(-1), flow = flows[st.start] || flows.dims;
+      qa('.wz-step').forEach(s => { s.hidden = s.dataset.step !== cur; });
+      const i = flow.indexOf(cur) + 1;
+      q('.wz-prog i').style.width = (i / flow.length * 100) + '%';
+      q('.wz-n').textContent = `${i} / ${flow.length}`;
+      back.hidden = path.length === 1;
+      // на шагах с карточками переход по тапу, кнопка «Далее» не нужна
+      next.hidden = cur === 'start' || cur === 'type' || cur === 'contact';
+      submit.hidden = cur !== 'contact';
+      next.disabled = cur === 'dims' && !size();
+      const chips = [];
+      if (path.length > 1) chips.push(['start', startLabel[st.start]]);
+      if (st.product && path.includes('type') && cur !== 'type') chips.push(['type', st.product]);
+      if (cur === 'contact' && st.start === 'dims') chips.push(['dims', size()]);
+      q('.wz-sum').replaceChildren(...chips.map(([k, t]) => {
+        const b = document.createElement('button'); b.type = 'button'; b.dataset.go = k; b.textContent = t; return b;
+      }));
+      if (scroll) wz.parentElement.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    const go = step => { path.push(step); render(true); };
+    const begin = kind => { st.start = kind; path = ['start']; go(flows[kind][1]); };
+
+    wz.addEventListener('click', e => {
+      const s = e.target.closest('[data-start]');
+      if (s) { begin(s.dataset.start); return; }
+      const t = e.target.closest('.wz-tile');
+      if (t) {
+        qa('.wz-tile').forEach(x => x.setAttribute('aria-pressed', String(x === t)));
+        st.product = t.dataset.product;
+        setTimeout(() => go(flows[st.start][2]), reduce ? 0 : 180);
+        return;
+      }
+      const g = e.target.closest('[data-go]');
+      if (g) { path = path.slice(0, path.indexOf(g.dataset.go) + 1); render(true); }
+    });
+    back.addEventListener('click', () => { path.pop(); render(true); });
+    next.addEventListener('click', () => { const flow = flows[st.start]; go(flow[flow.indexOf(path.at(-1)) + 1]); });
+    [w, h].forEach(inp => inp.addEventListener('input', () => {
+      qa('input[name="wz-approx"]').forEach(r => { r.checked = false; });
+      render();
+    }));
+    qa('input[name="wz-approx"]').forEach(r => r.addEventListener('change', () => { w.value = h.value = ''; render(); }));
+    fileInput.addEventListener('change', () => {
+      const f = [...fileInput.files];
+      $('wz-fname').textContent = f.length ? f.map(x => x.name).join(' · ') : 'Выбрать файлы';
+    });
+
+    // предвыбор со страниц услуг: ?type=face, ?tab=file
+    const params = new URLSearchParams(location.search);
+    const kind = params.get('type'), tab = params.get('tab');
+    const pre = kind && q(`.wz-tile[data-kind="${CSS.escape(kind)}"]`);
+    if (pre) { pre.setAttribute('aria-pressed', 'true'); st.product = pre.dataset.product; }
+    if (tab === 'file') begin('file'); else if (tab === 'quiz') begin('help'); else if (tab === 'dims') begin('dims'); else render();
+
+    const done = $('wz-done');
+    wz.addEventListener('submit', async e => {
+      e.preventDefault();
+      const phoneVal = validPhone(wz); if (!phoneVal) return;
+      const data = { source: 'raschet-wizard', mode: st.start, phone: phoneVal, page: location.href }, lines = [];
+      const add = (k, label, v) => { if (v) { data[k] = v; lines.push(label + ': ' + v); } };
+      if (st.start !== 'file') add(st.start === 'dims' ? 'product' : 'type', st.start === 'dims' ? 'Изделие' : 'Тип', st.product);
+      if (st.start === 'dims') { add('size', 'Размер', size()); add('mount', 'Монтаж', checked('wz-mount')); }
+      if (st.start === 'help') { add('when', 'Срок', checked('wz-when')); add('mount', 'Монтаж', checked('wz-mount-h')); }
+      if (st.start === 'file') {
+        const names = [...fileInput.files].map(f => f.name);
+        data.files = names; lines.push('Файлы: ' + (names.length ? names.join(', ') : 'не приложены'));
+        add('note', 'Комментарий', $('wz-note').value.trim());
+      }
+      data.channel = checked('channel'); lines.push('Канал: ' + data.channel, 'Телефон: ' + phoneVal);
+      add('name', 'Имя', $('wz-name').value.trim());
+      submit.disabled = true;
+      const ok = await send(wz, data);
+      submit.disabled = false;
+      if (!ok) { showError(wz, 'Не получилось отправить. Позвоните нам или напишите в мессенджер.'); return; }
+      $('wz-done-text').textContent = data.channel === 'Звонок'
+        ? `Менеджер перезвонит на ${phoneVal}, уточнит детали и назовёт цену и срок.`
+        : `Менеджер пришлёт расчёт в ${data.channel} на ${phoneVal}.`;
+      $('wz-done-sum').textContent = lines.join('\n');
+      wz.hidden = true; done.hidden = false;
+      done.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
+    $('wz-again').addEventListener('click', () => { done.hidden = true; wz.hidden = false; path = ['start']; render(true); });
+  }
+
   /* --- слайдер карточек на мобилке: точки-индикатор --- */
   document.querySelectorAll('.products').forEach(track => {
     const cards = [...track.children];
