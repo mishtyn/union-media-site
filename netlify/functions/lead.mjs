@@ -1,4 +1,4 @@
-/* Приём заявок с сайта и отправка в Telegram-чат лидов.
+/* Приём заявок с сайта и отправка в Telegram-чат лидов
    Секреты только в env Netlify: TELEGRAM_BOT_TOKEN, TELEGRAM_LEADS_CHAT_ID,
    TURNSTILE_SECRET (необязательно), ALLOWED_ORIGINS (через запятую, необязательно). */
 
