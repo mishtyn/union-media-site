@@ -8,6 +8,8 @@ locale: ru
 
 media_folder: "images/uploads"
 public_folder: "/images/uploads"
+media_library:
+  max_file_size: 5242880 # 5 МБ на файл
 
 collections:
   - name: "works"

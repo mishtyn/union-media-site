@@ -129,7 +129,7 @@
     finally { window.turnstile?.reset(); } // токен одноразовый
   }
   function showError(form, msg) {
-    const err = form.querySelector('.err'); const pf = form.querySelector('.phone-field');
+    const err = form.querySelector('.phone-field .err') || form.querySelector('.err'); const pf = form.querySelector('.phone-field');
     if (pf) { pf.classList.remove('invalid'); void pf.offsetWidth; pf.classList.add('invalid'); }
     if (err) err.textContent = msg;
   }
@@ -138,9 +138,18 @@
     if (!phone || digits(phone.value).length !== 9) { showError(form, 'Введите номер полностью: код оператора и 7 цифр.'); phone && phone.focus(); return null; }
     const consent = form.querySelector('input[type="checkbox"][name="consent"]');
     if (consent && !consent.checked) { showError(form, 'Отметьте согласие на обработку данных, чтобы отправить заявку.'); return null; }
-    const err = form.querySelector('.err'); if (err) err.textContent = '';
+    const err = form.querySelector('.phone-field .err') || form.querySelector('.err'); if (err) err.textContent = '';
     form.querySelector('.phone-field')?.classList.remove('invalid');
     return phone.value;
+  }
+
+  /* лимит на прикрепляемый файл; крупные просим прислать в мессенджер */
+  const MAX_FILE_MB = 5;
+  function limitFiles(list) {
+    const all = [...list], ok = all.filter(f => f.size <= MAX_FILE_MB * 1024 * 1024);
+    const big = all.filter(f => !ok.includes(f)).map(f => f.name);
+    const warn = big.length ? `Больше ${MAX_FILE_MB} МБ: ${big.join(', ')}. Такие файлы пришлите менеджеру в мессенджер.` : '';
+    return { ok, warn };
   }
 
   /* быстрая форма: телефон + канал */
@@ -211,12 +220,17 @@
 
     const drop = $('drop'), fileInput = $('f-file'), fileList = $('file-list');
     let files = [];
-    const showFiles = () => { fileList.textContent = files.map(f => f.name).join(' · '); };
+    const fileErr = $('file-err');
+    const takeFiles = list => {
+      const r = limitFiles(list); files = r.ok;
+      fileList.textContent = files.map(f => f.name).join(' · ');
+      fileErr.textContent = r.warn;
+    };
     if (drop) {
-      fileInput.addEventListener('change', () => { files = [...fileInput.files]; showFiles(); });
+      fileInput.addEventListener('change', () => takeFiles(fileInput.files));
       ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
       ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
-      drop.addEventListener('drop', ev => { files = [...ev.dataTransfer.files]; showFiles(); });
+      drop.addEventListener('drop', ev => takeFiles(ev.dataTransfer.files));
     }
 
     const done = $('done');
@@ -321,9 +335,11 @@
       render();
     }));
     qa('input[name="wz-approx"]').forEach(r => r.addEventListener('change', () => { w.value = h.value = ''; render(); }));
+    let wzFiles = [];
     fileInput.addEventListener('change', () => {
-      const f = [...fileInput.files];
-      $('wz-fname').textContent = f.length ? f.map(x => x.name).join(' · ') : 'Выбрать файлы';
+      const r = limitFiles(fileInput.files); wzFiles = r.ok;
+      $('wz-fname').textContent = wzFiles.length ? wzFiles.map(x => x.name).join(' · ') : 'Выбрать файлы';
+      $('wz-file-err').textContent = r.warn;
     });
 
     // предвыбор со страниц услуг: ?type=face, ?tab=file
@@ -343,7 +359,7 @@
       if (st.start === 'dims') { add('size', 'Размер', size()); add('mount', 'Монтаж', checked('wz-mount')); }
       if (st.start === 'help') { add('when', 'Срок', checked('wz-when')); add('mount', 'Монтаж', checked('wz-mount-h')); }
       if (st.start === 'file') {
-        const names = [...fileInput.files].map(f => f.name);
+        const names = wzFiles.map(f => f.name);
         data.files = names; lines.push('Файлы: ' + (names.length ? names.join(', ') : 'не приложены'));
         add('note', 'Комментарий', $('wz-note').value.trim());
       }
