@@ -467,7 +467,11 @@ input::placeholder, textarea::placeholder { color: #575d66; }
 .err { color: var(--danger); font-size: var(--s-xs); min-height: 1em; }
 .field.invalid input { border-color: var(--danger); animation: shake .35s; }
 @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
-.done { display: grid; gap: 18px; padding-block: 12px; }
+[hidden] { display: none !important; }
+.done { display: grid; justify-items: start; gap: 14px; padding-block: 12px; }
+.done h3 { margin: 0; }
+.done .lede { margin: 0; max-width: 46ch; }
+.done pre:empty, .done .lede:empty { display: none; }
 .done svg { width: 72px; height: 72px; filter: drop-shadow(0 0 10px rgba(255,181,71,.5)); }
 .done circle { stroke-dasharray: 202; stroke-dashoffset: 202; animation: draw .9s var(--ease) forwards; }
 .done path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw .5s var(--ease) .7s forwards; }
