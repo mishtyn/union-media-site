@@ -6,11 +6,16 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "eleventy",
-    "cms": "decap-server"
+    "watch": "eleventy --watch",
+    "cms": "decap-server",
+    "start:lead": "node server/lead.mjs",
+    "start:publisher": "node server/publisher.mjs"
+  },
+  "dependencies": {
+    "decap-server": "^3.0.1"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.2",
-    "decap-server": "^3.0.1",
     "js-yaml": "^4.1.0"
   }
 }

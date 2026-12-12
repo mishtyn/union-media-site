@@ -1,0 +1,33 @@
+www.union-media.by {
+	redir https://union-media.by{uri} permanent
+}
+
+union-media.by {
+	root * /srv/unionmedia/_site
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options DENY
+		-Server
+	}
+
+	# Логин/пароль админки: хэш получить командой `caddy hash-password`
+	@admin path /admin /admin/* /api/v1 /api/v1/*
+	basic_auth @admin {
+		editor ЗАМЕНИТЬ_НА_BCRYPT_ХЭШ
+	}
+
+	handle /api/v1/* {
+		reverse_proxy 127.0.0.1:8081
+	}
+
+	handle /api/lead {
+		reverse_proxy 127.0.0.1:8082
+	}
+
+	handle {
+		file_server
+	}
+}

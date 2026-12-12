@@ -2,7 +2,10 @@ backend:
   name: git-gateway
   branch: main
 
-local_backend: true
+# decap-server за Caddy (basic auth) пишет файлы на диск VM; git делает publisher
+local_backend:
+  url: /api/v1
+  allowed_hosts: ["union-media.by", "www.union-media.by"]
 
 locale: ru
 

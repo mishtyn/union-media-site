@@ -1,0 +1,17 @@
+[Unit]
+Description=Union Media: правки админки в git-ветку и PR
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=unionmedia
+WorkingDirectory=/srv/unionmedia
+EnvironmentFile=/etc/unionmedia.env
+Environment=HOME=/home/unionmedia
+Environment=REPO_DIR=/srv/unionmedia
+ExecStart=/usr/bin/node server/publisher.mjs
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

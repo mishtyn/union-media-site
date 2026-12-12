@@ -1,6 +1,8 @@
-/* Приём заявок с сайта и отправка в Telegram-чат лидов
-   Секреты только в env Netlify: TELEGRAM_BOT_TOKEN, TELEGRAM_LEADS_CHAT_ID,
-   TURNSTILE_SECRET (необязательно), ALLOWED_ORIGINS (через запятую, необязательно). */
+/* Приём заявок с сайта и отправка в Telegram-чат лидов (Node, за Caddy).
+   Секреты только в env: TELEGRAM_BOT_TOKEN, TELEGRAM_LEADS_CHAT_ID, ALLOWED_ORIGINS (через запятую),
+   TURNSTILE_SECRET (необязательно), PORT (по умолчанию 8082). */
+
+import http from 'node:http';
 
 const MAX_BODY = 10 * 1024;
 
@@ -18,17 +20,27 @@ const json = (status, body) =>
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function allowedOrigins() {
-  const env = k => Netlify.env.get(k);
-  const list = [env('URL'), env('DEPLOY_PRIME_URL'), ...(env('ALLOWED_ORIGINS') || '').split(',')];
-  return list.map(s => (s || '').trim().replace(/\/$/, '')).filter(Boolean);
+  return (process.env.ALLOWED_ORIGINS || '').split(',')
+    .map(s => s.trim().replace(/\/$/, '')).filter(Boolean);
 }
 
 function originOk(req) {
-  const src = req.headers.get('origin') || req.headers.get('referer');
+  const src = req.headers.origin || req.headers.referer;
   if (!src) return false;
   let o; try { o = new URL(src).origin; } catch { return false; }
-  if (Netlify.context?.deploy?.context === 'dev' && /^https?:\/\/localhost(:\d+)?$/.test(o)) return true;
   return allowedOrigins().includes(o);
+}
+
+/* Лимит: не больше 5 заявок с IP за 10 минут */
+const hits = new Map();
+const WINDOW = 10 * 60 * 1000, LIMIT = 5;
+function rateLimited(ip) {
+  const now = Date.now();
+  const arr = (hits.get(ip) || []).filter(t => now - t < WINDOW);
+  arr.push(now);
+  hits.set(ip, arr);
+  if (hits.size > 5000) for (const [k, v] of hits) if (!v.some(t => now - t < WINDOW)) hits.delete(k);
+  return arr.length > LIMIT;
 }
 
 /* Берём только известные поля, приводим к строкам, режем по длине. */
@@ -51,7 +63,7 @@ function validPhone(p) {
 }
 
 async function turnstileOk(token, ip) {
-  const secret = Netlify.env.get('TURNSTILE_SECRET');
+  const secret = process.env.TURNSTILE_SECRET;
   if (!secret) return true;
   if (!token || typeof token !== 'string') return false;
   try {
@@ -87,8 +99,8 @@ function format(lead) {
 }
 
 async function sendTelegram(lead) {
-  const token = Netlify.env.get('TELEGRAM_BOT_TOKEN');
-  const chat = Netlify.env.get('TELEGRAM_LEADS_CHAT_ID');
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_LEADS_CHAT_ID;
   if (!token || !chat) { console.error('lead: TELEGRAM_BOT_TOKEN или TELEGRAM_LEADS_CHAT_ID не заданы'); return false; }
   try {
     const r = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -105,20 +117,37 @@ async function sendTelegram(lead) {
   } catch (e) { console.error('lead: Telegram недоступен', e.name); return false; }
 }
 
-export default async (req, context) => {
+const readBody = req => new Promise((resolve, reject) => {
+  let size = 0; const chunks = [];
+  req.on('data', c => {
+    size += c.length;
+    if (size > MAX_BODY) { reject(Object.assign(new Error('too large'), { code: 413 })); req.destroy(); return; }
+    chunks.push(c);
+  });
+  req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+  req.on('error', reject);
+});
+
+async function handle(req) {
+  const url = new URL(req.url, 'http://x');
+  if (url.pathname !== '/api/lead') return json(404, { ok: false });
   if (req.method !== 'POST') return json(405, { ok: false });
   if (!originOk(req)) return json(403, { ok: false });
-  if (!(req.headers.get('content-type') || '').includes('application/json')) return json(415, { ok: false });
+  if (!(req.headers['content-type'] || '').includes('application/json')) return json(415, { ok: false });
 
-  const text = await req.text();
-  if (text.length > MAX_BODY) return json(413, { ok: false });
+  // Caddy ставит реальный IP клиента в X-Forwarded-For (приходим только с 127.0.0.1)
+  const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+  if (rateLimited(ip)) return json(429, { ok: false });
+
+  let text;
+  try { text = await readBody(req); } catch (e) { return json(e.code === 413 ? 413 : 400, { ok: false }); }
   let raw; try { raw = JSON.parse(text); } catch { return json(400, { ok: false }); }
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return json(400, { ok: false });
 
   // honeypot: бот заполнил скрытое поле — делаем вид, что всё хорошо
   if (raw.website) return json(200, { ok: true });
 
-  if (!(await turnstileOk(raw['cf-turnstile-response'], context?.ip))) return json(403, { ok: false });
+  if (!(await turnstileOk(raw['cf-turnstile-response'], ip))) return json(403, { ok: false });
 
   const lead = normalize(raw);
   const phone = validPhone(lead.phone);
@@ -127,6 +156,11 @@ export default async (req, context) => {
   if (lead.channel && !CHANNELS.includes(lead.channel)) delete lead.channel;
 
   return (await sendTelegram(lead)) ? json(200, { ok: true }) : json(502, { ok: false });
-};
+}
 
-export const config = { path: '/api/lead', method: 'POST' };
+http.createServer(async (req, res) => {
+  let r;
+  try { r = await handle(req); } catch (e) { console.error('lead: ошибка', e.name); r = json(500, { ok: false }); }
+  res.writeHead(r.status, Object.fromEntries(r.headers));
+  res.end(await r.text());
+}).listen(Number(process.env.PORT) || 8082, '127.0.0.1', () => console.log('lead: слушаю', process.env.PORT || 8082));

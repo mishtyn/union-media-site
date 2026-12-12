@@ -1,0 +1,15 @@
+[Unit]
+Description=Union Media: пересборка сайта при изменении файлов
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=unionmedia
+WorkingDirectory=/srv/unionmedia
+Environment=HOME=/home/unionmedia
+ExecStart=/usr/bin/node node_modules/.bin/eleventy --watch
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

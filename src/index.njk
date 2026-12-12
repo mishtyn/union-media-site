@@ -136,15 +136,3 @@ title: Union Media — вывески под ключ по всей Белару
 
 {{ quickForm("home", site) }}
 {{ faqSection("Коротко о главном", homeFaq) }}
-<script>
-  // Приглашение редактора приходит на главную: после входа отправляем в админку
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", (user) => {
-      if (!user) {
-        window.netlifyIdentity.on("login", () => {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
-</script>
