@@ -35,7 +35,7 @@
     <div class="wz-tiles">
       {%- for t in wzTypes %}
       {%- set pr = priceOf(t.price) | trim %}
-      <button class="wz-tile" type="button" data-kind="{{ t.kind }}" data-product="{{ t.product }}" aria-pressed="false"><i class="wz-g {{ t.glyph }}" aria-hidden="true">{{ "▭" if t.kind == "sign" else "Б" }}</i><b>{{ t.title }}</b><small>{{ pr if pr else "под расчёт" }}</small></button>
+      <button class="wz-tile" type="button" data-kind="{{ t.kind }}" data-product="{{ t.product }}" aria-pressed="false"><i class="wz-g {{ t.glyph }}" aria-hidden="true">{{ "▭" if t.kind == "sign" else "Б" }}</i><b>{{ t.title }}</b><small>{{ pr if pr | length else "под расчёт" }}</small></button>
       {%- endfor %}
       <button class="wz-tile wide" type="button" data-kind="other" data-product="Не знаю, подскажите" aria-pressed="false"><i class="wz-g g-q" aria-hidden="true">?</i><b>Не знаю, подскажите, что лучше</b></button>
     </div>
