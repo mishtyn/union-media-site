@@ -18,8 +18,8 @@ hours: 'Пн–пт 9:00–18:00 <span class="todo">[уточнить]</span>'
 address: '<span class="todo">[адрес цеха]</span>'
 address_note: 'Минск · <span class="todo">[как добраться, парковка]</span>'
 legal: 'ИП Савицкий Иван Геннадьевич · УНП <span class="todo">[—]</span> · <span class="todo">[юр. адрес]</span>'
-manager_initials: "ЕК"
-manager_name: "Екатерина, ваш менеджер"
+manager_initials: "UM"
+manager_name: "Ваш менеджер"
 manager_status: 'Онлайн пн–пт 9:00–18:00 · <span class="todo">[фото]</span>'
 # Публичный ключ Cloudflare Turnstile (секрет — только в /etc/unionmedia.env на VM: TURNSTILE_SECRET). Пусто = капча выключена.
 turnstile_site_key: ""
