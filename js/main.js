@@ -253,6 +253,31 @@
     $('again')?.addEventListener('click', () => { done.hidden = true; form.hidden = false; updatePreview(); });
   }
 
+  /* --- слайдер карточек на мобилке: точки-индикатор --- */
+  document.querySelectorAll('.products').forEach(track => {
+    const cards = [...track.children];
+    if (cards.length < 2) return;
+    const dots = document.createElement('div');
+    dots.className = 'slide-dots';
+    const btns = cards.map((c, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Карточка ${i + 1} из ${cards.length}`);
+      b.addEventListener('click', () => track.scrollTo({ left: c.offsetLeft - cards[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' }));
+      dots.appendChild(b);
+      return b;
+    });
+    track.after(dots);
+    const sync = () => {
+      const step = cards[1].offsetLeft - cards[0].offsetLeft || 1;
+      const max = track.scrollWidth - track.clientWidth;
+      const i = track.scrollLeft >= max - 2 ? cards.length - 1 : Math.round(track.scrollLeft / step);
+      btns.forEach((b, j) => b.setAttribute('aria-current', j === i ? 'true' : 'false'));
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    sync();
+  });
+
   /* --- копировать телефон --- */
   document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
     const ok = () => { b.textContent = 'Скопировано'; setTimeout(() => (b.textContent = 'Копировать'), 1600); };
