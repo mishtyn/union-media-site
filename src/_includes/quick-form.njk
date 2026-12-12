@@ -1,3 +1,4 @@
+{% from "antispam.njk" import antispam -%}
 {% macro quickForm(source, site) -%}
 <section class="quick tight" id="konsultaciya">
   <div class="wrap">
@@ -11,7 +12,8 @@
           <div><b>{{ site.manager_name }}</b><span>{{ site.manager_status | safe }}</span></div>
         </div>
       </div>
-      <form class="quick-form" data-source="{{ source }}" novalidate>
+      <form class="quick-form" data-source="{{ source }}" data-endpoint="/api/lead" novalidate>
+        {{ antispam(site) }}
         <div class="field"><span class="lbl">Куда написать</span><div class="choices" style="margin-bottom:4px">
           <label class="choice"><input type="radio" name="channel" value="Telegram" checked><span>Telegram</span></label>
           <label class="choice"><input type="radio" name="channel" value="Viber"><span>Viber</span></label>

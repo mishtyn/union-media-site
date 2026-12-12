@@ -21,3 +21,5 @@ legal: 'ИП Савицкий Иван Геннадьевич · УНП <span cl
 manager_initials: "ЕК"
 manager_name: "Екатерина, ваш менеджер"
 manager_status: 'Онлайн пн–пт 9:00–18:00 · <span class="todo">[фото]</span>'
+# Публичный ключ Cloudflare Turnstile (секрет — только в env Netlify: TURNSTILE_SECRET). Пусто = капча выключена.
+turnstile_site_key: ""

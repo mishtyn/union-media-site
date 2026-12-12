@@ -115,10 +115,18 @@
   async function send(form, payload) {
     const url = form.dataset.endpoint;
     if (!url) return true;
+    const field = n => form.querySelector(`[name="${n}"]`);
+    const body = {
+      ...payload,
+      consent: !!field('consent')?.checked,
+      website: field('website')?.value || '',
+      'cf-turnstile-response': field('cf-turnstile-response')?.value || '',
+    };
     try {
-      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       return r.ok;
     } catch { return false; }
+    finally { window.turnstile?.reset(); } // токен одноразовый
   }
   function showError(form, msg) {
     const err = form.querySelector('.err'); const pf = form.querySelector('.phone-field');

@@ -4,6 +4,7 @@ title: Цены на вывески и наружную рекламу в Бел
 permalink: /ceny/
 ---
 {% from "faq-list.njk" import faqSection -%}
+{% from "antispam.njk" import antispam -%}
 {% set cenyFaq = collections.faq | byPlace("ceny") -%}
 {% set priceGroups = [
   { key: "letters", title: "Объёмные буквы", color: "var(--amber)" },
@@ -52,7 +53,8 @@ permalink: /ceny/
     <div class="sec-head"><p class="eyebrow">Расчёт</p><h2>Посчитаем именно вашу вывеску. Выберите, с чего начать</h2></div>
     <div class="order-grid">
       <div class="form-card">
-        <form id="order-form" novalidate>
+        <form id="order-form" data-endpoint="/api/lead" novalidate>
+        {{ antispam(site) }}
           <div class="tabs" role="tablist" aria-label="Способ расчёта">
             <span class="tab-ind" aria-hidden="true"></span>
             <button class="tab" type="button" role="tab" id="tab-dims" aria-controls="p-dims" aria-selected="true">Знаю размеры<small>посчитаем по ним</small></button>

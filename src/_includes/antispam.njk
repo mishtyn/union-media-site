@@ -1,0 +1,6 @@
+{% macro antispam(site) -%}
+<div style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+{%- if site.turnstile_site_key %}
+<div class="cf-turnstile" data-sitekey="{{ site.turnstile_site_key }}" data-theme="dark" data-language="ru"></div>
+{%- endif %}
+{%- endmacro %}

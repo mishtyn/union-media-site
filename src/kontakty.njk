@@ -3,6 +3,7 @@ layout: base.njk
 title: Контакты — Union Media
 permalink: /kontakty/
 ---
+{% from "antispam.njk" import antispam -%}
   <section class="phero" style="--c: var(--pink)">
     <div class="wrap">
       <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Контакты</li></ol>
@@ -25,7 +26,8 @@ permalink: /kontakty/
         <div class="map rv"><div class="pin"><i></i>Карта: Яндекс или Google<br><span class="todo">[вставить iframe после адреса]</span></div></div>
         <div class="form-card">
           <p class="eyebrow">Задать вопрос</p>
-          <form class="quick-form" data-source="kontakty" novalidate style="margin-top:18px">
+          <form class="quick-form" data-source="kontakty" data-endpoint="/api/lead" novalidate style="margin-top:18px">
+            {{ antispam(site) }}
             <div class="fgrid">
               <div class="field col-3"><label for="k-name">Имя</label><input id="k-name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться"></div>
               <div class="field col-3 phone-field"><label for="k-phone">Телефон</label><input id="k-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+375 (__) ___-__-__" required><span class="err" aria-live="polite"></span></div>
