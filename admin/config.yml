@@ -162,7 +162,7 @@ collections:
           - { label: "Объёмные буквы", value: "letters" }
           - { label: "Световые короба", value: "box" }
           - { label: "Несветовые вывески и таблички", value: "nonlit" }
-          - { label: "Крышные установки и пилоны", value: "roof" }
+          - { label: "Вывески на крыше здания и пилоны", value: "roof" }
           - { label: "Сервис", value: "service" }
       - { label: "Конструкция / услуга", name: "title", widget: "string" }
       - { label: "Размер / особенность", name: "size", widget: "string" }
