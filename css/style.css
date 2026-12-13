@@ -3,7 +3,7 @@
    (янтарь, циан, розовый, фиолет), фирменный градиент их связывает. */
 :root {
   --ink: #0b0d10; --panel: #12151a; --panel-2: #171b21; --line: #22262d; --line-2: #2f343d;
-  --mute: #8b919b; --fg: #eceef1; --neon: #ffffff;
+  --mute: #8b919b; --copy: #c4c8cf; --fg: #eceef1; --neon: #ffffff;
   --amber: #ffb547; --pink: #ffb547; --violet: #ff9a3c; --cyan: #ffe7bd; --danger: #ff7b72;
   --grad: linear-gradient(90deg, #ffd38a, #ffb547 50%, #ff9a3c);
   --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
@@ -331,7 +331,7 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 .list { list-style: none; margin: 0; padding: 0; display: grid; }
 .list li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; color: #c4c8cf; font-size: var(--s-sm); }
 .list li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; margin-top: 8px; background: var(--c); box-shadow: 0 0 8px var(--c); }
-.list li b { color: var(--fg); font-weight: 500; }
+.list li b { color: var(--fg); font-weight: 600; }
 .list.plain li::before { background: var(--line-2); box-shadow: none; }
 
 /* works */
@@ -841,3 +841,13 @@ footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; 
 .wz .unit { display: block; }
 .wz-file-err { margin: -10px 0 14px; }
 .wz-file-err:empty { display: none; }
+
+/* описания: толще и светлее, чтобы не рябили на тёмном фоне */
+.lede, .lede em, .hero-sub em, .phero .lede em,
+.prod-body p, .svc p, .steps p, .variant p, .why p, .rel span, .stat span, .numbers span,
+.prose, .faq details p, .cta-band p, dl.spec dd, .letter p, .list li,
+.next li span, .drop span, .wz-sub, .manager span, .ccard .row small {
+  color: var(--copy);
+  font-weight: 500;
+}
+.hero-sub, .phero .lede { font-weight: 500; }
