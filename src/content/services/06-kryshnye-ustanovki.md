@@ -1,6 +1,6 @@
 ---
 slug: kryshnye-ustanovki
-title: Крышные установки
+title: Вывески на крыше здания
 group: signs
 order: 6
 icon: roof

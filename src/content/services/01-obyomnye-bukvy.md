@@ -60,7 +60,7 @@ use_cases:
   - title: Кафе и рестораны.
     text: В паре с неоном и подсветкой витрины.
   - title: Бизнес-центры.
-    text: Крышные установки из крупных букв.
+    text: Вывески на крыше здания из крупных букв.
 related:
   - svetovye-koroba
   - interernye-vyveski
