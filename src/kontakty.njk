@@ -15,10 +15,10 @@ permalink: /kontakty/
   <section class="tight" style="--c: var(--pink)">
     <div class="wrap contacts-grid">
       <div class="ccard rv">
-        <div class="row"><span class="eyebrow">Отдел наружной рекламы</span><a href="tel:{{ site.phone1_href }}">{{ site.phone1_label }} · {{ site.phone1 }}</a><a href="tel:{{ site.phone2_href }}">{{ site.phone2_label }} · {{ site.phone2 }}</a><small>{{ site.hours | safe }}</small></div>
+        <div class="row"><span class="eyebrow">Отдел наружной рекламы</span>{% include "phone-pair.njk" %}<small>{{ site.hours | safe }}</small></div>
         <div class="row"><span class="eyebrow">Мессенджеры</span>
           <div class="msgs"><a href="{{ site.telegram_url }}" style="--mc:#ffe7bd"><i></i>Telegram</a><a href="{{ site.viber_url }}" style="--mc:#ff9a3c"><i></i>Viber</a><a href="{{ site.whatsapp_url }}" style="--mc:#ffb547"><i></i>WhatsApp</a><a href="{{ site.instagram_url }}" target="_blank" rel="noopener" style="--mc:#ffb547"><i></i>Instagram</a></div></div>
-        <div class="row"><span class="eyebrow">Почта</span><a href="mailto:{{ site.email }}">{{ site.email }}</a><small>Для макетов и счетов</small></div>
+        <div class="row"><span class="eyebrow">Почта</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
         <div class="row"><span class="eyebrow">Цех и офис</span><p>{{ site.address | safe }}</p><small>{{ site.address_note | safe }}</small></div>
         <div class="row"><span class="eyebrow">Реквизиты</span><small>{{ site.legal | safe }}</small></div>
       </div>

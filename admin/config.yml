@@ -302,8 +302,8 @@ collections:
           - { label: "Телефон 1, МТС (текст)", name: "phone1", widget: "string" }
           - { label: "Телефон 1, МТС (tel:)", name: "phone1_href", widget: "string" }
           - { label: "Телефон 2 — оператор", name: "phone2_label", widget: "string" }
-          - { label: "Телефон 2, Велком (текст)", name: "phone2", widget: "string" }
-          - { label: "Телефон 2, Велком (tel:)", name: "phone2_href", widget: "string" }
+          - { label: "Телефон 2, A1 (текст)", name: "phone2", widget: "string" }
+          - { label: "Телефон 2, A1 (tel:)", name: "phone2_href", widget: "string" }
           - { label: "Почта", name: "email", widget: "string" }
           - { label: "Telegram URL", name: "telegram_url", widget: "string" }
           - { label: "Viber URL", name: "viber_url", widget: "string" }
