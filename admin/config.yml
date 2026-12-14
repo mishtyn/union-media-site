@@ -1,11 +1,13 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: mishtyn/union-media-site
   branch: main
+  # TODO: URL Cloudflare Worker (sveltia-cms-auth) после его деплоя, см. deploy/CLOUDFLARE.md
+  base_url: https://ЗАМЕНИТЬ.workers.dev
 
-# decap-server за Caddy (basic auth) пишет файлы на диск VM; git делает publisher
-local_backend:
-  url: /api/v1
-  allowed_hosts: ["union-media.by", "www.union-media.by"]
+app_title: Union Media — Админка
+site_url: https://union-media.by
+display_url: https://union-media.by
 
 locale: ru
 
@@ -49,6 +51,9 @@ collections:
           - { label: "Развлечения", value: "fun" }
       - { label: "Подпись (тип · место)", name: "caption", widget: "string" }
       - { label: "Фото", name: "image", widget: "image", required: false }
+      - { label: "Заглушка: фон (если нет фото)", name: "stub_bg", widget: "string", required: false }
+      - { label: "Заглушка: стиль вывески", name: "stub_style", widget: "string", required: false }
+      - { label: "Заглушка: текст вывески (допускает HTML)", name: "stub_text", widget: "string", required: false }
       - { label: "Показывать на главной", name: "featured", widget: "boolean", default: false }
       - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 50 }
 
@@ -144,8 +149,49 @@ collections:
           - { label: "Несветовые и таблички", value: "nonlit" }
           - { label: "Крышные и пилоны", value: "roof" }
           - { label: "Сервис", value: "service" }
+      - { label: "Надзаголовок (необязательно)", name: "eyebrow", widget: "string", required: false }
       - { label: "Заголовок H1 (необязательно)", name: "h1", widget: "string", required: false }
-      - { label: "Подзаголовок (необязательно)", name: "lede", widget: "text", required: false }
+      - { label: "Подзаголовок (необязательно, допускает HTML)", name: "lede", widget: "text", required: false }
+      - label: "Цифры на странице услуги"
+        name: "facts"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Значение", name: "value", widget: "string" }
+          - { label: "Единица", name: "unit", widget: "string", required: false }
+          - { label: "Подпись", name: "label", widget: "string" }
+      - { label: "Варианты — заголовок", name: "variants_title", widget: "string", required: false }
+      - { label: "Варианты — подзаголовок", name: "variants_lede", widget: "text", required: false }
+      - label: "Варианты исполнения"
+        name: "variants"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Название", name: "title", widget: "string" }
+          - { label: "Визуал", name: "visual", widget: "string" }
+          - { label: "Фото", name: "image", widget: "image", required: false }
+          - { label: "Цвет", name: "color", widget: "string" }
+          - { label: "Описание", name: "text", widget: "text" }
+          - { label: "Для чего", name: "for", widget: "string" }
+      - label: "От чего зависит цена"
+        name: "price_factors"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Фактор", name: "title", widget: "string" }
+          - { label: "Пояснение", name: "text", widget: "string" }
+      - label: "Где применяется"
+        name: "use_cases"
+        widget: "list"
+        required: false
+        fields:
+          - { label: "Сфера", name: "title", widget: "string" }
+          - { label: "Пояснение", name: "text", widget: "string" }
+      - label: "Связанные услуги (слаги)"
+        name: "related"
+        widget: "list"
+        required: false
+        field: { label: "Слаг", name: "slug", widget: "string" }
 
   - name: "prices"
     label: "Цены"
