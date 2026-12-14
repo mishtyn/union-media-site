@@ -3,7 +3,7 @@ backend:
   repo: mishtyn/union-media-site
   branch: main
   # Хост, на котором открывают /admin. Смена домена: deploy/CLOUDFLARE.md
-  base_url: https://union-media-site.nikita-gushytn200370.workers.dev
+  base_url: https://union-media-site.mishtyn.workers.dev
   auth_endpoint: api/cms-auth
   auth_methods: [oauth]
 
