@@ -395,7 +395,8 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 /* form */
 .order-sec { --c: var(--pink); }
 .order-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 24px; align-items: start; }
-@media (max-width: 940px) { .order-grid { grid-template-columns: 1fr; } }
+@media (max-width: 940px) { .order-grid { grid-template-columns: minmax(0, 1fr); } }
+.order-grid > * { min-width: 0; }
 .form-card { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 3.4vw, 36px); }
 .tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; background: var(--ink); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 28px; }
 .tab-ind { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 24px) / 3); border-radius: 10px; background: var(--panel); box-shadow: inset 0 0 0 1px #2e333b; transform: translateX(calc(var(--i, 0) * (100% + 6px))); transition: transform .4s var(--ease); overflow: hidden; }
@@ -487,8 +488,8 @@ input::placeholder, textarea::placeholder { color: #575d66; }
 .next li b { display: block; font-weight: 600; margin-bottom: 2px; }
 .next li span { color: var(--mute); font-size: var(--s-sm); }
 .contact { display: grid; gap: 14px; }
-.contact .nums { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px 18px; }
-.contact .num { display: flex; align-items: center; gap: 8px; font: 500 14px/1.3 var(--f-mono); white-space: nowrap; }
+.contact .nums { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+.contact .num { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: 500 14px/1.3 var(--f-mono); white-space: nowrap; }
 .contact .num a { text-decoration: none; }
 .copy { font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mute); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px; cursor: pointer; }
 .copy:hover { color: var(--fg); }
