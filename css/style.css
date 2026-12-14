@@ -130,8 +130,15 @@ body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
 .hero h1 span { display: block; }
 /* без text-stroke: у Unbounded пересекающиеся контуры, обводка рисует их внутри букв (прежний вид — prototype/hero/backup-tube-stroke.css) */
 .tube { color: #fff; text-shadow: 0 0 6px rgba(255,255,255,.5), 0 0 22px rgba(255,181,71,.55), 0 0 64px rgba(255,154,60,.35); }
-.unlit { color: #3a3f47; text-shadow: 0 1px 0 #4a4f58; animation: dying 7s steps(1, end) 2.2s infinite; }
-@keyframes dying { 0%, 86%, 90%, 100% { color: #3a3f47; text-shadow: 0 1px 0 #4a4f58; } 88%, 92% { color: #8b919b; text-shadow: 0 0 10px rgba(255,181,71,.35); } 94% { color: #3a3f47; text-shadow: 0 1px 0 #4a4f58; } }
+.unlit { --off: #3a3f47; --off-shadow: 0 1px 0 #4a4f58; color: var(--off); text-shadow: var(--off-shadow); animation: dying 5.3s steps(1, end) 1.9s infinite; }
+/* на мобилке видео-логотип уходит под текст — светлее и с тёмным ореолом, чтобы не сливалось */
+@media (max-width: 900px) { .unlit { --off: #5d636d; --off-shadow: 0 1px 0 #737a85, 0 0 2px rgba(0,0,0,.9), 0 2px 14px rgba(0,0,0,.75); } }
+/* неисправная трубка: тусклые нерегулярные подёргивания, не разгорается до белого */
+@keyframes dying {
+  0%, 1.5%, 3%, 40%, 41.2%, 42%, 43.5%, 78%, 79.4%, 100% { color: var(--off); text-shadow: var(--off-shadow); }
+  .8%, 2.2%, 40.6%, 42.8%, 78.6% { color: #7a6650; text-shadow: 0 0 8px rgba(255,154,60,.35), 0 0 24px rgba(255,120,40,.18); }
+  41.6% { color: #5a4c3d; text-shadow: 0 0 6px rgba(255,154,60,.2); }
+}
 .tube.flicker { animation: on 1.6s steps(1, end) .3s both; }
 @keyframes on { 0% { opacity: .15; } 8% { opacity: 1; } 12% { opacity: .2; } 20% { opacity: 1; } 24% { opacity: .35; } 30%, 100% { opacity: 1; } }
 .hero-sub { margin-top: 32px; font-size: var(--s-lg); line-height: 1.45; max-width: 30ch; color: var(--fg); }
