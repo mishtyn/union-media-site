@@ -29,5 +29,16 @@ Sveltia не может сам обменять GitHub-код на токен, �
 - На проде: изменить поле в «Контакты и общие данные», сохранить → появился коммит в `main` → Pages пересобрал → изменение видно на сайте.
 - Открыть любую услугу с вложенными полями (например «Объёмные буквы»), сохранить без изменений и убедиться по `git diff`, что вложенные списки не пропали.
 
-## Не перенесено (остаётся на VM)
-Приём заявок `/api/lead` (`server/lead.mjs`, Telegram и Turnstile) на Pages не работает: нужна Pages Function `functions/api/lead.js`. До переключения DNS либо портировать её, либо проксировать `/api/lead` на VM.
+## Заявки с сайта (`/api/lead`)
+Обрабатывает Worker `worker/index.js` (порт `server/lead.mjs`): `wrangler.jsonc` запускает его только для `/api/*`, остальное раздаётся как статика.
+1. Секреты (в каталоге проекта, имя Worker берётся из `wrangler.jsonc`):
+   ```
+   npx wrangler secret put TELEGRAM_BOT_TOKEN
+   npx wrangler secret put TELEGRAM_LEADS_CHAT_ID
+   npx wrangler secret put TURNSTILE_SECRET   # только если включаете капчу
+   ```
+   Значения Telegram взять из `/etc/unionmedia.env` на VM. Либо добавить в Cloudflare: проект → Settings → Variables and Secrets (тип Secret).
+2. `ALLOWED_ORIGINS` задан в `wrangler.jsonc` (`https://union-media.by`). Для проверки на `*.workers.dev` добавьте этот адрес через запятую и верните обратно.
+3. Лимит заявок: Security → WAF → Rate limiting rules, путь `/api/lead`, метод POST, например 5 запросов за 10 минут с одного IP. В коде лимита нет (память Worker не общая между экземплярами).
+4. Turnstile (по желанию): Turnstile → Add widget для `union-media.by`, site key вписать в `src/_data/site.yml` (`turnstile_site_key`), secret положить как `TURNSTILE_SECRET`.
+5. Проверка: отправить форму на сайте, заявка приходит в чат; `npx wrangler tail` показывает ошибки.
