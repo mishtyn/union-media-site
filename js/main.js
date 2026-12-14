@@ -71,14 +71,28 @@
   /* --- день / ночь --- */
   const prodSec = document.querySelector('[data-mode]');
   if (prodSec) {
-    const whenLabels = prodSec.querySelectorAll('.when');
-    const setMode = m => {
+    const dayImgs = [...prodSec.querySelectorAll('img.day')];
+    let warm = null;
+    /* дневные фото грузим после загрузки страницы, чтобы не тормозить её */
+    const warmUp = () => (warm ||= Promise.all(dayImgs.map(img => {
+      img.loading = 'eager';
+      return img.decode().catch(() => {});
+    })));
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(warmUp) : setTimeout(warmUp, 1500));
+    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle, { once: true });
+    const toggle = prodSec.querySelector('.daynight');
+    if (toggle) ['pointerenter', 'focusin', 'touchstart'].forEach(ev => toggle.addEventListener(ev, warmUp, { once: true, passive: true }));
+    const apply = m => {
       prodSec.dataset.mode = m;
       prodSec.querySelectorAll('.daynight button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
-      whenLabels.forEach(l => (l.textContent = m === 'day' ? 'днём · 13:00' : 'ночью · 22:00'));
+    };
+    /* ждём декодирования (не дольше 600 мс), чтобы кроссфейд шёл одним плавным кадром */
+    const setMode = m => {
+      if (m === 'night' || !dayImgs.length) return apply(m);
+      Promise.race([warmUp(), new Promise(r => setTimeout(r, 600))]).then(() => apply(m));
     };
     prodSec.querySelectorAll('.daynight button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
-    setMode('night');
+    apply('night');
   }
 
   /* --- фильтр работ --- */

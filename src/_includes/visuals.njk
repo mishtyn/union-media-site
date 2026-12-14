@@ -1,3 +1,9 @@
+{# фото направления поверх глифа; если есть дневное, переключатель день/ночь меняет их местами #}
+{% macro visualPhoto(src, alt, daySrc) -%}
+{%- if src %}<img class="night" src="{{ src }}" alt="{{ alt }}" width="1248" height="832" loading="lazy" decoding="async">{% endif -%}
+{%- if daySrc %}<img class="day" src="{{ daySrc }}" alt="{{ alt }} днём" width="1248" height="832" loading="lazy" decoding="async">{% endif -%}
+{%- endmacro %}
+
 {% macro serviceVisual(name, big=false) -%}
 {%- set bigClass = ' big' if big else '' -%}
 {%- if name == 'face' -%}

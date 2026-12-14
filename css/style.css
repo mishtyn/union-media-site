@@ -250,14 +250,15 @@ body.nav-open .burger span::after { top: 0; transform: rotate(-45deg); }
 .prod-vis { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 90% at 50% 110%, #1b1f26, #0d0f13 70%); border-bottom: 1px solid var(--line); }
 .prod-vis::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .7s; background: radial-gradient(80% 70% at 70% 0%, rgba(255,236,200,.6), transparent 60%), linear-gradient(180deg, #d3d6da, #b4b8bd); }
 [data-mode="day"] .prod-vis::before { opacity: 1; }
-.prod-vis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s; z-index: 1; }
-[data-mode="night"] .prod-vis img.day, [data-mode="day"] .prod-vis img.night { opacity: 0; }
-.prod-vis:has(img) .glyph { display: none; }
-[data-mode="day"] .prod-vis .g-face { color: var(--amber); text-shadow: 0 3px 0 rgba(120,70,10,.35), 0 8px 14px rgba(0,0,0,.18); }
+.prod-vis img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .7s; z-index: 1; will-change: opacity; backface-visibility: hidden; }
+.prod-vis:has(img.day)::before { display: none; }
+[data-mode="night"] .prod-vis img.day, [data-mode="day"] .prod-vis:has(img.day) img.night { opacity: 0; }
+.prod-vis:has(img) .glyph { display: none; }[data-mode="day"] .prod-vis .g-face { color: var(--amber); text-shadow: 0 3px 0 rgba(120,70,10,.35), 0 8px 14px rgba(0,0,0,.18); }
 [data-mode="day"] .prod-vis .g-halo { color: #15171b; text-shadow: 0 6px 10px rgba(0,0,0,.28); }
 [data-mode="day"] .prod-vis .g-box { box-shadow: 0 12px 26px rgba(0,0,0,.25); }
 [data-mode="day"] .prod-vis .g-neon { -webkit-text-stroke-color: rgba(255,255,255,.95); text-shadow: 0 3px 5px rgba(0,0,0,.25); }
 [data-mode="day"] .prod-vis .when { color: #4b5058; }
+.prod-vis:has(img) .when, [data-mode] .prod-vis:has(img) .when { color: rgba(255,255,255,.85); text-shadow: 0 1px 3px rgba(0,0,0,.8); }
 .prod-body { padding: 22px 22px 24px; display: grid; gap: 10px; flex: 1; align-content: start; }
 .prod-body h3 { font-size: 1.05rem; }
 .prod-body p { color: var(--mute); font-size: var(--s-sm); }
@@ -317,6 +318,7 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 
 /* варианты изделия */
 .variants { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.variants:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (max-width: 900px) { .variants { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .variants { grid-template-columns: 1fr; } }
 .variant { border: 1px solid var(--line); border-radius: var(--r); padding: 26px; display: grid; gap: 10px; align-content: start; background: var(--panel); position: relative; }

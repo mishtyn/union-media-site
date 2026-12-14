@@ -8,7 +8,7 @@ layout: base.njk
 eleventyComputed:
   title: "{{ svc.data.title }} в Беларуси — Union Media"
 ---
-{% from "visuals.njk" import serviceVisual -%}
+{% from "visuals.njk" import serviceVisual, visualPhoto -%}
 {% from "work-card.njk" import workCard -%}
 {% from "quick-form.njk" import quickForm -%}
 {% from "faq-list.njk" import faqSection -%}
@@ -40,7 +40,7 @@ eleventyComputed:
             {%- endif %}
           </div>
         </div>
-        <div class="phero-vis rv" data-mode="night">{{ serviceVisual(s.visual, true) }}<span class="when">ночью · 22:00</span></div>
+        <div class="phero-vis rv" data-mode="night">{{ serviceVisual(s.visual, true) }}{{ visualPhoto(s.image, s.title) }}</div>
       </div>
     </div>
   </section>
@@ -51,7 +51,7 @@ eleventyComputed:
       <div class="sec-head"><p class="eyebrow">Варианты</p><h2>{{ s.variants_title or 'Варианты исполнения' }}</h2>{% if s.variants_lede %}<p class="lede">{{ s.variants_lede }}</p>{% endif %}</div>
       <div class="variants rv">
         {%- for v in s.variants %}
-        <article class="variant"{% if v.color %} style="--c: {{ v.color }}"{% endif %}><div class="prod-vis" style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line)">{{ serviceVisual(v.visual) }}</div><h3>{{ v.title }}</h3><p>{{ v.text }}</p>{% if v.for %}<span class="for">{{ v.for }}</span>{% endif %}</article>
+        <article class="variant"{% if v.color %} style="--c: {{ v.color }}"{% endif %}><div class="prod-vis" style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line)">{{ serviceVisual(v.visual) }}{{ visualPhoto(v.image, v.title) }}</div><h3>{{ v.title }}</h3><p>{{ v.text }}</p>{% if v.for %}<span class="for">{{ v.for }}</span>{% endif %}</article>
         {%- endfor %}
       </div>
     </div>

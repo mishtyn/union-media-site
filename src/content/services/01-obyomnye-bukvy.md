@@ -5,6 +5,7 @@ group: signs
 order: 1
 icon: letters
 visual: face
+image: /images/directions/combo.webp
 color: var(--amber)
 price_from: от 1 200 BYN
 short: Лицевая, контражурная или без подсветки
@@ -23,21 +24,36 @@ facts:
     label: монтаж
   - value: "24 мес"
     label: гарантия
-variants_title: Три способа зажечь букву
+variants_title: Пять вариантов исполнения
 variants_lede: Отличаются тем, куда идёт свет. От этого зависят цена, читаемость и впечатление.
 variants:
   - title: Лицевая подсветка
     visual: face
+    image: /images/directions/face.webp
     color: var(--amber)
     text: Светится лицевая панель из молочного акрила. Читается с 100+ метров, стандарт для фасадов и входов в ТЦ.
     for: фасад · вход · ТЦ
   - title: Контражурная подсветка
     visual: halo
+    image: /images/directions/halo.webp
     color: var(--cyan)
     text: Свет уходит назад, на стену, и обводит букву ореолом. Выглядит дороже, не слепит, любят салоны и бренды.
     for: салон · офис · ресепшн
+  - title: Боковая подсветка
+    visual: halo
+    image: /images/directions/side.webp
+    color: var(--amber)
+    text: Светятся борта буквы, лицевая часть остаётся тёмной. Чёткий светящийся контур, хорошо смотрится на тёмном фасаде.
+    for: фасад · бренд-зона · ТЦ
+  - title: Комплексная подсветка
+    visual: face
+    image: /images/directions/combo.webp
+    color: var(--amber)
+    text: Лицевая и контражурная подсветка в одной букве. Максимум заметности и объёма для главного входа и флагманских точек.
+    for: флагман · ТЦ · БЦ
   - title: Без подсветки
     visual: steel
+    image: /images/directions/steel.webp
     color: var(--mute)
     text: ПВХ, акрил, композит или металл. Самый быстрый и доступный вариант для интерьера и освещённых фасадов.
     for: интерьер · навес · ресепшн

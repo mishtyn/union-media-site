@@ -4,7 +4,7 @@ title: Услуги — Union Media
 permalink: /uslugi/
 ---
 {% from "icons.njk" import serviceIcon -%}
-{% from "visuals.njk" import serviceVisual -%}
+{% from "visuals.njk" import serviceVisual, visualPhoto -%}
 {% set signServices = collections.services | byGroup("signs") -%}
 {% set extraServices = collections.services | byGroup("service") -%}
   <section class="phero">
@@ -13,7 +13,7 @@ permalink: /uslugi/
       <div class="phero-grid">
         <div>
           <p class="eyebrow" style="margin-top:28px">Услуги</p>
-          <h1>Всё, что светится на фасаде и внутри. И всё, что нужно, чтобы это повесить</h1>
+          <h1>Вывески и световые конструкции: изготовление, монтаж и обслуживание</h1>
           <p class="lede">Одиннадцать видов конструкций и пять сервисов вокруг них. <em>Не знаете, что выбрать? Опишите задачу менеджеру, подберём вместе.</em></p>
           <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a><a class="btn" href="/ceny/">Смотреть цены</a></div>
         </div>
@@ -30,7 +30,7 @@ permalink: /uslugi/
         {%- for s in signServices %}
         <a class="svc rv" href="/uslugi/{{ s.data.slug or s.fileSlug }}/" style="--pc:{{ s.data.color }}">
           <span class="n">{{ serviceIcon(s.data.icon) }}{{ "0" if s.data.order < 10 }}{{ s.data.order }}</span>
-          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}</div>
+          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}{{ visualPhoto(s.data.image, s.data.title) }}</div>
           <h3>{{ s.data.title }}</h3>
           <p>{{ s.data.short }}</p>
           <span class="tag mono" style="color:var(--pc);font-size:var(--s-xs)">{{ s.data.price_from }}</span>
@@ -47,7 +47,7 @@ permalink: /uslugi/
         {%- for s in extraServices %}
         <a class="svc rv" href="/uslugi/{{ s.data.slug or s.fileSlug }}/" style="--pc:{{ s.data.color }}">
           <span class="n">{{ serviceIcon(s.data.icon) }}{{ "0" if s.data.order < 10 }}{{ s.data.order }}</span>
-          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}</div>
+          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}{{ visualPhoto(s.data.image, s.data.title) }}</div>
           <h3>{{ s.data.title }}</h3>
           <p>{{ s.data.short }}</p>
           <span class="tag mono" style="color:var(--pc);font-size:var(--s-xs)">{{ s.data.price_from }}</span>

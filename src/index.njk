@@ -3,6 +3,7 @@ layout: base.njk
 title: Union Media — вывески под ключ по всей Беларуси
 ---
 {% from "work-card.njk" import workCard -%}
+{% from "visuals.njk" import visualPhoto -%}
 {% from "quick-form.njk" import quickForm -%}
 {% from "faq-list.njk" import faqSection -%}
 {% set homeWorks = collections.works | featured -%}
@@ -46,7 +47,7 @@ title: Union Media — вывески под ключ по всей Белару
       </div>
       <div class="products rv">
         {%- for p in home.products %}
-        <a class="prod" href="{{ p.url }}" style="--pc: {{ p.color }}"><div class="prod-vis"><span class="glyph {{ p.glyph }}" aria-hidden="true">Б</span><span class="when"></span></div><div class="prod-body"><h3>{{ p.title }}</h3><p>{{ p.text }}</p><span class="tag">{{ p.tag }}</span><span class="more arrow">Подробнее</span></div></a>
+        <a class="prod" href="{{ p.url }}" style="--pc: {{ p.color }}"><div class="prod-vis"><span class="glyph {{ p.glyph }}" aria-hidden="true">Б</span>{{ visualPhoto(p.image, p.title, p.image_day) }}</div><div class="prod-body"><h3>{{ p.title }}</h3><p>{{ p.text }}</p><span class="tag">{{ p.tag }}</span><span class="more arrow">Подробнее</span></div></a>
         {%- endfor %}
       </div>
       <div class="also"><p class="eyebrow">Ещё делаем</p><ul>
