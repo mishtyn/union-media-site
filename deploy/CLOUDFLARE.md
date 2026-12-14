@@ -1,12 +1,12 @@
 # Деплой на Cloudflare Pages + админка Sveltia CMS
 
-Сайт собирается Pages из ветки `main` (`npm run build` → `_site`). Админка `/admin/` (Sveltia CMS) пишет коммиты прямо в GitHub `mishtyn/union-media-site`, каждый коммит запускает новую сборку (1–2 минуты до появления на сайте).
+Сайт и API — один Worker `union-media-site` (конфиг в [`wrangler.jsonc`](../wrangler.jsonc)), он собирается из ветки `main` (`npm run build` → `_site`). Админка `/admin/` (Sveltia CMS) пишет коммиты прямо в GitHub `mishtyn/union-media-site`, каждый коммит запускает новую сборку (1–2 минуты до появления на сайте).
 
-## 1. Cloudflare Pages
-1. Workers & Pages → Create → Pages → Connect to Git → `mishtyn/union-media-site`.
-2. Production branch: `main`. Build command: `npm run build`. Output directory: `_site`.
-3. Переменная окружения `NODE_VERSION=22` (файл `.node-version` в репозитории тоже её задаёт).
-4. Custom domains: `union-media.by`. Редирект `www` → apex делается не в `_redirects` (он не умеет по хосту), а в Cloudflare: Rules → Redirect Rules, `www.union-media.by/*` → `https://union-media.by/${1}`, 301.
+## 1. Деплой Worker из git
+1. Workers & Pages → `union-media-site` → Settings → Builds: подключён репозиторий `mishtyn/union-media-site`, production branch `main`. Каждый push в `main` деплоит Worker автоматически, `wrangler deploy` вручную не нужен.
+2. Build command: `npm run build` (создаёт `_site`, который отдаётся как статика). Переменная `NODE_VERSION=22` (файл `.node-version` в репозитории тоже её задаёт).
+3. Pages-проект не используется. Если он где-то остался, его можно удалить, он на сайт не влияет.
+4. Custom domains: `union-media.by` добавляется в Worker → Settings → Domains & Routes, когда домен перейдёт на Cloudflare. Редирект `www` → apex делается в Cloudflare: Rules → Redirect Rules, `www.union-media.by/*` → `https://union-media.by/${1}`, 301.
 
 ## 2. Вход в админку через Google
 Sveltia пишет коммиты в GitHub одним сервисным токеном. Редактор входит почтой Google: Cloudflare Access стоит перед `/admin` и `/api/cms-auth`, воркер [`worker/cms-auth.js`](../worker/cms-auth.js) проверяет JWT и передаёт токен окну админки. Кнопка на экране входа называется «Sign in with GitHub». Окно Google показывает Cloudflare Access.
