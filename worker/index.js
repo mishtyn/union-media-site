@@ -1,8 +1,10 @@
-/* Cloudflare Worker: приём заявок с сайта и отправка в Telegram-чат лидов.
+/* Cloudflare Worker: заявки с сайта в Telegram и вход в админку (/api/cms-auth, см. cms-auth.js).
    Статику раздаёт сам Cloudflare (assets), Worker запускается только для /api/* (см. wrangler.jsonc).
-   Секреты (wrangler secret put): TELEGRAM_BOT_TOKEN, TELEGRAM_LEADS_CHAT_ID, TURNSTILE_SECRET (необязательно).
+   Секреты заявок (wrangler secret put): TELEGRAM_BOT_TOKEN, TELEGRAM_LEADS_CHAT_ID, TURNSTILE_SECRET (необязательно).
    Переменная ALLOWED_ORIGINS (через запятую) задаётся в wrangler.jsonc.
    Лимит заявок с IP настраивается правилом Rate Limiting в Cloudflare, не здесь. */
+
+import { handleCmsAuth } from './cms-auth.js';
 
 const MAX_BODY = 10 * 1024;
 
@@ -25,7 +27,7 @@ function originOk(request, env) {
   const src = request.headers.get('origin') || request.headers.get('referer');
   if (!src) return false;
   let o; try { o = new URL(src).origin; } catch { return false; }
-  return allowed.includes(o);
+  return o === new URL(request.url).origin || allowed.includes(o);
 }
 
 /* Берём только известные поля, приводим к строкам, режем по длине. */
@@ -130,6 +132,8 @@ async function handle(request, env) {
 
 export default {
   async fetch(request, env) {
+    const path = new URL(request.url).pathname.replace(/\/+$/, '') || '/';
+    if (path === '/api/cms-auth') return handleCmsAuth(request, env);
     try { return await handle(request, env); }
     catch (e) { console.error('lead: ошибка', e.name); return json(500, { ok: false }); }
   },

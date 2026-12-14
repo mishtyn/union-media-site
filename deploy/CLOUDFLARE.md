@@ -8,21 +8,31 @@
 3. Переменная окружения `NODE_VERSION=22` (файл `.node-version` в репозитории тоже её задаёт).
 4. Custom domains: `union-media.by`. Редирект `www` → apex делается не в `_redirects` (он не умеет по хосту), а в Cloudflare: Rules → Redirect Rules, `www.union-media.by/*` → `https://union-media.by/${1}`, 301.
 
-## 2. OAuth-прокси для входа через GitHub (Worker)
-Sveltia не может сам обменять GitHub-код на токен, нужен маленький Worker: https://github.com/sveltia/sveltia-cms-auth
-1. Задеплоить Worker (кнопка Deploy to Cloudflare из README проекта или `wrangler deploy`). Запомнить его URL, например `https://sveltia-cms-auth.<аккаунт>.workers.dev`.
-2. В настройках Worker добавить переменную `ALLOWED_DOMAINS=union-media.by`.
-3. GitHub → Settings → Developer settings → OAuth Apps → New:
-   - Homepage URL: `https://union-media.by`
-   - Authorization callback URL: `https://<URL Worker>/callback`
-4. Client ID и сгенерированный Client Secret добавить в Worker как переменные `GITHUB_CLIENT_ID` и `GITHUB_CLIENT_SECRET` (Secret — именно как secret). В репозиторий они не попадают.
-5. В `admin/config.yml` заменить `base_url: https://ЗАМЕНИТЬ.workers.dev` на URL Worker, закоммитить.
+## 2. Вход в админку через Google
+Sveltia пишет коммиты в GitHub одним сервисным токеном. Редактор входит почтой Google: Cloudflare Access стоит перед `/admin` и `/api/cms-auth`, воркер [`worker/cms-auth.js`](../worker/cms-auth.js) проверяет JWT и передаёт токен окну админки. Кнопка на экране входа называется «Sign in with GitHub». Окно Google показывает Cloudflare Access.
+
+Админку открывать на том же хосте, что `base_url` в [`admin/config.yml`](../admin/config.yml). Сейчас это `https://union-media-site.nikita-gushytn200370.workers.dev/admin/`.
+
+1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained. Доступ только к `mishtyn/union-media-site`, Contents: Read and write. Задать срок и запомнить дату ротации. Все коммиты из админки идут от владельца этого токена.
+2. Cloudflare Zero Trust → Settings → Authentication → добавить Google (OAuth-клиент создаётся в Google Cloud).
+3. Access → Applications → Self-hosted. Домен `union-media-site.nikita-gushytn200370.workers.dev`, пути `/admin` и `/api/cms-auth`. Политика Allow — те же почты, что в `CMS_EDITORS`. Скопировать AUD tag приложения и имя команды из адреса `https://<имя>.cloudflareaccess.com`.
+4. Секреты воркера `union-media-site`. В репозиторий они не попадают, `wrangler deploy` их не стирает:
+   ```
+   npx wrangler secret put GITHUB_CMS_TOKEN
+   npx wrangler secret put CF_ACCESS_TEAM
+   npx wrangler secret put CF_ACCESS_AUD
+   npx wrangler secret put CMS_EDITORS
+   ```
+   `CF_ACCESS_TEAM` — имя команды. `CMS_EDITORS` — почты через запятую. Пустой список никого не пускает.
+5. `npx wrangler deploy`.
+
+Когда `union-media.by` будет указывать на этот воркер: приложение Access на этот домен, новый AUD в секрет `CF_ACCESS_AUD`, в `admin/config.yml` заменить `base_url` на `https://union-media.by` и закоммитить. Пока домен обслуживает старая VM, окно входа на `union-media.by` до этого воркера не дойдёт.
 
 ## 3. Доступ редакторов
-- Каждый редактор: аккаунт GitHub + права Write на репозиторий (Settings → Collaborators).
-- Вход: `https://union-media.by/admin/` → «Sign in with GitHub».
-- Без Worker можно войти по personal access token (fine-grained, Contents: Read and write на один репозиторий).
-- По желанию закрыть `/admin/*` через Cloudflare Access (Zero Trust) как второй барьер вместо прежнего basic auth в Caddy.
+- Редактору аккаунт GitHub не нужен. Его почта Google должна быть и в политике Access, и в `CMS_EDITORS`.
+- Вход: открыть `/admin/` на хосте из `base_url`, нажать «Sign in with GitHub», войти через Google.
+- Токен после входа лежит в браузере редактора и даёт запись только в этот репозиторий. После ротации PAT редакторы входят заново.
+- Локально Google не используется: `npm run dev`, в Chrome/Edge выбрать «Work with Local Repository».
 
 ## 4. Проверка
 - Локально: `npm run dev`, открыть `http://localhost:8080/admin/`, в Chrome/Edge выбрать «Work with Local Repository» и указать папку проекта.
@@ -38,7 +48,7 @@ Sveltia не может сам обменять GitHub-код на токен, �
    npx wrangler secret put TURNSTILE_SECRET   # только если включаете капчу
    ```
    Значения Telegram взять из `/etc/unionmedia.env` на VM. Либо добавить в Cloudflare: проект → Settings → Variables and Secrets (тип Secret).
-2. `ALLOWED_ORIGINS` задан в `wrangler.jsonc` (`https://union-media.by`). Для проверки на `*.workers.dev` добавьте этот адрес через запятую и верните обратно.
+2. `ALLOWED_ORIGINS` задан в `wrangler.jsonc` (`https://union-media.by`). Хост самого деплоя (включая `*.workers.dev`) разрешён автоматически.
 3. Лимит заявок: Security → WAF → Rate limiting rules, путь `/api/lead`, метод POST, например 5 запросов за 10 минут с одного IP. В коде лимита нет (память Worker не общая между экземплярами).
 4. Turnstile (по желанию): Turnstile → Add widget для `union-media.by`, site key вписать в `src/_data/site.yml` (`turnstile_site_key`), secret положить как `TURNSTILE_SECRET`.
 5. Проверка: отправить форму на сайте, заявка приходит в чат; `npx wrangler tail` показывает ошибки.

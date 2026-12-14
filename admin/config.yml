@@ -2,8 +2,10 @@ backend:
   name: github
   repo: mishtyn/union-media-site
   branch: main
-  # TODO: URL Cloudflare Worker (sveltia-cms-auth) после его деплоя, см. deploy/CLOUDFLARE.md
-  base_url: https://ЗАМЕНИТЬ.workers.dev
+  # Хост, на котором открывают /admin. Смена домена: deploy/CLOUDFLARE.md
+  base_url: https://union-media-site.nikita-gushytn200370.workers.dev
+  auth_endpoint: api/cms-auth
+  auth_methods: [oauth]
 
 app_title: Union Media — Админка
 site_url: https://union-media.by
