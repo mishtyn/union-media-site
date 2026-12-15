@@ -52,3 +52,4 @@ Sveltia пишет коммиты в GitHub одним сервисным ток
 3. Лимит заявок: Security → WAF → Rate limiting rules, путь `/api/lead`, метод POST, например 5 запросов за 10 минут с одного IP. В коде лимита нет (память Worker не общая между экземплярами).
 4. Turnstile (по желанию): Turnstile → Add widget для `union-media.by`, site key вписать в `src/_data/site.yml` (`turnstile_site_key`), secret положить как `TURNSTILE_SECRET`.
 5. Проверка: отправить форму на сайте, заявка приходит в чат; `npx wrangler tail` показывает ошибки.
+6. Макет из формы сохраняется в Workers KV, в чат уходит полная ссылка `https://<домен>/api/file/<id>/<имя>`, а не имя файла. Ссылка и есть доступ к файлу, её не публикуют. Через 30 дней KV удаляет значение, и воркер перестаёт его отдавать. Binding `LEADS` и id namespace уже в `wrangler.jsonc`. Новый аккаунт: `npx wrangler kv namespace create LEADS` и подставить выданный id. Заявка без файла от этого хранилища не зависит.

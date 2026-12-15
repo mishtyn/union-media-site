@@ -23,7 +23,12 @@ union-media.by {
 		reverse_proxy 127.0.0.1:8081
 	}
 
+	# Caddy сам подставляет реальный IP и Host и отбрасывает клиентские X-Forwarded-*.
 	handle /api/lead {
+		reverse_proxy 127.0.0.1:8082
+	}
+
+	handle /api/file/* {
 		reverse_proxy 127.0.0.1:8082
 	}
 

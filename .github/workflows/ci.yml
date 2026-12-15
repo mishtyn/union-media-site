@@ -25,7 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - run: for f in server/*.mjs; do node --check "$f"; done
+      - run: for f in server/*.mjs worker/*.js; do node --check "$f"; done
+      - run: node --test server/lead-files.test.mjs
 
       # Правки контента из админки уже на сайте через eleventy --watch, деплой для них не нужен
       - id: diff

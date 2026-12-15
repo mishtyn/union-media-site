@@ -3,4 +3,6 @@ _site/
 .DS_Store
 .deploy.lock
 .env
+.dev.vars
+data/
 photo/*

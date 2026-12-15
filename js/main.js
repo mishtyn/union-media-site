@@ -134,19 +134,30 @@
     phone.addEventListener('input', () => { phone.value = fmt(digits(phone.value)); });
   });
 
-  /* --- отправка заявки. Если у формы есть data-endpoint, шлём JSON туда; иначе показываем сводку. --- */
-  async function send(form, payload) {
+  /* --- отправка заявки. Если у формы есть data-endpoint, шлём туда; иначе показываем сводку.
+     С файлами — multipart: сервер сохраняет их и в чат кладёт полную ссылку, не имя. --- */
+  async function send(form, payload, files) {
     const url = form.dataset.endpoint;
     if (!url) return true;
     const field = n => form.querySelector(`[name="${n}"]`);
-    const body = {
+    const bodyObj = {
       ...payload,
       consent: !!field('consent')?.checked,
       website: field('website')?.value || '',
       'cf-turnstile-response': field('cf-turnstile-response')?.value || '',
     };
+    let init;
+    if (files?.length) {
+      delete bodyObj.files;
+      const fd = new FormData();
+      fd.append('lead', JSON.stringify(bodyObj));
+      for (const f of files) fd.append('file', f, f.name);
+      init = { method: 'POST', body: fd };
+    } else {
+      init = { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(bodyObj) };
+    }
     try {
-      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const r = await fetch(url, init);
       return r.ok;
     } catch { return false; }
     finally { window.turnstile?.reset(); } // токен одноразовый
@@ -166,13 +177,23 @@
     return phone.value;
   }
 
-  /* лимит на прикрепляемый файл; крупные просим прислать в мессенджер */
+  /* те же пределы, что в worker/lead-files.js: 5 МБ, 6 файлов, расширения макета */
   const MAX_FILE_MB = 5;
+  const MAX_FILES = 6;
+  const FILE_EXT = /\.(pdf|ai|cdr|eps|svg|png|jpe?g)$/i;
   function limitFiles(list) {
-    const all = [...list], ok = all.filter(f => f.size <= MAX_FILE_MB * 1024 * 1024);
-    const big = all.filter(f => !ok.includes(f)).map(f => f.name);
-    const warn = big.length ? `Больше ${MAX_FILE_MB} МБ: ${big.join(', ')}. Такие файлы пришлите менеджеру в мессенджер.` : '';
-    return { ok, warn };
+    const big = [], bad = [], ok = [];
+    for (const f of list) {
+      if (f.size > MAX_FILE_MB * 1024 * 1024) big.push(f.name);
+      else if (!f.size || !FILE_EXT.test((f.name || '').trim())) bad.push(f.name);
+      else ok.push(f);
+    }
+    const extra = ok.splice(MAX_FILES);
+    const parts = [];
+    if (big.length) parts.push(`Больше ${MAX_FILE_MB} МБ: ${big.join(', ')}. Такие файлы пришлите менеджеру в мессенджер.`);
+    if (bad.length) parts.push(`Нельзя прикрепить: ${bad.join(', ')}. Подойдут PDF, AI, CDR, EPS, SVG, JPG, PNG.`);
+    if (extra.length) parts.push(`Не больше ${MAX_FILES} файлов за раз.`);
+    return { ok, warn: parts.join(' ') };
   }
 
   /* быстрая форма: телефон + канал */
@@ -268,7 +289,7 @@
         data.size = $('pv-dims').textContent; lines.push('Размер: ' + data.size);
         data.mount = val('d-mount'); lines.push('Монтаж: ' + data.mount);
       } else if (mode === 'file') {
-        data.files = files.map(f => f.name); lines.push('Файлы: ' + (files.length ? data.files.join(', ') : 'не приложены'));
+        lines.push('Файлы: ' + (files.length ? files.map(f => f.name).join(', ') : 'не приложены'));
         const n = $('f-note').value.trim(); if (n) { data.note = n; lines.push('Комментарий: ' + n); }
       } else {
         data.type = val('q-type'); data.when = val('q-when'); data.mount = val('q-mount');
@@ -277,7 +298,7 @@
       data.channel = val('channel'); lines.push('Канал: ' + data.channel, 'Телефон: ' + phoneVal);
       const name = $('c-name').value.trim(); if (name) { data.name = name; lines.push('Имя: ' + name); }
       const btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
-      const ok = await send(form, data);
+      const ok = await send(form, data, mode === 'file' ? files : []);
       btn.disabled = false;
       if (!ok) { showError(form, 'Не получилось отправить. Позвоните нам или напишите в мессенджер.'); return; }
       $('done-text').textContent = data.channel === 'Звонок'
@@ -382,14 +403,13 @@
       if (st.start === 'dims') { add('size', 'Размер', size()); add('mount', 'Монтаж', checked('wz-mount')); }
       if (st.start === 'help') { add('when', 'Срок', checked('wz-when')); add('mount', 'Монтаж', checked('wz-mount-h')); }
       if (st.start === 'file') {
-        const names = wzFiles.map(f => f.name);
-        data.files = names; lines.push('Файлы: ' + (names.length ? names.join(', ') : 'не приложены'));
+        lines.push('Файлы: ' + (wzFiles.length ? wzFiles.map(f => f.name).join(', ') : 'не приложены'));
         add('note', 'Комментарий', $('wz-note').value.trim());
       }
       data.channel = checked('channel'); lines.push('Канал: ' + data.channel, 'Телефон: ' + phoneVal);
       add('name', 'Имя', $('wz-name').value.trim());
       submit.disabled = true;
-      const ok = await send(wz, data);
+      const ok = await send(wz, data, st.start === 'file' ? wzFiles : []);
       submit.disabled = false;
       if (!ok) { showError(wz, 'Не получилось отправить. Позвоните нам или напишите в мессенджер.'); return; }
       $('wz-done-text').textContent = data.channel === 'Звонок'

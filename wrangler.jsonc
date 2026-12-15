@@ -5,6 +5,12 @@
 	"vars": {
 		"ALLOWED_ORIGINS": "https://union-media.by"
 	},
+	"kv_namespaces": [
+		{
+			"binding": "LEADS",
+			"id": "d27d112da48041a0828a316d14702ed6"
+		}
+	],
 	"assets": {
 		"directory": "./_site/",
 		"binding": "ASSETS",

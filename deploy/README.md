@@ -2,7 +2,7 @@
 
 > Админка теперь Sveltia CMS на Cloudflare Pages, см. [CLOUDFLARE.md](CLOUDFLARE.md). Ниже старая схема с Decap и decap-server, актуальна только для `/api/lead`.
 
-Одна VM (Debian/Ubuntu), Caddy + 4 systemd-сервиса. Схема: `/` статика из `_site`, `/admin` и `/api/v1` под basic auth (Decap + decap-server), `/api/lead` Node-сервер заявок в Telegram.
+Одна VM (Debian/Ubuntu), Caddy + 4 systemd-сервиса. Схема: `/` статика из `_site`, `/admin` и `/api/v1` под basic auth (Decap + decap-server), `/api/lead` и `/api/file` Node-сервер заявок в Telegram. Прикреплённые макеты лежат в `data/lead-files` (каталог в `.gitignore`, не внутри `_site`). Ссылка на макет работает 30 дней.
 
 ## Первичная настройка
 1. DNS `union-media.by` и `www` на IP VM, открыть 80/443.
