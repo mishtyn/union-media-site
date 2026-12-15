@@ -86,7 +86,15 @@ permalink: /ceny/
           <fieldset id="p-file" role="tabpanel" aria-labelledby="tab-file" hidden>
             <div class="fgrid">
               <div class="field col-6"><span class="lbl">Макет, эскиз или фото фасада</span>
-                <label class="drop" id="drop" for="f-file"><input id="f-file" type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg"><b>Перетащите файлы сюда или выберите на устройстве</b><span>PDF, AI, CDR, EPS, SVG, JPG, PNG · до 6 файлов, каждый до 5 МБ</span><span class="file-list" id="file-list"></span></label><span class="err" id="file-err" aria-live="polite"></span></div>
+                <div class="drop" id="drop">
+                  <ul class="file-list" id="file-list" aria-live="polite" aria-label="Прикреплённые файлы"></ul>
+                  <label class="drop-hit" for="f-file">
+                    <input id="f-file" type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg">
+                    <b id="drop-title">Перетащите файлы сюда или выберите на устройстве</b>
+                    <span class="drop-hint">PDF, AI, CDR, EPS, SVG, JPG, PNG · до 6 файлов, каждый до 5 МБ</span>
+                  </label>
+                </div>
+                <span class="err" id="file-err" aria-live="polite"></span></div>
               <div class="field col-6"><label for="f-note">Комментарий <span class="opt">необязательно</span></label><textarea id="f-note" placeholder="Где будет висеть, примерный размер, сроки"></textarea></div>
             </div>
           </fieldset>
@@ -94,11 +102,11 @@ permalink: /ceny/
             <div class="fgrid">
               <div class="field col-6"><span class="lbl">Какая вывеска ближе</span>
                 <div class="types">
-                  <label class="choice"><input type="radio" name="q-type" value="Объёмные буквы" checked><span><i class="mini g-face" aria-hidden="true">Б</i>Объёмные буквы</span></label>
-                  <label class="choice"><input type="radio" name="q-type" value="Контражур"><span><i class="mini g-halo" aria-hidden="true">Б</i>С контражуром</span></label>
-                  <label class="choice"><input type="radio" name="q-type" value="Световой короб"><span><i class="mini g-box" aria-hidden="true">Б</i>Световой короб</span></label>
-                  <label class="choice"><input type="radio" name="q-type" value="Неон"><span><i class="mini g-neon" aria-hidden="true">Б</i>Неон</span></label>
-                  <label class="choice"><input type="radio" name="q-type" value="Не знаю"><span><i class="mini" aria-hidden="true" style="color:var(--mute)">?</i>Подскажите</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Объёмные буквы" checked><span><img class="type-shot" src="/images/directions/face.webp" alt="" width="1248" height="832" loading="lazy">Объёмные буквы</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Контражур"><span><img class="type-shot" src="/images/directions/halo.webp" alt="" width="1248" height="832" loading="lazy">С контражуром</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Световой короб"><span><img class="type-shot" src="/images/directions/box.webp" alt="" width="1248" height="832" loading="lazy">Световой короб</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Неон"><span><img class="type-shot" src="/images/directions/neon.webp" alt="" width="1248" height="832" loading="lazy">Неон</span></label>
+                  <label class="choice"><input type="radio" name="q-type" value="Не знаю"><span><i class="mini" aria-hidden="true">?</i>Подскажите</span></label>
                 </div></div>
               <div class="field col-6"><span class="lbl">Когда нужна</span>
                 <div class="choices"><label class="choice"><input type="radio" name="q-when" value="Ещё вчера"><span>Ещё вчера</span></label><label class="choice"><input type="radio" name="q-when" value="Через 1 неделю"><span>Через неделю</span></label><label class="choice"><input type="radio" name="q-when" value="Через 2–3 недели" checked><span>Через 2–3 недели</span></label><label class="choice"><input type="radio" name="q-when" value="Через 2–3 месяца"><span>Через 2–3 месяца</span></label></div></div>

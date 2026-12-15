@@ -196,6 +196,102 @@
     return { ok, warn: parts.join(' ') };
   }
 
+  function fileWord(n) {
+    const n10 = n % 10, n100 = n % 100;
+    if (n10 === 1 && n100 !== 11) return 'файл';
+    if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return 'файла';
+    return 'файлов';
+  }
+
+  function fileSize(bytes) {
+    const n = (v, d) => v.toLocaleString('ru-RU', { maximumFractionDigits: d, minimumFractionDigits: d });
+    if (bytes < 1024) return bytes + ' Б';
+    if (bytes < 1048576) return n(bytes / 1024, bytes < 10240 ? 1 : 0) + ' КБ';
+    return n(bytes / 1048576, 1) + ' МБ';
+  }
+
+  function mergeFiles(prev, incoming) {
+    const key = f => `${f.name}\0${f.size}\0${f.lastModified}`;
+    const seen = new Set(prev.map(key));
+    const next = prev.slice();
+    for (const f of incoming) {
+      const k = key(f);
+      if (seen.has(k)) continue;
+      seen.add(k);
+      next.push(f);
+    }
+    return next;
+  }
+
+  function icon(paths) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    for (const d of paths) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d);
+      svg.append(p);
+    }
+    return svg;
+  }
+
+  function paintFiles(list, files, onRemove) {
+    list.replaceChildren(...files.map((f, i) => {
+      const li = document.createElement('li');
+      li.className = 'file-chip';
+      const ico = document.createElement('span');
+      ico.className = 'file-ico';
+      ico.append(icon(['M5 12.5l4.2 4.2L19 7.5']));
+      const name = document.createElement('span');
+      name.className = 'file-name';
+      name.textContent = f.name;
+      name.title = f.name;
+      const size = document.createElement('span');
+      size.className = 'file-size';
+      size.textContent = fileSize(f.size);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'file-x';
+      btn.setAttribute('aria-label', `Убрать ${f.name}`);
+      btn.append(icon(['M7 7l10 10', 'M17 7L7 17']));
+      btn.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); onRemove(i); });
+      li.append(ico, name, size, btn);
+      return li;
+    }));
+  }
+
+  function fileLabels(n, emptyTitle, emptyHint) {
+    if (!n) return { full: false, title: emptyTitle, hint: emptyHint };
+    if (n >= MAX_FILES) return { full: true, title: `Все ${MAX_FILES} файлов`, hint: 'Уберите файл, чтобы добавить другой' };
+    const left = MAX_FILES - n;
+    return { full: false, title: 'Добавить ещё', hint: `Можно добавить ещё ${left} ${fileWord(left)}` };
+  }
+
+  function fileBag(input, list, onChange) {
+    let files = [];
+    let quiet = false;
+    const clearInput = () => { quiet = true; input.value = ''; quiet = false; };
+    const render = clearErr => {
+      onChange(files, clearErr);
+      paintFiles(list, files, i => {
+        files = files.filter((_, j) => j !== i);
+        clearInput();
+        render(true);
+      });
+    };
+    return {
+      files: () => files,
+      add(incoming) {
+        if (quiet) return '';
+        const r = limitFiles(mergeFiles(files, [...incoming]));
+        files = r.ok;
+        clearInput();
+        render(false);
+        return r.warn;
+      },
+    };
+  }
+
   /* быстрая форма: телефон + канал */
   document.querySelectorAll('form.quick-form').forEach(form => {
     form.addEventListener('submit', async e => {
@@ -263,18 +359,25 @@
     updatePreview();
 
     const drop = $('drop'), fileInput = $('f-file'), fileList = $('file-list');
-    let files = [];
     const fileErr = $('file-err');
-    const takeFiles = list => {
-      const r = limitFiles(list); files = r.ok;
-      fileList.textContent = files.map(f => f.name).join(' · ');
-      fileErr.textContent = r.warn;
-    };
-    if (drop) {
+    const dropTitle = $('drop-title'), dropHint = drop?.querySelector('.drop-hint');
+    let picked = () => [];
+    if (drop && fileInput && fileList) {
+      const emptyTitle = dropTitle.textContent, emptyHint = dropHint.textContent;
+      const bag = fileBag(fileInput, fileList, (next, clearErr) => {
+        const ui = fileLabels(next.length, emptyTitle, emptyHint);
+        drop.classList.toggle('has', next.length > 0);
+        drop.classList.toggle('full', ui.full);
+        dropTitle.textContent = ui.title;
+        dropHint.textContent = ui.hint;
+        if (clearErr) fileErr.textContent = '';
+      });
+      picked = () => bag.files();
+      const takeFiles = list => { fileErr.textContent = bag.add(list); };
       fileInput.addEventListener('change', () => takeFiles(fileInput.files));
       ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.add('over'); }));
-      ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, ev => { ev.preventDefault(); drop.classList.remove('over'); }));
-      drop.addEventListener('drop', ev => takeFiles(ev.dataTransfer.files));
+      drop.addEventListener('dragleave', ev => { if (!drop.contains(ev.relatedTarget)) drop.classList.remove('over'); });
+      drop.addEventListener('drop', ev => { ev.preventDefault(); drop.classList.remove('over'); takeFiles(ev.dataTransfer.files); });
     }
 
     const done = $('done');
@@ -289,7 +392,8 @@
         data.size = $('pv-dims').textContent; lines.push('Размер: ' + data.size);
         data.mount = val('d-mount'); lines.push('Монтаж: ' + data.mount);
       } else if (mode === 'file') {
-        lines.push('Файлы: ' + (files.length ? files.map(f => f.name).join(', ') : 'не приложены'));
+        const attached = picked();
+        lines.push('Файлы: ' + (attached.length ? attached.map(f => f.name).join(', ') : 'не приложены'));
         const n = $('f-note').value.trim(); if (n) { data.note = n; lines.push('Комментарий: ' + n); }
       } else {
         data.type = val('q-type'); data.when = val('q-when'); data.mount = val('q-mount');
@@ -298,7 +402,7 @@
       data.channel = val('channel'); lines.push('Канал: ' + data.channel, 'Телефон: ' + phoneVal);
       const name = $('c-name').value.trim(); if (name) { data.name = name; lines.push('Имя: ' + name); }
       const btn = form.querySelector('button[type="submit"]'); btn.disabled = true;
-      const ok = await send(form, data, mode === 'file' ? files : []);
+      const ok = await send(form, data, mode === 'file' ? picked() : []);
       btn.disabled = false;
       if (!ok) { showError(form, 'Не получилось отправить. Позвоните нам или напишите в мессенджер.'); return; }
       $('done-text').textContent = data.channel === 'Звонок'
@@ -379,12 +483,18 @@
       render();
     }));
     qa('input[name="wz-approx"]').forEach(r => r.addEventListener('change', () => { w.value = h.value = ''; render(); }));
-    let wzFiles = [];
-    fileInput.addEventListener('change', () => {
-      const r = limitFiles(fileInput.files); wzFiles = r.ok;
-      $('wz-fname').textContent = wzFiles.length ? wzFiles.map(x => x.name).join(' · ') : 'Выбрать файлы';
-      $('wz-file-err').textContent = r.warn;
+    const wzList = $('wz-file-list'), wzTitle = $('wz-fname'), wzHint = $('wz-fhint'), wzErr = $('wz-file-err');
+    const wzAttach = fileInput.closest('.wz-attach');
+    const emptyWzTitle = wzTitle.textContent, emptyWzHint = wzHint.textContent;
+    const wzBag = fileBag(fileInput, wzList, (next, clearErr) => {
+      const ui = fileLabels(next.length, emptyWzTitle, emptyWzHint);
+      wzAttach.classList.toggle('has', next.length > 0);
+      wzAttach.classList.toggle('full', ui.full);
+      wzTitle.textContent = ui.title;
+      wzHint.textContent = ui.hint;
+      if (clearErr) wzErr.textContent = '';
     });
+    fileInput.addEventListener('change', () => { wzErr.textContent = wzBag.add(fileInput.files); });
 
     // предвыбор со страниц услуг: ?type=face, ?tab=file
     const params = new URLSearchParams(location.search);
@@ -403,13 +513,14 @@
       if (st.start === 'dims') { add('size', 'Размер', size()); add('mount', 'Монтаж', checked('wz-mount')); }
       if (st.start === 'help') { add('when', 'Срок', checked('wz-when')); add('mount', 'Монтаж', checked('wz-mount-h')); }
       if (st.start === 'file') {
+        const wzFiles = wzBag.files();
         lines.push('Файлы: ' + (wzFiles.length ? wzFiles.map(f => f.name).join(', ') : 'не приложены'));
         add('note', 'Комментарий', $('wz-note').value.trim());
       }
       data.channel = checked('channel'); lines.push('Канал: ' + data.channel, 'Телефон: ' + phoneVal);
       add('name', 'Имя', $('wz-name').value.trim());
       submit.disabled = true;
-      const ok = await send(wz, data, st.start === 'file' ? wzFiles : []);
+      const ok = await send(wz, data, st.start === 'file' ? wzBag.files() : []);
       submit.disabled = false;
       if (!ok) { showError(wz, 'Не получилось отправить. Позвоните нам или напишите в мессенджер.'); return; }
       $('wz-done-text').textContent = data.channel === 'Звонок'

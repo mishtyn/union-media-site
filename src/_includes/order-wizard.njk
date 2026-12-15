@@ -3,11 +3,11 @@
 {%- for p in collections.prices %}{% if p.fileSlug == slug %}{{ p.data.price }} BYN{% endif %}{% endfor -%}
 {%- endmacro -%}
 {%- set wzTypes = [
-  { kind: "face", glyph: "g-face", title: "Буквы, светится лицо", product: "Объёмные буквы с лицевой подсветкой", price: "02-bukvy-licevaya" },
-  { kind: "halo", glyph: "g-halo", title: "Буквы с контражуром", product: "Буквы с контражурной подсветкой", price: "03-bukvy-kontrazhur" },
-  { kind: "box1", glyph: "g-box", title: "Световой короб", product: "Световой короб", price: "05-korob-standart" },
-  { kind: "neon", glyph: "g-neon", title: "Неоновая вывеска", product: "Неоновая вывеска", price: "" },
-  { kind: "plain", glyph: "g-plain", title: "Буквы без подсветки", product: "Объёмные буквы без подсветки", price: "01-bukvy-bez-podsvetki" },
+  { kind: "face", glyph: "g-face", image: "/images/directions/face.webp", title: "Буквы, светится лицо", product: "Объёмные буквы с лицевой подсветкой", price: "02-bukvy-licevaya" },
+  { kind: "halo", glyph: "g-halo", image: "/images/directions/halo.webp", title: "Буквы с контражуром", product: "Буквы с контражурной подсветкой", price: "03-bukvy-kontrazhur" },
+  { kind: "box1", glyph: "g-box", image: "/images/directions/box.webp", title: "Световой короб", product: "Световой короб", price: "05-korob-standart" },
+  { kind: "neon", glyph: "g-neon", image: "/images/directions/neon.webp", title: "Неоновая вывеска", product: "Неоновая вывеска", price: "" },
+  { kind: "plain", glyph: "g-plain", image: "/images/directions/steel.webp", title: "Буквы без подсветки", product: "Объёмные буквы без подсветки", price: "01-bukvy-bez-podsvetki" },
   { kind: "sign", glyph: "g-plain wz-plate", title: "Табличка, указатель", product: "Табличка или указатель", price: "12-kabinetnye-tablichki" }
 ] -%}
 <form class="wz" id="wz-form" data-endpoint="/api/lead" novalidate>
@@ -35,7 +35,7 @@
     <div class="wz-tiles">
       {%- for t in wzTypes %}
       {%- set pr = priceOf(t.price) | trim %}
-      <button class="wz-tile" type="button" data-kind="{{ t.kind }}" data-product="{{ t.product }}" aria-pressed="false"><i class="wz-g {{ t.glyph }}" aria-hidden="true">{{ "▭" if t.kind == "sign" else "Б" }}</i><b>{{ t.title }}</b><small>{{ pr if pr | length else "под расчёт" }}</small></button>
+      <button class="wz-tile" type="button" data-kind="{{ t.kind }}" data-product="{{ t.product }}" aria-pressed="false">{% if t.image %}<img class="wz-shot" src="{{ t.image }}" alt="" width="1248" height="832" loading="lazy">{% else %}<i class="wz-g {{ t.glyph }}" aria-hidden="true">{{ "▭" if t.kind == "sign" else "Б" }}</i>{% endif %}<b>{{ t.title }}</b><small>{{ pr if pr | length else "под расчёт" }}</small></button>
       {%- endfor %}
       <button class="wz-tile wide" type="button" data-kind="other" data-product="Не знаю, подскажите" aria-pressed="false"><i class="wz-g g-q" aria-hidden="true">?</i><b>Не знаю, подскажите, что лучше</b></button>
     </div>
@@ -66,7 +66,10 @@
   <div class="wz-step" data-step="file" hidden>
     <h3 class="wz-q">Пришлите макет или фото фасада</h3>
     <p class="wz-sub">Подойдёт даже фото с телефона или эскиз от руки.</p>
-    <label class="wz-attach"><input id="wz-file" type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8.5-8.5"/></svg><span><b id="wz-fname">Выбрать файлы</b><small>PDF, AI, CDR, JPG, PNG · до 6 файлов, каждый до 5 МБ</small></span></label>
+    <div class="wz-files">
+      <label class="wz-attach"><input id="wz-file" type="file" multiple accept=".pdf,.ai,.cdr,.eps,.svg,.png,.jpg,.jpeg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8.5-8.5"/></svg><span><b id="wz-fname">Выбрать файлы</b><small id="wz-fhint">PDF, AI, CDR, JPG, PNG · до 6 файлов, каждый до 5 МБ</small></span></label>
+      <ul class="file-list" id="wz-file-list" aria-live="polite" aria-label="Прикреплённые файлы"></ul>
+    </div>
     <p class="err wz-file-err" id="wz-file-err" aria-live="polite"></p>
     <label class="field"><span class="lbl">Комментарий <span class="opt">необязательно</span></span><textarea id="wz-note" placeholder="Где будет висеть, примерный размер, сроки"></textarea></label>
   </div>
