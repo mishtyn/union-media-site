@@ -4,10 +4,11 @@ title: О компании — Union Media
 description: "Union Media: производство наружной и интерьерной рекламы по всей Беларуси. Собственное производство, дизайнер, специалист по паспортизации и монтажная бригада в штате."
 permalink: /o-kompanii/
 ---
+{% from "crumbs.njk" import crumbs -%}
 {% from "quick-form.njk" import quickForm -%}
   <section class="phero about-hero">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">О компании</li></ol>
+      {{ crumbs([{ name: "О компании" }], site.url, page.url) }}
       <div class="phero-grid">
         <div>
           <p class="eyebrow" style="margin-top:28px">О компании</p>

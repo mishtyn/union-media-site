@@ -75,6 +75,38 @@ export default function (eleventyConfig) {
     return slugs.map((s) => map.get(s)).filter(Boolean);
   });
 
+  // JSON-LD для <script type="application/ld+json">: «<» экранируем, чтобы текст не закрыл тег.
+  const jsonLd = (data) => JSON.stringify(data).replace(/</g, "\\u003c");
+  const plainText = (html) =>
+    String(html || "").replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+
+  eleventyConfig.addFilter("faqSchema", (items) =>
+    jsonLd({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: (items || []).map((q) => ({
+        "@type": "Question",
+        name: q.data.question,
+        acceptedAnswer: { "@type": "Answer", text: plainText(q.data.answer) },
+      })),
+    })
+  );
+
+  // trail: [{ name, url }] без «Главной»; у последнего пункта url не нужен, берём адрес страницы.
+  eleventyConfig.addFilter("crumbSchema", (trail, siteUrl, pageUrl) => {
+    const list = [{ name: "Главная", url: "/" }, ...(trail || [])];
+    return jsonLd({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: list.map((c, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: c.name,
+        item: siteUrl + (i === list.length - 1 ? pageUrl : c.url),
+      })),
+    });
+  });
+
   eleventyConfig.addFilter("joinSpaces", (arr) =>
     Array.isArray(arr) ? arr.join(" ") : arr || ""
   );

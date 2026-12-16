@@ -9,6 +9,7 @@
       {%- endfor %}
     </div>
   </div>
+  <script type="application/ld+json">{{ items | faqSchema | safe }}</script>
 </section>
 {% endif %}
 {%- endmacro %}

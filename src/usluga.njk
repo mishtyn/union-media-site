@@ -9,6 +9,7 @@ eleventyComputed:
   title: "{{ svc.data.seo_title or (svc.data.title + ' в Беларуси — Union Media') }}"
   description: "{{ svc.data.description }}"
 ---
+{% from "crumbs.njk" import crumbs -%}
 {% from "visuals.njk" import serviceVisual, visualPhoto -%}
 {% from "work-card.njk" import workCard -%}
 {% from "quick-form.njk" import quickForm -%}
@@ -22,7 +23,7 @@ eleventyComputed:
 {% set relServices = collections.services | bySlugList(s.related) -%}
   <section class="phero" style="--c: {{ s.color or 'var(--amber)' }}">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Главная</a></li><li><a href="/uslugi/">Услуги</a></li><li aria-current="page">{{ s.title }}</li></ol>
+      {{ crumbs([{ name: "Услуги", url: "/uslugi/" }, { name: s.title }], site.url, page.url) }}
       <div class="phero-grid">
         <div>
           <p class="eyebrow" style="margin-top:28px">{{ s.eyebrow or ('Вывески и конструкции' if s.group == 'signs' else 'Сервис') }}</p>

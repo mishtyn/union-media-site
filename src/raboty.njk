@@ -4,10 +4,11 @@ title: Примеры вывесок — наши работы | Union Media
 description: "Фото готовых вывесок Union Media: объёмные буквы, световые короба, неон и навигация для магазинов, салонов и торговых центров."
 permalink: /raboty/
 ---
+{% from "crumbs.njk" import crumbs -%}
 {% from "work-card.njk" import workCard -%}
   <section class="phero" style="--c: var(--cyan)">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Работы</li></ol>
+      {{ crumbs([{ name: "Работы" }], site.url, page.url) }}
       <div class="phero-grid">
         <div>
           <p class="eyebrow" style="margin-top:28px">Портфолио</p>

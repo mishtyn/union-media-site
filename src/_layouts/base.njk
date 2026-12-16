@@ -8,7 +8,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ title or site.brand }}</title>
 <meta name="description" content="{{ description or site.description }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- else %}
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+{%- endif %}
 <meta name="theme-color" content="#0b0d10">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_BY">
@@ -67,22 +71,22 @@
       <div class="has-sub">
         <a href="/uslugi/" aria-haspopup="true" aria-expanded="false">Услуги</a>
         <div class="sub">
-          <div class="two">
+          <div class="sub-main">
             <h4>Вывески и конструкции</h4>
             <ul>
               {%- for s in signServices %}
-              <li><a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}{{ s.data.title }}</a></li>
+              <li><a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}<span>{{ s.data.title }}</span></a></li>
               {%- endfor %}
             </ul>
           </div>
-          <div>
+          <div class="sub-side">
             <h4>Сервис</h4>
             <ul>
               {%- for s in extraServices %}
-              <li><a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}{{ s.data.title }}</a></li>
+              <li><a href="/uslugi/{{ s.data.slug or s.fileSlug }}/">{{ serviceIcon(s.data.icon) }}<span>{{ s.data.title }}</span></a></li>
               {%- endfor %}
             </ul>
-            <div class="all"><a href="/uslugi/" class="arrow">Все услуги</a></div>
+            <a class="sub-all" href="/uslugi/"><span>Все услуги</span><b aria-hidden="true">→</b></a>
           </div>
         </div>
       </div>

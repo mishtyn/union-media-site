@@ -4,13 +4,14 @@ title: Наружная реклама и вывески в Минске — в�
 description: "Все услуги Union Media: объёмные буквы, световые короба, неоновые вывески, бегущие строки, таблички, штендеры, крышные установки, паспорт рекламы, монтаж и ремонт вывесок."
 permalink: /uslugi/
 ---
+{% from "crumbs.njk" import crumbs -%}
 {% from "icons.njk" import serviceIcon -%}
 {% from "visuals.njk" import serviceVisual, visualPhoto -%}
 {% set signServices = collections.services | byGroup("signs") -%}
 {% set extraServices = collections.services | byGroup("service") -%}
   <section class="phero">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Услуги</li></ol>
+      {{ crumbs([{ name: "Услуги" }], site.url, page.url) }}
       <div class="phero-grid">
         <div>
           <p class="eyebrow" style="margin-top:28px">Услуги</p>

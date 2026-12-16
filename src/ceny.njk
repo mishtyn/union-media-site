@@ -4,6 +4,7 @@ title: Цены на вывески в Минске и по Беларуси —
 description: "Цены на изготовление вывесок: объёмные буквы, световые короба, таблички, крышные конструкции и пилоны. Ориентиры «от» в BYN со сроками, расчёт по размерам или по вашему макету."
 permalink: /ceny/
 ---
+{% from "crumbs.njk" import crumbs -%}
 {% from "faq-list.njk" import faqSection -%}
 {% from "antispam.njk" import antispam -%}
 {% set cenyFaq = collections.faq | byPlace("ceny") -%}
@@ -16,7 +17,7 @@ permalink: /ceny/
 ] -%}
   <section class="phero" style="--c: var(--amber)">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Цены</li></ol>
+      {{ crumbs([{ name: "Цены" }], site.url, page.url) }}
       <div class="phero-grid">
         <div>
           <p class="eyebrow" style="margin-top:28px">Цены и сроки</p>

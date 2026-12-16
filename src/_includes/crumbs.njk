@@ -1,0 +1,7 @@
+{#- trail: [{ name, url }] без «Главной»; последний пункт — текущая страница. #}
+{% macro crumbs(trail, siteUrl, pageUrl) -%}
+<ol class="crumbs"><li><a href="/">Главная</a></li>
+{%- for c in trail %}{% if loop.last %}<li aria-current="page">{{ c.name }}</li>{% else %}<li><a href="{{ c.url }}">{{ c.name }}</a></li>{% endif %}{% endfor -%}
+</ol>
+      <script type="application/ld+json">{{ trail | crumbSchema(siteUrl, pageUrl) | safe }}</script>
+{%- endmacro %}

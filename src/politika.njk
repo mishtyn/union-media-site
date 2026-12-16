@@ -3,9 +3,10 @@ layout: base.njk
 title: Политика конфиденциальности — Union Media
 permalink: /politika/
 ---
+{% from "crumbs.njk" import crumbs -%}
   <section class="phero">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Политика конфиденциальности</li></ol>
+      {{ crumbs([{ name: "Политика конфиденциальности" }], site.url, page.url) }}
       <p class="eyebrow" style="margin-top:28px">Документы</p>
       <h1>Политика обработки персональных данных</h1>
       <p class="lede">{{ site.legal | safe }}</p>

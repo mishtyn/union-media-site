@@ -4,10 +4,11 @@ title: Контакты Union Media — изготовление вывесок,
 description: "Телефоны, мессенджеры и адрес Union Media: д. Боровляны, Минский район. Пн–пт 9:00–18:00. Заявка на расчёт вывески."
 permalink: /kontakty/
 ---
+{% from "crumbs.njk" import crumbs -%}
 {% from "antispam.njk" import antispam -%}
   <section class="phero" style="--c: var(--pink)">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Главная</a></li><li aria-current="page">Контакты</li></ol>
+      {{ crumbs([{ name: "Контакты" }], site.url, page.url) }}
       <p class="eyebrow" style="margin-top:28px">Контакты</p>
       <h1>Напишите в мессенджер или приезжайте в цех</h1>
       <p class="lede">Отвечаем в рабочее время в течение часа. <em>В цеху можно посмотреть материалы и образцы подсветки вживую.</em></p>
