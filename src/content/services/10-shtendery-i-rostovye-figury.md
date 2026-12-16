@@ -1,6 +1,8 @@
 ---
 slug: shtendery-i-rostovye-figury
 title: Штендеры и ростовые фигуры
+seo_title: "Штендеры на заказ в Минске и ростовые фигуры — Union Media"
+description: "Штендеры уличные и для интерьера, ростовые фигуры. От 300 BYN, изготовление в Минске и по Беларуси, своё производство."
 group: signs
 order: 10
 icon: stand

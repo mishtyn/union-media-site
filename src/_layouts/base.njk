@@ -8,6 +8,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{ title or site.brand }}</title>
 <meta name="description" content="{{ description or site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<meta name="theme-color" content="#0b0d10">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_BY">
+<meta property="og:site_name" content="{{ site.brand }}">
+<meta property="og:title" content="{{ title or site.brand }}">
+<meta property="og:description" content="{{ description or site.description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}/images/logo.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": site.url + "/#organization",
+  "name": site.brand,
+  "description": site.description,
+  "url": site.url,
+  "logo": site.url + "/images/logo.png",
+  "image": site.url + "/images/logo.png",
+  "email": site.email,
+  "telephone": [site.phone1_href, site.phone2_href],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Берёзовая Роща, 26",
+    "addressLocality": "Боровляны",
+    "addressRegion": "Минская область",
+    "addressCountry": "BY"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "09:00",
+    "closes": "18:00"
+  },
+  "areaServed": "BY",
+  "sameAs": [site.instagram_url, site.telegram_url]
+} | dump | safe }}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Marck+Script&display=swap">

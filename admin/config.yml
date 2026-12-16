@@ -153,6 +153,8 @@ collections:
           - { label: "Сервис", value: "service" }
       - { label: "Надзаголовок (необязательно)", name: "eyebrow", widget: "string", required: false }
       - { label: "Заголовок H1 (необязательно)", name: "h1", widget: "string", required: false }
+      - { label: "SEO: title страницы (необязательно)", name: "seo_title", widget: "string", required: false }
+      - { label: "SEO: meta description (необязательно)", name: "description", widget: "text", required: false }
       - { label: "Подзаголовок (необязательно, допускает HTML)", name: "lede", widget: "text", required: false }
       - label: "Цифры на странице услуги"
         name: "facts"

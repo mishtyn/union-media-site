@@ -1,0 +1,16 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{#- Пагинированные страницы услуг (usluga.njk) в collections.all не попадают, кроме первой, поэтому берём их из collections.services. #}
+{%- for item in collections.all %}
+{%- if item.url and item.url.endsWith("/") and not item.data.noindex and not item.url.startsWith("/uslugi/") or item.url == "/uslugi/" %}
+  <url><loc>{{ site.url }}{{ item.url }}</loc></url>
+{%- endif %}
+{%- endfor %}
+{%- for s in collections.services %}
+  <url><loc>{{ site.url }}/uslugi/{{ s.data.slug or s.fileSlug }}/</loc></url>
+{%- endfor %}
+</urlset>

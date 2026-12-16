@@ -1,6 +1,8 @@
 ---
 slug: pasportizaciya-i-soglasovanie
 title: Паспортизация и согласование
+seo_title: "Паспорт рекламы и согласование вывески в Минске — Union Media"
+description: "Паспорт рекламы и согласование вывески в Минске и по Беларуси: готовим пакет документов и проходим согласования. От 300 BYN, срок 5–15 дней."
 group: service
 order: 14
 price_from: от 300 BYN

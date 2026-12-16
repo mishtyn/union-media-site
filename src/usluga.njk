@@ -6,7 +6,8 @@ pagination:
 permalink: "/uslugi/{{ svc.data.slug or svc.fileSlug }}/"
 layout: base.njk
 eleventyComputed:
-  title: "{{ svc.data.title }} в Беларуси — Union Media"
+  title: "{{ svc.data.seo_title or (svc.data.title + ' в Беларуси — Union Media') }}"
+  description: "{{ svc.data.description }}"
 ---
 {% from "visuals.njk" import serviceVisual, visualPhoto -%}
 {% from "work-card.njk" import workCard -%}

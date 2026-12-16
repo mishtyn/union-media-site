@@ -6,3 +6,7 @@ _site/
 .dev.vars
 data/
 photo/*
+scripts/wordstat/.wordstat-profile/
+scripts/wordstat/node_modules/
+scripts/wordstat/queries.txt
+scripts/wordstat/wordstat-results.csv
