@@ -307,6 +307,34 @@
     });
   });
 
+  /* вкладки «какие документы нужны» на странице паспортизации */
+  document.querySelectorAll('[data-passport-tabs]').forEach(root => {
+    const tabs = [...root.querySelectorAll('.tab')];
+    const ind = root.querySelector('.tab-ind');
+    const ids = tabs.map(t => t.id.replace('pdoc-tab-', ''));
+    function selectDoc(id) {
+      if (!ids.includes(id)) return;
+      tabs.forEach((t, i) => {
+        const on = t.id === 'pdoc-tab-' + id;
+        t.setAttribute('aria-selected', String(on));
+        if (on && ind) ind.style.setProperty('--i', i);
+      });
+      root.querySelectorAll('[role="tabpanel"]').forEach(p => { p.hidden = p.id !== 'pdoc-' + id; });
+    }
+    tabs.forEach(t => t.addEventListener('click', () => selectDoc(t.id.replace('pdoc-tab-', ''))));
+    const params = new URLSearchParams(location.search);
+    const fromQuery = params.get('doc');
+    const fromHash = location.hash.replace(/^#/, '');
+    const want = ids.includes(fromQuery) ? fromQuery : ids.includes(fromHash) ? fromHash : ids.includes(fromHash.replace(/^dokumenty-/, '')) ? fromHash.replace(/^dokumenty-/, '') : null;
+    if (want) {
+      selectDoc(want);
+      if (location.pathname.includes('pasportizaciya')) {
+        const el = document.getElementById('dokumenty');
+        if (el && !location.hash) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  });
+
   /* большая форма расчёта с вкладками */
   const form = $('order-form');
   if (form) {

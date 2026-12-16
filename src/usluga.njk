@@ -12,6 +12,7 @@ eleventyComputed:
 {% from "work-card.njk" import workCard -%}
 {% from "quick-form.njk" import quickForm -%}
 {% from "faq-list.njk" import faqSection -%}
+{% from "passport-doc-tabs.njk" import passportDocSection -%}
 {% set s = svc.data -%}
 {% set svcSlug = s.slug or svc.fileSlug -%}
 {% set svcPrices = collections.prices | byGroup(s.price_group) if s.price_group else [] -%}
@@ -26,7 +27,7 @@ eleventyComputed:
           <p class="eyebrow" style="margin-top:28px">{{ s.eyebrow or ('Вывески и конструкции' if s.group == 'signs' else 'Сервис') }}</p>
           <h1>{{ s.h1 or s.title }}</h1>
           <p class="lede">{{ (s.lede or s.short) | safe }}</p>
-          <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать по размерам</a><a class="btn" href="/ceny/?tab=file#raschet">У меня есть макет</a></div>
+          <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать по размерам</a><a class="btn" href="/ceny/?tab=file#raschet">У меня есть макет</a>{% if s.doc_section %}<a class="btn" href="#dokumenty">Список документов</a>{% endif %}</div>
           <div class="facts-strip">
             {%- if s.facts and s.facts.length %}
               {%- for f in s.facts %}
@@ -44,6 +45,8 @@ eleventyComputed:
       </div>
     </div>
   </section>
+
+{{ passportDocSection(s.doc_section) }}
 
   {%- if s.variants and s.variants.length %}
   <section style="--c: {{ s.color or 'var(--amber)' }}">
