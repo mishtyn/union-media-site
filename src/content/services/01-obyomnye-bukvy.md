@@ -81,6 +81,7 @@ use_cases:
     text: Вывески на крыше здания из крупных букв.
 related:
   - svetovye-koroba
+  - tablichki-i-navigaciya
   - interernye-vyveski
   - pasportizaciya-i-soglasovanie
 ---

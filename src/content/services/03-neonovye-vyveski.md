@@ -97,6 +97,7 @@ use_cases:
 related:
   - obyomnye-bukvy
   - svetovye-koroba
+  - tablichki-i-navigaciya
   - oformlenie-vitrin
   - interernye-vyveski
 ---

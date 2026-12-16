@@ -1,0 +1,25 @@
+{% macro segmentFilterChips(worksList) -%}
+{%- set present = worksList | workSegments -%}
+{%- if present.length %}
+{%- set labels = {
+  "horeca": "Кафе и рестораны",
+  "retail": "Магазины",
+  "beauty": "Салоны",
+  "office": "Офисы и БЦ",
+  "mall": "Торговые центры",
+  "med": "Медицина",
+  "fun": "Развлечения",
+  "other": "Другое"
+} -%}
+{%- set order = ["horeca", "retail", "beauty", "office", "mall", "med", "fun", "other"] -%}
+    <div class="filters" role="group" aria-label="Фильтр по сфере" style="margin-bottom:20px">
+      <span class="eyebrow" style="align-self:center;margin-right:8px">Сфера</span>
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
+      {%- for key in order %}
+      {%- if key | segmentIn(present) %}
+      <button class="chip" type="button" data-f="{{ key }}" aria-pressed="false">{{ labels[key] }}</button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+{%- endif %}
+{%- endmacro %}

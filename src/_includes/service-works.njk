@@ -1,4 +1,5 @@
 {% from "work-card.njk" import workCard -%}
+{% from "segment-filter-chips.njk" import segmentFilterChips -%}
 {% macro serviceWorks(s, worksList, workType) -%}
 <section class="works-sec{% if s.works_show_all %} tight{% endif %}" id="{{ s.works_section_id or 'works' }}" style="--c: {{ s.color or 'var(--violet)' }}">
   <div class="wrap">
@@ -15,16 +16,7 @@
       <a class="btn" href="/raboty/#{{ workType }}">Все работы</a>
     </div>
     {%- if s.works_filter_segments %}
-    <div class="filters" role="group" aria-label="Фильтр по сфере" style="margin-bottom:20px">
-      <span class="eyebrow" style="align-self:center;margin-right:8px">Сфера</span>
-      <button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
-      <button class="chip" type="button" data-f="horeca" aria-pressed="false">Кафе и рестораны</button>
-      <button class="chip" type="button" data-f="retail" aria-pressed="false">Магазины</button>
-      <button class="chip" type="button" data-f="beauty" aria-pressed="false">Салоны</button>
-      <button class="chip" type="button" data-f="office" aria-pressed="false">Офисы и БЦ</button>
-      <button class="chip" type="button" data-f="fun" aria-pressed="false">Развлечения</button>
-      <button class="chip" type="button" data-f="other" aria-pressed="false">Другое</button>
-    </div>
+    {{ segmentFilterChips(worksList) }}
     {%- endif %}
     <div class="works rv">
       {%- for w in worksList %}

@@ -6,6 +6,8 @@ permalink: /raboty/
 ---
 {% from "crumbs.njk" import crumbs -%}
 {% from "work-card.njk" import workCard -%}
+{% from "segment-filter-chips.njk" import segmentFilterChips -%}
+{% set worksWithPhoto = collections.works | withImage -%}
   <section class="phero" style="--c: var(--cyan)">
     <div class="wrap">
       {{ crumbs([{ name: "Работы" }], site.url, page.url) }}
@@ -30,7 +32,7 @@ permalink: /raboty/
 <button class="chip" type="button" data-f="neon" aria-pressed="false" style="--fc: var(--violet)">Неон</button>
 <button class="chip" type="button" data-f="nav" aria-pressed="false" style="--fc: var(--cyan)">Навигация и таблички</button>
 <button class="chip" type="button" data-f="other" aria-pressed="false" style="--fc: #ffb547">Крышные и пилоны</button></div>
-      <div class="filters" role="group" aria-label="Фильтр по сфере" style="margin-top:-16px"><span class="eyebrow" style="align-self:center;margin-right:8px">Сфера</span><button class="chip" type="button" data-f="retail" aria-pressed="false">Магазины</button><button class="chip" type="button" data-f="mall" aria-pressed="false">Торговые центры</button><button class="chip" type="button" data-f="beauty" aria-pressed="false">Салоны</button><button class="chip" type="button" data-f="horeca" aria-pressed="false">Кафе и рестораны</button><button class="chip" type="button" data-f="med" aria-pressed="false">Медицина</button><button class="chip" type="button" data-f="office" aria-pressed="false">Офисы и БЦ</button><button class="chip" type="button" data-f="fun" aria-pressed="false">Развлечения</button></div>
+      <div style="margin-top:-16px">{{ segmentFilterChips(worksWithPhoto) }}</div>
       <div class="works">
         {%- for w in collections.works %}
         {{ workCard(w) }}

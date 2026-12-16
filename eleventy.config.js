@@ -73,6 +73,19 @@ export default function (eleventyConfig) {
     (items || []).filter((item) => Boolean(item.data.image))
   );
 
+  eleventyConfig.addFilter("workSegments", (items) => {
+    const set = new Set();
+    for (const item of items || []) {
+      for (const seg of item.data.segments || []) set.add(seg);
+    }
+    const order = ["horeca", "retail", "beauty", "office", "mall", "med", "fun", "other"];
+    return order.filter((s) => set.has(s));
+  });
+
+  eleventyConfig.addFilter("segmentIn", (key, list) =>
+    Array.isArray(list) && list.includes(key)
+  );
+
   eleventyConfig.addFilter("bySlugList", (items, slugs) => {
     if (!Array.isArray(slugs) || !slugs.length) return [];
     const map = new Map((items || []).map((i) => [i.data.slug || i.fileSlug, i]));
