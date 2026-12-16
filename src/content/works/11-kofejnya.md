@@ -1,12 +1,10 @@
 ---
-title: Кофейня
+title: Кава та печі
 type: neon
 segments:
   - horeca
-caption: 'Неон на витрине · <span class="todo">[клиент]</span>'
+caption: Гибкий неон на деревяном круге · кофейня
+image: /images/uploads/works/neon/IMG_1588.webp
 featured: false
 order: 11
-stub_bg: f-wood
-stub_style: s-pink
-stub_text: "coffee<small>&amp; more</small>"
 ---

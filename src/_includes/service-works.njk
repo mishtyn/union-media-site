@@ -1,0 +1,36 @@
+{% from "work-card.njk" import workCard -%}
+{% macro serviceWorks(s, worksList, workType) -%}
+<section class="works-sec{% if s.works_show_all %} tight{% endif %}"{% if s.works_section_id %} id="{{ s.works_section_id }}"{% endif %} style="--c: {{ s.color or 'var(--violet)' }}">
+  <div class="wrap">
+    <div class="sec-head row">
+      <div>
+        <p class="eyebrow">Работы</p>
+        {%- if s.works_show_all %}
+        <h2>{{ s.works_heading or ('Наши ' + s.title | lower) }}</h2>
+        {%- if s.works_lede %}<p class="lede">{{ s.works_lede }}</p>{% endif %}
+        {%- else %}
+        <h2>Примеры: {{ s.title | lower }}</h2>
+        {%- endif %}
+      </div>
+      <a class="btn" href="/raboty/#{{ workType }}">Все работы</a>
+    </div>
+    {%- if s.works_filter_segments %}
+    <div class="filters" role="group" aria-label="Фильтр по сфере" style="margin-bottom:20px">
+      <span class="eyebrow" style="align-self:center;margin-right:8px">Сфера</span>
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Все</button>
+      <button class="chip" type="button" data-f="horeca" aria-pressed="false">Кафе и рестораны</button>
+      <button class="chip" type="button" data-f="retail" aria-pressed="false">Магазины</button>
+      <button class="chip" type="button" data-f="beauty" aria-pressed="false">Салоны</button>
+      <button class="chip" type="button" data-f="office" aria-pressed="false">Офисы и БЦ</button>
+      <button class="chip" type="button" data-f="fun" aria-pressed="false">Развлечения</button>
+      <button class="chip" type="button" data-f="other" aria-pressed="false">Другое</button>
+    </div>
+    {%- endif %}
+    <div class="works rv">
+      {%- for w in worksList %}
+      {{ workCard(w) }}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endmacro %}

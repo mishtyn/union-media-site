@@ -69,6 +69,10 @@ export default function (eleventyConfig) {
     (items || []).filter((item) => Boolean(item.data.featured))
   );
 
+  eleventyConfig.addFilter("withImage", (items) =>
+    (items || []).filter((item) => Boolean(item.data.image))
+  );
+
   eleventyConfig.addFilter("bySlugList", (items, slugs) => {
     if (!Array.isArray(slugs) || !slugs.length) return [];
     const map = new Map((items || []).map((i) => [i.data.slug || i.fileSlug, i]));

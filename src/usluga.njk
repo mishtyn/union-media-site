@@ -12,6 +12,7 @@ eleventyComputed:
 {% from "crumbs.njk" import crumbs -%}
 {% from "visuals.njk" import serviceVisual, visualPhoto -%}
 {% from "work-card.njk" import workCard -%}
+{% from "service-works.njk" import serviceWorks -%}
 {% from "quick-form.njk" import quickForm -%}
 {% from "faq-list.njk" import faqSection -%}
 {% from "passport-doc-tabs.njk" import passportDocSection -%}
@@ -19,6 +20,7 @@ eleventyComputed:
 {% set svcSlug = s.slug or svc.fileSlug -%}
 {% set svcPrices = collections.prices | byGroup(s.price_group) if s.price_group else [] -%}
 {% set svcWorks = collections.works | byType(s.work_type) if s.work_type else [] -%}
+{% set svcWorksPhoto = svcWorks | withImage -%}
 {% set svcFaq = collections.faq | byPlace(svcSlug) -%}
 {% set relServices = collections.services | bySlugList(s.related) -%}
   <section class="phero" style="--c: {{ s.color or 'var(--amber)' }}">
@@ -50,13 +52,33 @@ eleventyComputed:
 
 {{ passportDocSection(s.doc_section) }}
 
-  {%- if s.variants and s.variants.length %}
+  {%- if s.works_show_all and svcWorksPhoto and svcWorksPhoto.length %}
+  {{ serviceWorks(s, svcWorksPhoto, s.work_type) }}
+  {%- endif %}
+
+  {%- if s.variants and s.variants.length and not s.works_show_all %}
   <section style="--c: {{ s.color or 'var(--amber)' }}">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">Варианты</p><h2>{{ s.variants_title or 'Варианты исполнения' }}</h2>{% if s.variants_lede %}<p class="lede">{{ s.variants_lede }}</p>{% endif %}</div>
       <div class="variants rv">
         {%- for v in s.variants %}
         <article class="variant"{% if v.color %} style="--c: {{ v.color }}"{% endif %}><div class="prod-vis" style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line)">{{ serviceVisual(v.visual) }}{{ visualPhoto(v.image, v.title) }}</div><h3>{{ v.title }}</h3><p>{{ v.text }}</p>{% if v.for %}<span class="for">{{ v.for }}</span>{% endif %}</article>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
+  {%- if s.application_groups and s.application_groups.length %}
+  <section class="tight" style="--c: {{ s.color or 'var(--violet)' }}">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Сферы</p><h2>{{ s.application_groups_title or 'Где применяют' }}</h2>{% if s.application_groups_lede %}<p class="lede">{{ s.application_groups_lede }}</p>{% endif %}</div>
+      <div class="cols2 rv" style="gap:32px;align-items:start">
+        {%- for g in s.application_groups %}
+        <div>
+          <h3 style="font-size:1.15rem;margin:0 0 14px">{{ g.name }}</h3>
+          <ul class="list plain">{% for p in g.places %}<li><div><b>{{ p.title }}</b> {{ p.text }}</div></li>{% endfor %}</ul>
+        </div>
         {%- endfor %}
       </div>
     </div>
@@ -91,17 +113,8 @@ eleventyComputed:
   </section>
   {%- endif %}
 
-  {%- if svcWorks and svcWorks.length %}
-  <section class="works-sec">
-    <div class="wrap">
-      <div class="sec-head row"><div><p class="eyebrow">Работы</p><h2>Примеры: {{ s.title | lower }}</h2></div><a class="btn" href="/raboty/#{{ s.work_type }}">Все работы</a></div>
-      <div class="works rv">
-        {%- for w in svcWorks.slice(0, 3) %}
-        {{ workCard(w) }}
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
+  {%- if not s.works_show_all and svcWorksPhoto and svcWorksPhoto.length %}
+  {{ serviceWorks(s, svcWorksPhoto.slice(0, 3), s.work_type) }}
   {%- endif %}
 
 {{ faqSection("Вопросы: " + (s.title | lower), svcFaq) }}
