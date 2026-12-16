@@ -1,0 +1,70 @@
+{% macro passportDocSection(section) -%}
+{% if section and section.packages and section.packages.length %}
+<section class="doc-sec tight" id="dokumenty" style="--c: {{ section.color or 'var(--cyan)' }}">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ section.eyebrow or 'Документы' }}</p>
+      <h2>{{ section.title or 'Что подготовить до подачи' }}</h2>
+      {%- if section.lede %}<p class="lede">{{ section.lede | safe }}</p>{% endif %}
+    </div>
+    <div class="passport-tabs rv" data-passport-tabs>
+      <div class="tabs tabs--2" role="tablist" aria-label="{{ section.tabs_label or 'Тип оформления' }}">
+        <span class="tab-ind tab-ind--2" aria-hidden="true"></span>
+        {%- for p in section.packages %}
+        <button class="tab" type="button" role="tab" id="pdoc-tab-{{ p.id }}" aria-controls="pdoc-{{ p.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ p.tab }}{% if p.tab_hint %}<small>{{ p.tab_hint }}</small>{% endif %}</button>
+        {%- endfor %}
+      </div>
+      {%- for p in section.packages %}
+      <div class="doc-panel price-card" id="pdoc-{{ p.id }}" role="tabpanel" aria-labelledby="pdoc-tab-{{ p.id }}"{% if not loop.first %} hidden{% endif %}>
+        {%- if p.intro %}<p class="doc-intro">{{ p.intro | safe }}</p>{% endif %}
+        <ol class="doc-checklist">
+          {%- for item in p.items %}
+          <li>
+            <b>{{ item.title }}</b>
+            {%- if item.text %}<p>{{ item.text | safe }}</p>{% endif %}
+            {%- if item.links and item.links.length %}
+            <ul class="doc-links">
+              {%- for link in item.links %}
+              <li><a class="link" href="{{ link.url }}" target="_blank" rel="noopener noreferrer">{{ link.label }}</a></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ol>
+        {%- if p.conditions and p.conditions.length %}
+        <div class="doc-note">
+          <p class="doc-note__title">{{ p.conditions_title or 'Важно знать' }}</p>
+          <ul class="doc-conds">
+            {%- for c in p.conditions %}
+            <li>{{ c | safe }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endif %}
+        {%- if p.official_url %}
+        <p class="doc-source">Полный текст на сайте уполномоченного органа: <a class="link" href="{{ p.official_url }}" target="_blank" rel="noopener noreferrer">{{ p.official_label or 'открыть инструкцию' }}</a>.</p>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+    {%- if section.cta %}
+    <aside class="doc-cta rv" aria-label="{{ section.cta.aria_label or 'Помощь с документами' }}">
+      <div class="doc-cta__copy">
+        {%- if section.cta.eyebrow %}<p class="doc-cta__eyebrow">{{ section.cta.eyebrow }}</p>{% endif %}
+        <h3 class="doc-cta__title">{{ section.cta.title }}</h3>
+        {%- if section.cta.text %}<p class="doc-cta__text">{{ section.cta.text | safe }}</p>{% endif %}
+      </div>
+      {%- if section.cta.actions and section.cta.actions.length %}
+      <div class="doc-cta__acts">
+        {%- for a in section.cta.actions %}
+        <a class="btn{% if a.lit %} btn-lit{% endif %}" href="{{ a.href }}">{{ a.label }}</a>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+    </aside>
+    {%- elif section.footnote %}<p class="pnote doc-foot">{{ section.footnote | safe }}</p>{% endif %}
+  </div>
+</section>
+{% endif %}
+{%- endmacro %}
