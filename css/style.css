@@ -628,6 +628,12 @@ input::placeholder, textarea::placeholder { color: #575d66; }
 .stat span { color: var(--mute); font-size: var(--s-sm); }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 760px) { .gallery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stages li { border: 1px solid var(--line); border-radius: var(--r); padding: 24px; display: grid; gap: 10px; align-content: start; background: var(--panel); }
+.stages .n { font: 500 var(--s-xs)/1 var(--f-mono); letter-spacing: .14em; color: var(--c); }
+.stages b { font: 500 var(--s-lg)/1.2 var(--f-display); }
+.stages li > span:last-child { color: var(--mute); font-size: var(--s-sm); }
+@media (max-width: 520px) { .stages { grid-template-columns: minmax(0, 1fr); } }
 .gallery .shot { aspect-ratio: 4 / 3; }
 .gallery .scene { display: grid; place-items: center; font: 500 var(--s-xs)/1.4 var(--f-mono); color: var(--mute); text-align: center; padding: 20px; letter-spacing: .06em; text-transform: uppercase; }
 .prose { max-width: 760px; display: grid; gap: 18px; color: #c4c8cf; }
