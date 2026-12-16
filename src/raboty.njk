@@ -37,7 +37,8 @@ permalink: /raboty/
     </div>
   </section>
 
-{% include "letters.njk" %}
+{% from "letters.njk" import lettersSection -%}
+{{ lettersSection(collections.letters) }}
 
 <section class="cta-band">
   <div class="wrap">

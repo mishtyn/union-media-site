@@ -233,6 +233,7 @@ collections:
       - { label: "Цитата", name: "quote", widget: "text" }
       - { label: "Дата", name: "date_label", widget: "string" }
       - { label: "Скан письма", name: "scan", widget: "image", required: false }
+      - { label: "Показывать на главной", name: "featured", widget: "boolean", default: false, required: false }
       - { label: "Порядок", name: "order", widget: "number", value_type: "int", default: 10 }
 
   - name: "faq"

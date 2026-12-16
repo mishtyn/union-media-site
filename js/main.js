@@ -591,4 +591,24 @@
     const ok = () => { b.textContent = 'Скопировано'; setTimeout(() => (b.textContent = 'Копировать'), 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(ok, () => {});
   }));
+
+  /* скан благодарственного письма в модальном окне */
+  const letterDlg = $('letter-scan');
+  if (letterDlg) {
+    const img = letterDlg.querySelector('img');
+    const cap = letterDlg.querySelector('figcaption');
+    document.querySelectorAll('.js-letter-scan').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        img.src = a.href;
+        img.alt = `Скан письма: ${a.dataset.scanLabel || 'клиент'}`;
+        cap.textContent = a.dataset.scanLabel ? `Благодарственное письмо · ${a.dataset.scanLabel}` : 'Благодарственное письмо';
+        if (letterDlg.showModal) letterDlg.showModal();
+        else window.open(a.href, '_blank', 'noopener');
+      });
+    });
+    letterDlg.addEventListener('click', e => {
+      if (e.target === letterDlg) letterDlg.close();
+    });
+  }
 })();

@@ -14,7 +14,7 @@ spec:
   - term: "География"
     text: "работаем по всей Белоруссии"
   - term: "Работаем"
-    text: '<span class="todo">[с какого года]</span>'
+    text: "с 2015 года"
 stats:
   - value: "от 2"
     unit: "дней"

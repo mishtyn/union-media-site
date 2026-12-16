@@ -403,6 +403,14 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 .letter p { font-size: var(--s-lg); line-height: 1.4; }
 .letter .src { font: 400 var(--s-xs)/1.5 var(--f-mono); color: var(--mute); border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; }
 .letter .src a { color: var(--fg); }
+.letter .src a:hover { color: var(--amber); }
+.letter .src .muted { color: #5c626c; }
+.letter-scan { margin: auto; padding: 0; border: 1px solid var(--line); border-radius: 16px; max-width: min(92vw, 720px); max-height: 92vh; background: var(--panel); color: var(--fg); }
+.letter-scan::backdrop { background: rgba(5, 6, 8, .82); backdrop-filter: blur(6px); }
+.letter-scan__x { position: absolute; top: 12px; right: 12px; z-index: 2; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 10px; background: var(--ink); color: var(--fg); font: 300 28px/1 var(--f-body); cursor: pointer; }
+.letter-scan__fig { margin: 0; position: relative; }
+.letter-scan__fig img { display: block; width: 100%; height: auto; max-height: calc(92vh - 56px); object-fit: contain; background: #0e1014; border-radius: 16px 16px 0 0; }
+.letter-scan__fig figcaption { padding: 14px 18px; font: 400 var(--s-sm)/1.4 var(--f-body); color: var(--mute); border-top: 1px solid var(--line); }
 
 /* form */
 .order-sec { --c: var(--pink); }
