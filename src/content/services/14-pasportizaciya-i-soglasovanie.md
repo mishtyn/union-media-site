@@ -62,8 +62,8 @@ doc_section:
         - title: Заявление
           text: "По форме административной процедуры на выдачу разрешения на размещение средства наружной рекламы."
           links:
-            - label: Регламент и формы (pravo.by)
-              url: https://pravo.by/document/?guid=3871&p0=W22238979
+            - label: Бланк заявления (DOCX, mgciu.by)
+              url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples6/zayavlenienavudachu81311006202440.docx
         - title: Эскиз в цвете на бумаге
           text: "Два экземпляра; три — если конструкция размещается на историко-культурной ценности категории 0, 1, 2 или без категории, на их территории (в том числе на зданиях и сооружениях исторической застройки). На листе А4: УНП, адрес, виды днём и ночью, размеры, материалы и крепление."
           links:
@@ -72,13 +72,13 @@ doc_section:
             - label: Образец эскиза «вывеска»
               url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D0%92%D0%AB%D0%92%D0%95%D0%A1%D0%9A%D0%90_1.pdf
             - label: Образец «кронштейн»
-              url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D0%9A%D0%A0%D0%9E%D0%9D%D0%A8%D0%A2%D0%95%D0%99%D0%9D.pdf
+              url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D0%9A%D0%A0%D0%9E%D0%9D%D0%A8%D0%A2%D0%95%D0%99%D0%9D.jpg
             - label: Образец «переход»
               url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D0%9F%D0%95%D0%A0%D0%95%D0%A5%D0%9E%D0%94.pdf
             - label: Образец «флагшток»
-              url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D0%A4%D0%9B%D0%90%D0%93%D0%A8%D0%A2%D0%9E%D0%9A.pdf
+              url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D1%84%D0%BB%D0%B0%D0%B3%D1%88%D1%82%D0%BE%D0%BA_1.pdf
             - label: Образец «экран»
-              url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D0%AD%D0%9A%D0%A0%D0%90%D0%9D.pdf
+              url: https://mgciu.by/storage/app/media/uploaded-files/rekl/samples7/%D0%AD%D0%9A%D0%A0%D0%90%D0%9D.png
         - title: Три фотографии 9×13 см
           text: "Место размещения в существующем виде: две с обозначением будущей конструкции, одна панорамная с расстояния 30–50&nbsp;м. Цветные, не старше одного месяца."
           links:
