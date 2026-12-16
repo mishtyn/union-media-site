@@ -1,6 +1,6 @@
 {% from "work-card.njk" import workCard -%}
 {% macro serviceWorks(s, worksList, workType) -%}
-<section class="works-sec{% if s.works_show_all %} tight{% endif %}"{% if s.works_section_id %} id="{{ s.works_section_id }}"{% endif %} style="--c: {{ s.color or 'var(--violet)' }}">
+<section class="works-sec{% if s.works_show_all %} tight{% endif %}" id="{{ s.works_section_id or 'works' }}" style="--c: {{ s.color or 'var(--violet)' }}">
   <div class="wrap">
     <div class="sec-head row">
       <div>

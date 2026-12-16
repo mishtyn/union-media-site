@@ -177,6 +177,7 @@ collections:
           - { label: "Цвет", name: "color", widget: "string" }
           - { label: "Описание", name: "text", widget: "text" }
           - { label: "Для чего", name: "for", widget: "string" }
+      - { label: "Заголовок блока «цена» (необязательно)", name: "price_factors_title", widget: "string", required: false }
       - label: "От чего зависит цена"
         name: "price_factors"
         widget: "list"
@@ -184,6 +185,7 @@ collections:
         fields:
           - { label: "Фактор", name: "title", widget: "string" }
           - { label: "Пояснение", name: "text", widget: "string" }
+      - { label: "Заголовок блока «кому подходит» (необязательно)", name: "use_cases_title", widget: "string", required: false }
       - label: "Где применяется"
         name: "use_cases"
         widget: "list"

@@ -56,7 +56,7 @@ eleventyComputed:
   {{ serviceWorks(s, svcWorksPhoto, s.work_type) }}
   {%- endif %}
 
-  {%- if s.variants and s.variants.length and not s.works_show_all %}
+  {%- if s.variants and s.variants.length %}
   <section style="--c: {{ s.color or 'var(--amber)' }}">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">Варианты</p><h2>{{ s.variants_title or 'Варианты исполнения' }}</h2>{% if s.variants_lede %}<p class="lede">{{ s.variants_lede }}</p>{% endif %}</div>
@@ -102,11 +102,11 @@ eleventyComputed:
   <section class="tight" style="--c: var(--cyan)">
     <div class="wrap cols2">
       {%- if s.price_factors and s.price_factors.length %}
-      <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Что влияет на цену</p><h2 style="font-size:1.5rem">Из чего складывается смета</h2></div>
+      <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Что влияет на цену</p><h2 style="font-size:1.5rem">{{ s.price_factors_title or 'Из чего складывается смета' }}</h2></div>
         <ul class="list">{% for item in s.price_factors %}<li><div><b>{{ item.title }}</b> {{ item.text }}</div></li>{% endfor %}</ul></div>
       {%- endif %}
       {%- if s.use_cases and s.use_cases.length %}
-      <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Где используют</p><h2 style="font-size:1.5rem">Кому подходит</h2></div>
+      <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Где используют</p><h2 style="font-size:1.5rem">{{ s.use_cases_title or 'Кому подходит' }}</h2></div>
         <ul class="list plain">{% for item in s.use_cases %}<li><div><b>{{ item.title }}</b> {{ item.text }}</div></li>{% endfor %}</ul></div>
       {%- endif %}
     </div>
