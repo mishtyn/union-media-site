@@ -103,11 +103,11 @@ eleventyComputed:
     <div class="wrap cols2">
       {%- if s.price_factors and s.price_factors.length %}
       <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Что влияет на цену</p><h2 style="font-size:1.5rem">{{ s.price_factors_title or 'Из чего складывается смета' }}</h2></div>
-        <ul class="list">{% for item in s.price_factors %}<li><div><b>{{ item.title }}</b> {{ item.text }}</div></li>{% endfor %}</ul></div>
+        <ul class="list">{% for item in s.price_factors %}<li><div><b>{{ item.title }}</b> {{ item.text | safe }}</div></li>{% endfor %}</ul></div>
       {%- endif %}
       {%- if s.use_cases and s.use_cases.length %}
       <div><div class="sec-head" style="margin-bottom:20px"><p class="eyebrow">Где используют</p><h2 style="font-size:1.5rem">{{ s.use_cases_title or 'Кому подходит' }}</h2></div>
-        <ul class="list plain">{% for item in s.use_cases %}<li><div><b>{{ item.title }}</b> {{ item.text }}</div></li>{% endfor %}</ul></div>
+        <ul class="list plain">{% for item in s.use_cases %}<li><div><b>{{ item.title }}</b> {{ item.text | safe }}</div></li>{% endfor %}</ul></div>
       {%- endif %}
     </div>
   </section>
