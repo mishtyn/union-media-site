@@ -76,5 +76,6 @@ related:
   - obyomnye-bukvy
   - svetovye-koroba
   - shtendery-i-rostovye-figury
+  - oformlenie-vitrin
   - interernye-vyveski
 ---

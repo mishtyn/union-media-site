@@ -1,6 +1,6 @@
 {% macro workCard(w) -%}
 <figure class="work" data-t="{{ w.data.type }}" data-seg="{{ w.data.segments | joinSpaces }}">
-  <div class="shot">
+  <div class="shot{% if w.data.image_fit == 'cover' %} shot--fit-cover{% endif %}">
     {%- if w.data.image %}
     <img src="{{ w.data.image }}" alt="{% if w.data.caption %}{{ w.data.caption | replace(' · ', ', ') }} — {{ w.data.title }}{% else %}{{ w.data.title }}{% endif %}" width="{{ w.data.image_width or 1200 }}" height="{{ w.data.image_height or 900 }}" loading="lazy" decoding="async">
     {%- else %}

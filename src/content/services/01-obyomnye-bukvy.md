@@ -82,6 +82,8 @@ use_cases:
 related:
   - svetovye-koroba
   - tablichki-i-navigaciya
+  - oformlenie-vitrin
+  - shtendery-i-rostovye-figury
   - interernye-vyveski
   - pasportizaciya-i-soglasovanie
 ---

@@ -37,6 +37,8 @@ collections:
           - { label: "Световые короба", value: "box" }
           - { label: "Неон", value: "neon" }
           - { label: "Навигация и таблички", value: "nav" }
+          - { label: "Штендеры и ростовые", value: "stand" }
+          - { label: "Оформление витрин", value: "vitrin" }
           - { label: "Крышные и пилоны", value: "other" }
       - label: "Сферы"
         name: "segments"
@@ -140,6 +142,8 @@ collections:
           - { label: "Световые короба", value: "box" }
           - { label: "Неон", value: "neon" }
           - { label: "Навигация и таблички", value: "nav" }
+          - { label: "Штендеры и ростовые", value: "stand" }
+          - { label: "Оформление витрин", value: "vitrin" }
           - { label: "Крышные и пилоны", value: "other" }
       - label: "Группа прайса"
         name: "price_group"
@@ -148,6 +152,7 @@ collections:
         options:
           - { label: "Объёмные буквы", value: "letters" }
           - { label: "Световые короба", value: "box" }
+          - { label: "Неон", value: "neon" }
           - { label: "Несветовые и таблички", value: "nonlit" }
           - { label: "Крышные и пилоны", value: "roof" }
           - { label: "Сервис", value: "service" }
@@ -214,6 +219,7 @@ collections:
         options:
           - { label: "Объёмные буквы", value: "letters" }
           - { label: "Световые короба", value: "box" }
+          - { label: "Неоновые вывески", value: "neon" }
           - { label: "Несветовые вывески и таблички", value: "nonlit" }
           - { label: "Вывески на крыше здания и пилоны", value: "roof" }
           - { label: "Сервис", value: "service" }
