@@ -101,6 +101,7 @@
   if (chips.length && works.length) {
     const apply = f => {
       chips.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
+      document.querySelectorAll('.works--scroll').forEach(g => { g.scrollTop = 0; });
       works.forEach(w => {
         const show = f === 'all' || w.dataset.t === f || (w.dataset.seg || '').split(' ').includes(f);
         if (show) {

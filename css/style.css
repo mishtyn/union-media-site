@@ -364,9 +364,15 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 .chip { --fc: var(--neon); font: 500 var(--s-sm)/1 var(--f-body); padding: 10px 16px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--mute); transition: color .25s, background .25s, border-color .25s, box-shadow .25s; }
 .chip:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fc) 40%, var(--line)); }
 .chip[aria-pressed="true"] { color: var(--ink); background: var(--fc); border-color: var(--fc); box-shadow: 0 0 18px color-mix(in srgb, var(--fc) 45%, transparent); }
+/* Сетка карточек одного размера: рамка 4:5 (большинство фото вертикальные), фото заполняет рамку */
 .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 900px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .works { grid-template-columns: minmax(0, 1fr); } }
+.works .shot { aspect-ratio: 4 / 5; }
+.works .shot img { object-fit: cover; }
+/* Длинная галерея (/raboty/): прокрутка внутри блока, страница не растягивается */
+.works--scroll { max-height: min(78vh, 900px); overflow-y: auto; padding: 16px; border: 1px solid var(--line); border-radius: var(--r); scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+.works--scroll:focus-visible { outline: 2px solid var(--c, var(--cyan)); outline-offset: 2px; }
 .work { display: grid; gap: 14px; margin: 0; transition: opacity .25s, transform .25s var(--ease); }
 .work.out { opacity: 0; transform: scale(.96); }
 /* Все карточки работ: один кадр 4:3, фото целиком (переопределение — shot--fit-cover + image_fit: cover) */

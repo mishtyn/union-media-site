@@ -35,7 +35,7 @@ permalink: /raboty/
 <button class="chip" type="button" data-f="vitrin" aria-pressed="false" style="--fc: var(--pink)">Витрины</button>
 <button class="chip" type="button" data-f="other" aria-pressed="false" style="--fc: #ffb547">Крышные и пилоны</button></div>
       <div style="margin-top:-16px">{{ segmentFilterChips(worksWithPhoto) }}</div>
-      <div class="works">
+      <div class="works works--scroll" tabindex="0" role="region" aria-label="Галерея работ">
         {%- for w in collections.works %}
         {{ workCard(w) }}
         {%- endfor %}
