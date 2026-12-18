@@ -39,8 +39,10 @@ collections:
           - { label: "Навигация и таблички", value: "nav" }
           - { label: "Штендеры и ростовые", value: "stand" }
           - { label: "Оформление витрин", value: "vitrin" }
-          - { label: "Крышные и пилоны", value: "other" }
+          - { label: "Вывески на крыше здания", value: "roof" }
+          - { label: "Пилоны и стелы", value: "other" }
           - { label: "Архитектурная подсветка", value: "arch" }
+          - { label: "Бегущие строки и LED-табло", value: "led" }
       - label: "Сферы"
         name: "segments"
         widget: "select"
@@ -145,8 +147,10 @@ collections:
           - { label: "Навигация и таблички", value: "nav" }
           - { label: "Штендеры и ростовые", value: "stand" }
           - { label: "Оформление витрин", value: "vitrin" }
-          - { label: "Крышные и пилоны", value: "other" }
+          - { label: "Вывески на крыше здания", value: "roof" }
+          - { label: "Пилоны и стелы", value: "other" }
           - { label: "Архитектурная подсветка", value: "arch" }
+          - { label: "Бегущие строки и LED-табло", value: "led" }
       - label: "Группа прайса"
         name: "price_group"
         widget: "select"

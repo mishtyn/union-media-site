@@ -80,7 +80,9 @@ use_cases:
   - title: Бизнес-центры.
     text: Вывески на крыше здания из крупных букв.
 related:
+  - svetodiodnye-stroki
   - svetovye-koroba
+  - kryshnye-ustanovki
   - pilony-i-stely
   - tablichki-i-navigaciya
   - oformlenie-vitrin

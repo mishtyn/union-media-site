@@ -108,6 +108,7 @@ use_cases:
   - title: Для короткой кампании.
     text: Ростовая фигура или яркий штендер на открытие; после акции храните раму и меняйте только печать.
 related:
+  - svetodiodnye-stroki
   - tablichki-i-navigaciya
   - neonovye-vyveski
   - oformlenie-vitrin
