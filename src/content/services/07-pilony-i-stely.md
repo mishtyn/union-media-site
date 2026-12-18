@@ -113,4 +113,5 @@ related:
   - svetovye-koroba
   - tablichki-i-navigaciya
   - pasportizaciya-i-soglasovanie
+  - arhitekturnaya-podsvetka
 ---

@@ -7,6 +7,7 @@ group: signs
 order: 4
 icon: interior
 visual: halo
+image: /images/directions/interior.webp
 color: var(--cyan)
 price_from: от 300 BYN
 short: Ресепшн, зона бренда, фотозона

@@ -41,6 +41,7 @@ related:
   - obyomnye-bukvy
   - pilony-i-stely
   - kryshnye-ustanovki
+  - arhitekturnaya-podsvetka
 doc_examples:
   eyebrow: Примеры
   title: Как выглядят готовые эскизы

@@ -40,6 +40,7 @@ collections:
           - { label: "Штендеры и ростовые", value: "stand" }
           - { label: "Оформление витрин", value: "vitrin" }
           - { label: "Крышные и пилоны", value: "other" }
+          - { label: "Архитектурная подсветка", value: "arch" }
       - label: "Сферы"
         name: "segments"
         widget: "select"
@@ -145,6 +146,7 @@ collections:
           - { label: "Штендеры и ростовые", value: "stand" }
           - { label: "Оформление витрин", value: "vitrin" }
           - { label: "Крышные и пилоны", value: "other" }
+          - { label: "Архитектурная подсветка", value: "arch" }
       - label: "Группа прайса"
         name: "price_group"
         widget: "select"
