@@ -74,6 +74,7 @@ use_cases:
     text: Когда снаружи достаточно малых указателей, а основной бренд — внутри.
 related:
   - obyomnye-bukvy
+  - pilony-i-stely
   - svetovye-koroba
   - shtendery-i-rostovye-figury
   - oformlenie-vitrin

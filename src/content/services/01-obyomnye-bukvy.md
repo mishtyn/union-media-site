@@ -81,6 +81,7 @@ use_cases:
     text: Вывески на крыше здания из крупных букв.
 related:
   - svetovye-koroba
+  - pilony-i-stely
   - tablichki-i-navigaciya
   - oformlenie-vitrin
   - shtendery-i-rostovye-figury

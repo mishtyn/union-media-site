@@ -39,6 +39,8 @@ related:
   - dizajn-maket
   - montazh-i-demontazh
   - obyomnye-bukvy
+  - pilony-i-stely
+  - kryshnye-ustanovki
 doc_examples:
   eyebrow: Примеры
   title: Как выглядят готовые эскизы

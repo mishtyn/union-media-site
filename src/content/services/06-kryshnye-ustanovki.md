@@ -13,4 +13,9 @@ price_from: от 1 600 BYN
 short: Буквы и короба на крыше здания
 work_type: other
 price_group: roof
+related:
+  - pilony-i-stely
+  - obyomnye-bukvy
+  - svetovye-koroba
+  - pasportizaciya-i-soglasovanie
 ---
