@@ -1,3 +1,33 @@
+{% macro passportExamples(section) -%}
+{% if section and section.items and section.items.length %}
+<section class="doc-examples tight" id="primery" style="--c: {{ section.color or 'var(--cyan)' }}">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">{{ section.eyebrow or 'Примеры' }}</p>
+      <h2>{{ section.title or 'Как выглядят паспорта и эскизы' }}</h2>
+      {%- if section.lede %}<p class="lede">{{ section.lede | safe }}</p>{% endif %}
+    </div>
+    <div class="passport-examples rv">
+      {%- for item in section.items %}
+      <figure class="passport-example">
+        <div class="shot shot--doc">
+          <a href="{{ item.image }}" class="js-passport-scan" data-scan-title="{{ item.title }}" data-scan-caption="{{ item.caption or '' }}">
+            <img src="{{ item.image }}" alt="{{ item.alt or item.title }}" width="1024" height="724" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <figcaption><b>{{ item.title }}</b>{% if item.caption %}<span>{{ item.caption }}</span>{% endif %}</figcaption>
+      </figure>
+      {%- endfor %}
+    </div>
+  </div>
+  <dialog class="letter-scan" id="passport-scan" aria-label="Пример эскиза или паспорта">
+    <form method="dialog"><button class="letter-scan__x" type="submit" aria-label="Закрыть">×</button></form>
+    <figure class="letter-scan__fig"><img src="" alt="" width="1024" height="724" decoding="async"><figcaption></figcaption></figure>
+  </dialog>
+</section>
+{% endif %}
+{%- endmacro %}
+
 {% macro passportDocSection(section) -%}
 {% if section and section.packages and section.packages.length %}
 <section class="doc-sec tight" id="dokumenty" style="--c: {{ section.color or 'var(--cyan)' }}">

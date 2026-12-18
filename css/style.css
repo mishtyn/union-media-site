@@ -453,6 +453,22 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 @media (max-width: 520px) { .tab small { display: none; } }
 .tabs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 20px; }
 .tab-ind--2 { width: calc((100% - 18px) / 2); }
+.passport-examples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.5vw, 24px); }
+@media (max-width: 720px) { .passport-examples { grid-template-columns: minmax(0, 1fr); } }
+.passport-example { margin: 0; display: grid; gap: 12px; min-width: 0; }
+.passport-example .shot--doc { aspect-ratio: 3 / 2; }
+.passport-example .shot a { display: block; position: absolute; inset: 0; }
+.passport-example .shot a::after {
+  content: "Увеличить";
+  position: absolute; right: 10px; bottom: 10px; z-index: 1;
+  font: 500 10px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(255,255,255,.85); background: rgba(0,0,0,.5); padding: 6px 8px; border-radius: 6px;
+  opacity: 0; transition: opacity .25s;
+}
+.passport-example .shot:hover a::after { opacity: 1; }
+.passport-example figcaption { display: grid; gap: 6px; padding: 0 2px; }
+.passport-example figcaption b { font: 500 var(--s-md)/1.3 var(--f-body); color: var(--fg); }
+.passport-example figcaption span { font-size: var(--s-sm); line-height: 1.5; color: #b8bdc6; }
 .passport-tabs .doc-panel { padding: clamp(20px, 3vw, 28px); }
 .doc-intro { margin: 0 0 20px; color: #c4c8cf; font-size: var(--s-sm); line-height: 1.55; }
 .doc-checklist { margin: 0; padding: 0; list-style: none; counter-reset: doc; }

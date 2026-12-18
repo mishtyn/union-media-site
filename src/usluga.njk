@@ -15,7 +15,7 @@ eleventyComputed:
 {% from "service-works.njk" import serviceWorks -%}
 {% from "quick-form.njk" import quickForm -%}
 {% from "faq-list.njk" import faqSection -%}
-{% from "passport-doc-tabs.njk" import passportDocSection -%}
+{% from "passport-doc-tabs.njk" import passportDocSection, passportExamples -%}
 {% set s = svc.data -%}
 {% set svcSlug = s.slug or svc.fileSlug -%}
 {% set svcPrices = collections.prices | byGroup(s.price_group) if s.price_group else [] -%}
@@ -50,6 +50,7 @@ eleventyComputed:
     </div>
   </section>
 
+{{ passportExamples(s.doc_examples) }}
 {{ passportDocSection(s.doc_section) }}
 
   {%- if s.works_show_all and svcWorksPhoto and svcWorksPhoto.length %}

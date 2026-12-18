@@ -593,23 +593,32 @@
     if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(ok, () => {});
   }));
 
-  /* скан благодарственного письма в модальном окне */
-  const letterDlg = $('letter-scan');
-  if (letterDlg) {
-    const img = letterDlg.querySelector('img');
-    const cap = letterDlg.querySelector('figcaption');
-    document.querySelectorAll('.js-letter-scan').forEach(a => {
+  /* полноразмерный просмотр скана или примера эскиза */
+  function wireScanDialog(dlg, linkSel, formatCaption) {
+    if (!dlg) return;
+    const img = dlg.querySelector('img');
+    const cap = dlg.querySelector('figcaption');
+    document.querySelectorAll(linkSel).forEach(a => {
       a.addEventListener('click', e => {
         e.preventDefault();
         img.src = a.href;
-        img.alt = `Скан письма: ${a.dataset.scanLabel || 'клиент'}`;
-        cap.textContent = a.dataset.scanLabel ? `Благодарственное письмо · ${a.dataset.scanLabel}` : 'Благодарственное письмо';
-        if (letterDlg.showModal) letterDlg.showModal();
+        const parts = formatCaption(a);
+        img.alt = parts.alt;
+        cap.textContent = parts.caption;
+        if (dlg.showModal) dlg.showModal();
         else window.open(a.href, '_blank', 'noopener');
       });
     });
-    letterDlg.addEventListener('click', e => {
-      if (e.target === letterDlg) letterDlg.close();
+    dlg.addEventListener('click', e => {
+      if (e.target === dlg) dlg.close();
     });
   }
+  wireScanDialog($('letter-scan'), '.js-letter-scan', a => ({
+    alt: `Скан письма: ${a.dataset.scanLabel || 'клиент'}`,
+    caption: a.dataset.scanLabel ? `Благодарственное письмо · ${a.dataset.scanLabel}` : 'Благодарственное письмо',
+  }));
+  wireScanDialog($('passport-scan'), '.js-passport-scan', a => ({
+    alt: a.dataset.scanTitle || 'Пример эскиза',
+    caption: [a.dataset.scanTitle, a.dataset.scanCaption].filter(Boolean).join(' · '),
+  }));
 })();
