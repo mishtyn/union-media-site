@@ -109,4 +109,5 @@ related:
   - tablichki-i-navigaciya
   - pasportizaciya-i-soglasovanie
   - arhitekturnaya-podsvetka
+  - montazh-i-demontazh
 ---

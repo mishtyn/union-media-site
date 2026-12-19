@@ -90,4 +90,5 @@ related:
   - interernye-vyveski
   - pasportizaciya-i-soglasovanie
   - remont-i-obsluzhivanie
+  - montazh-i-demontazh
 ---

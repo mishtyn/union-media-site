@@ -1,7 +1,7 @@
 ---
-group: service
+group: montazh
 title: Монтаж вывески
-size: зависит от объекта
+size: фасад, витрина, интерьер
 price: от 450
 days: 1 день
 order: 20
