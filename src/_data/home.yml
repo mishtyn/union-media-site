@@ -63,6 +63,14 @@ products:
     image_day: "/images/directions/neon-day.webp"
     color: "var(--violet)"
     url: "/uslugi/neonovye-vyveski/"
+led:
+  eyebrow: "Электронное табло"
+  title: "Бегущие строки"
+  text: "Светодиодные строки и табло на фасад или в интерьер: текст, акции, часы. Монтаж и настройка своей бригадой."
+  image: "/images/directions/led.webp"
+  image_alt: "Светодиодная бегущая строка Union Media над входом в здание"
+  url: "/uslugi/svetodiodnye-stroki/"
+  cta: "Подробнее о бегущих строках"
 passport:
   eyebrow: "Документы"
   title: "Паспортизация и согласование"

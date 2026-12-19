@@ -303,6 +303,17 @@ collections:
               - { label: "Фото днём (3:2)", name: "image_day", widget: "image", required: false }
               - { label: "Цвет", name: "color", widget: "string" }
               - { label: "Ссылка", name: "url", widget: "string" }
+          - label: "Блок бегущих строк"
+            name: "led"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Текст", name: "text", widget: "text" }
+              - { label: "Фото", name: "image", widget: "image", required: false }
+              - { label: "Описание фото", name: "image_alt", widget: "string", required: false }
+              - { label: "Ссылка", name: "url", widget: "string" }
+              - { label: "Кнопка", name: "cta", widget: "string" }
           - label: "Блок паспортизации"
             name: "passport"
             widget: "object"

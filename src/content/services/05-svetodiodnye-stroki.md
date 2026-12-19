@@ -7,6 +7,8 @@ group: signs
 order: 5
 icon: led
 visual: led
+image: /images/directions/led.webp
+image_alt: "Светодиодная бегущая строка Union Media над входом в здание"
 color: "#ffb547"
 price_from: по проекту
 short: Светодиодные строки и табло
