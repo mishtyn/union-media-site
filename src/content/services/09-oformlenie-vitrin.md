@@ -7,6 +7,8 @@ group: signs
 order: 9
 icon: window
 visual: window
+image: /images/directions/vitrin-hero.webp
+image_alt: "Оформление витрины магазина Union Media: логотип и надпись на стекле"
 color: var(--pink)
 price_from: по проекту
 short: Плёнка, подсветка, объёмные элементы

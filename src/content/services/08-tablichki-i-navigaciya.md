@@ -7,6 +7,8 @@ group: signs
 order: 8
 icon: nav
 visual: nav
+image: /images/directions/nav-hero.webp
+image_alt: "Навигационный указатель-столб с табличками Union Media на территории бизнес-парка"
 color: var(--cyan)
 price_from: от 50 BYN
 short: Фасадные, кабинетные, указатели
