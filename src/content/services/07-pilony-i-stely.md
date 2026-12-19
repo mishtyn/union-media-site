@@ -7,6 +7,9 @@ group: signs
 order: 7
 icon: pylon
 visual: pylon
+image: /images/directions/pylon-hero.webp
+image_alt: "Рекламный пилон с круглым логотипом и объёмными буквами Union Media на въезде"
+image_tall: true
 color: var(--cyan)
 price_from: от 4 000 BYN
 short: Отдельно стоящие конструкции

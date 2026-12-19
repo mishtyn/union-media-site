@@ -45,7 +45,7 @@ eleventyComputed:
             {%- endif %}
           </div>
         </div>
-        <div class="phero-vis rv{% if s.image_wide %} wide{% endif %}" data-mode="night">{{ serviceVisual(s.visual, true) }}{{ visualPhoto(s.image, s.image_alt or s.title) }}</div>
+        <div class="phero-vis rv{% if s.image_wide %} wide{% endif %}{% if s.image_tall %} tall{% endif %}" data-mode="night">{{ serviceVisual(s.visual, true) }}{{ visualPhoto(s.image, s.image_alt or s.title) }}</div>
       </div>
     </div>
   </section>
