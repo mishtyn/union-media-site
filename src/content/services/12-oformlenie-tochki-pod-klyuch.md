@@ -7,6 +7,8 @@ group: service
 order: 12
 icon: turnkey
 visual: shop
+image: /images/directions/turnkey-hero.webp
+image_alt: "Оформление магазина WEARE под ключ: фасад с вывеской, навигация, неон и кассовая зона"
 color: var(--pink)
 price_from: от 2 000 BYN
 short: Магазин, салон, точка в ТЦ целиком
