@@ -7,7 +7,8 @@ group: signs
 order: 4
 icon: interior
 visual: halo
-image: /images/directions/interior.webp
+image: /images/directions/interior-hero.webp
+image_alt: "Интерьерная вывеска на стене: круглый логотип с подсветкой и чёрные объёмные буквы Union Media"
 color: var(--cyan)
 price_from: от 300 BYN
 short: Ресепшн, зона бренда, фотозона
