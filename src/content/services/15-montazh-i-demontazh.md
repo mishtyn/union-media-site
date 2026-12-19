@@ -11,4 +11,9 @@ color: "#ffb547"
 price_from: от 450 BYN
 short: Своя бригада, монтаж за 1 день
 price_group: service
+related:
+  - remont-i-obsluzhivanie
+  - obyomnye-bukvy
+  - svetovye-koroba
+  - pasportizaciya-i-soglasovanie
 ---

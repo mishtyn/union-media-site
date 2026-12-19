@@ -83,4 +83,5 @@ related:
   - shtendery-i-rostovye-figury
   - pasportizaciya-i-soglasovanie
   - montazh-i-demontazh
+  - remont-i-obsluzhivanie
 ---

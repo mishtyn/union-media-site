@@ -163,6 +163,7 @@ collections:
           - { label: "Несветовые и таблички", value: "nonlit" }
           - { label: "Крышные и пилоны", value: "roof" }
           - { label: "Сервис", value: "service" }
+          - { label: "Ремонт и обслуживание", value: "repair" }
       - { label: "Надзаголовок (необязательно)", name: "eyebrow", widget: "string", required: false }
       - { label: "Заголовок H1 (необязательно)", name: "h1", widget: "string", required: false }
       - { label: "SEO: title страницы (необязательно)", name: "seo_title", widget: "string", required: false }
@@ -230,6 +231,7 @@ collections:
           - { label: "Несветовые вывески и таблички", value: "nonlit" }
           - { label: "Вывески на крыше здания и пилоны", value: "roof" }
           - { label: "Сервис", value: "service" }
+          - { label: "Ремонт и обслуживание", value: "repair" }
       - { label: "Конструкция / услуга", name: "title", widget: "string" }
       - { label: "Размер / особенность", name: "size", widget: "string" }
       - { label: "Цена (например: от 1 200)", name: "price", widget: "string" }

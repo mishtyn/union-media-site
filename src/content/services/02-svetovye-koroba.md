@@ -84,6 +84,7 @@ related:
   - oformlenie-vitrin
   - kryshnye-ustanovki
   - pilony-i-stely
+  - remont-i-obsluzhivanie
 variants_title: Виды световых коробов
 variants_lede: Форма и способ подсветки зависят от логотипа и места на фасаде.
 variants:

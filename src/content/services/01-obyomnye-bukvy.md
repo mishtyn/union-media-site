@@ -89,4 +89,5 @@ related:
   - shtendery-i-rostovye-figury
   - interernye-vyveski
   - pasportizaciya-i-soglasovanie
+  - remont-i-obsluzhivanie
 ---
