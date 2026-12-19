@@ -63,5 +63,13 @@ products:
     image_day: "/images/directions/neon-day.webp"
     color: "var(--violet)"
     url: "/uslugi/neonovye-vyveski/"
+passport:
+  eyebrow: "Документы"
+  title: "Паспортизация и согласование"
+  text: "Готовим паспорт рекламы и проходим согласование в госорганах. При заказе вывески документы входят в работу."
+  image: "/images/directions/passport.webp"
+  image_alt: "Папка с документами, чертёж вывески и фасад с вывеской Union Media"
+  url: "/uslugi/pasportizaciya-i-soglasovanie/"
+  cta: "Подробнее о паспортизации"
 about_title: "Union Media: производство наружной рекламы по всей Беларуси"
 about_text: 'Делаем вывески и оформление торговых точек для розницы, салонов, медицины и HoReCa. Собственное производство, своя монтажная бригада, дизайнер и специалист по паспортизации в штате. Работаем по всей Беларуси, с 2015 года.'

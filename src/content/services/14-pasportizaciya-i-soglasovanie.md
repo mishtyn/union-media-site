@@ -9,7 +9,8 @@ price_from: от 300 BYN
 short: Документы и паспортизация
 icon: passport
 visual: doc
-image: ''
+image: /images/directions/passport.webp
+image_alt: "Папка с документами, чертёж вывески и фасад с вывеской Union Media"
 color: var(--cyan)
 work_type: ''
 price_group: service

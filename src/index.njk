@@ -62,6 +62,20 @@ description: "Изготовление вывесок и наружной рек
     </div>
   </section>
 
+  {%- if home.passport and home.passport.image %}
+  <section class="tight passport-home" id="pasport" style="--c: var(--cyan)">
+    <div class="wrap split">
+      <a class="passport-home-vis rv" href="{{ home.passport.url }}">
+        <img src="{{ home.passport.image }}" alt="{{ home.passport.image_alt }}" width="1024" height="576" loading="lazy" decoding="async">
+      </a>
+      <div>
+        <div class="sec-head" style="margin-bottom:24px"><p class="eyebrow">{{ home.passport.eyebrow }}</p><h2>{{ home.passport.title }}</h2><p class="lede">{{ home.passport.text }}</p></div>
+        <div class="hero-cta"><a class="btn btn-lit" href="{{ home.passport.url }}">{{ home.passport.cta }}</a></div>
+      </div>
+    </div>
+  </section>
+  {%- endif %}
+
 <section class="why-sec" id="why">
   <div class="wrap">
     <div class="sec-head">

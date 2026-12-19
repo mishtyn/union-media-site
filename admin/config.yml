@@ -126,6 +126,7 @@ collections:
           - { label: "Монтаж", value: "mount" }
           - { label: "Ремонт", value: "repair" }
       - { label: "Фото направления (ночное, 3:2)", name: "image", widget: "image", required: false }
+      - { label: "Описание фото", name: "image_alt", widget: "string", required: false }
       - label: "Акцентный цвет"
         name: "color"
         widget: "select"
@@ -302,6 +303,17 @@ collections:
               - { label: "Фото днём (3:2)", name: "image_day", widget: "image", required: false }
               - { label: "Цвет", name: "color", widget: "string" }
               - { label: "Ссылка", name: "url", widget: "string" }
+          - label: "Блок паспортизации"
+            name: "passport"
+            widget: "object"
+            fields:
+              - { label: "Надзаголовок", name: "eyebrow", widget: "string" }
+              - { label: "Заголовок", name: "title", widget: "string" }
+              - { label: "Текст", name: "text", widget: "text" }
+              - { label: "Фото", name: "image", widget: "image", required: false }
+              - { label: "Описание фото", name: "image_alt", widget: "string", required: false }
+              - { label: "Ссылка", name: "url", widget: "string" }
+              - { label: "Кнопка", name: "cta", widget: "string" }
           - { label: "О компании — заголовок", name: "about_title", widget: "string" }
           - { label: "О компании — текст", name: "about_text", widget: "text" }
 

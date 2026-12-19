@@ -32,7 +32,7 @@ permalink: /uslugi/
         {%- for s in signServices %}
         <a class="svc rv" href="/uslugi/{{ s.data.slug or s.fileSlug }}/" style="--pc:{{ s.data.color }}">
           <span class="n">{{ serviceIcon(s.data.icon) }}{{ "0" if s.data.order < 10 }}{{ s.data.order }}</span>
-          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}{{ visualPhoto(s.data.image, s.data.title) }}</div>
+          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}{{ visualPhoto(s.data.image, s.data.image_alt or s.data.title) }}</div>
           <h3>{{ s.data.title }}</h3>
           <p>{{ s.data.short }}</p>
           <span class="tag mono" style="color:var(--pc);font-size:var(--s-xs)">{{ s.data.price_from }}</span>
@@ -49,7 +49,7 @@ permalink: /uslugi/
         {%- for s in extraServices %}
         <a class="svc rv" href="/uslugi/{{ s.data.slug or s.fileSlug }}/" style="--pc:{{ s.data.color }}">
           <span class="n">{{ serviceIcon(s.data.icon) }}{{ "0" if s.data.order < 10 }}{{ s.data.order }}</span>
-          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}{{ visualPhoto(s.data.image, s.data.title) }}</div>
+          <div class="prod-vis" style="aspect-ratio:16/9;border:1px solid var(--line);border-radius:10px">{{ serviceVisual(s.data.visual) }}{{ visualPhoto(s.data.image, s.data.image_alt or s.data.title) }}</div>
           <h3>{{ s.data.title }}</h3>
           <p>{{ s.data.short }}</p>
           <span class="tag mono" style="color:var(--pc);font-size:var(--s-xs)">{{ s.data.price_from }}</span>

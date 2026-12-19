@@ -7,6 +7,8 @@ group: signs
 order: 10
 icon: stand
 visual: stand
+image: /images/uploads/works/stand/IMG_5491.webp
+image_alt: Металлический штендер Union Media на тротуаре у входа
 color: var(--amber)
 price_from: от 300 BYN
 short: Уличные и для интерьера
