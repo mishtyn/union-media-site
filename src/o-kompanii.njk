@@ -70,21 +70,6 @@ permalink: /o-kompanii/
     </div>
   </section>
 
-  <section style="--c: var(--amber)">
-    <div class="wrap">
-      <div class="sec-head row"><div><p class="eyebrow">Цех</p><h2>{{ about.gallery_title }}</h2><p class="lede">{{ about.gallery_lede }}</p></div><a class="btn" href="/kontakty/">Как добраться</a></div>
-      <div class="bento rv">
-        {%- for g in about.gallery %}
-        <figure class="shot">
-          {%- if g.image %}<img src="{{ g.image }}" alt="{{ g.label }}" loading="lazy">
-          {%- else %}<div class="scene {{ g.bg }}"><span class="todo">[фото]</span></div>{% endif %}
-          <figcaption><b>{{ g.label }}</b><span>{{ g.note }}</span></figcaption>
-        </figure>
-        {%- endfor %}
-      </div>
-    </div>
-  </section>
-
   <section class="principles" style="--c: var(--amber)">
     <div class="wrap cols2">
       <div class="principles-head">

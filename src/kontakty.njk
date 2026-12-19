@@ -10,8 +10,8 @@ permalink: /kontakty/
     <div class="wrap">
       {{ crumbs([{ name: "Контакты" }], site.url, page.url) }}
       <p class="eyebrow" style="margin-top:28px">Контакты</p>
-      <h1>Напишите в мессенджер или приезжайте в цех</h1>
-      <p class="lede">Отвечаем в рабочее время в течение часа. <em>В цеху можно посмотреть материалы и образцы подсветки вживую.</em></p>
+      <h1>Напишите в мессенджер</h1>
+      <p class="lede">Отвечаем в рабочее время в течение часа.</p>
     </div>
   </section>
   <section class="tight" style="--c: var(--pink)">
@@ -21,7 +21,7 @@ permalink: /kontakty/
         <div class="row"><span class="eyebrow">Мессенджеры</span>
           <div class="msgs"><a href="{{ site.telegram_url }}" style="--mc:#ffe7bd"><i></i>Telegram</a><a href="{{ site.viber_url }}" style="--mc:#ff9a3c"><i></i>Viber</a><a href="{{ site.whatsapp_url }}" style="--mc:#ffb547"><i></i>WhatsApp</a><a href="{{ site.instagram_url }}" target="_blank" rel="noopener" style="--mc:#ffb547"><i></i>Instagram</a></div></div>
         <div class="row"><span class="eyebrow">Почта</span><a href="mailto:{{ site.email }}">{{ site.email }}</a></div>
-        <div class="row"><span class="eyebrow">Цех и офис</span><p>{{ site.address | safe }}</p><small>{{ site.address_note | safe }}</small></div>
+        <div class="row"><span class="eyebrow">Адрес</span><p>{{ site.address | safe }}</p><small>{{ site.address_note | safe }}</small></div>
         <div class="row"><span class="eyebrow">Реквизиты</span><small>{{ site.legal | safe }}</small></div>
       </div>
       <div style="display:grid;gap:16px">

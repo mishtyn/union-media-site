@@ -339,16 +339,6 @@ collections:
             fields:
               - { label: "Роль", name: "title", widget: "string" }
               - { label: "Описание", name: "text", widget: "text" }
-          - { label: "Фото — заголовок", name: "gallery_title", widget: "string" }
-          - { label: "Фото — подзаголовок", name: "gallery_lede", widget: "text" }
-          - label: "Фото цеха и команды"
-            name: "gallery"
-            widget: "list"
-            fields:
-              - { label: "Подпись", name: "label", widget: "string" }
-              - { label: "Уточнение", name: "note", widget: "string", required: false }
-              - { label: "Фон заглушки", name: "bg", widget: "select", options: ["f-steel", "f-dark", "f-glass", "f-plaster", "f-wood", "f-brick"], default: "f-dark" }
-              - { label: "Фото", name: "image", widget: "image", required: false }
           - { label: "Принципы — заголовок", name: "principles_title", widget: "string" }
           - { label: "Принципы — цитата", name: "principles_quote", widget: "text" }
           - label: "Принципы"
@@ -379,7 +369,7 @@ collections:
           - { label: "Instagram URL", name: "instagram_url", widget: "string" }
           - { label: "Instagram @handle", name: "instagram_handle", widget: "string" }
           - { label: "Часы работы", name: "hours", widget: "string" }
-          - { label: "Адрес цеха", name: "address", widget: "string" }
+          - { label: "Адрес", name: "address", widget: "string" }
           - { label: "Пояснение к адресу", name: "address_note", widget: "string" }
           - { label: "Реквизиты", name: "legal", widget: "string" }
           - { label: "Инициалы менеджера", name: "manager_initials", widget: "string" }
