@@ -8,6 +8,7 @@ order: 13
 icon: design
 visual: sketch
 image: /images/directions/design-logo.webp
+image_wide: true
 image_alt: "Дизайнер Union Media прорисовывает логотип: эскизы на столе и векторный знак на мониторе"
 color: var(--amber)
 price_from: 0 BYN при заказе
