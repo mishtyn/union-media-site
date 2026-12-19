@@ -985,3 +985,10 @@ footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; 
   font-weight: 500;
 }
 .hero-sub, .phero .lede { font-weight: 500; }
+
+/* Этапы с фото (оформление точки под ключ) */
+.psteps { list-style: none; margin: 0; padding: 0; }
+.psteps li { padding: 0 0 26px; overflow: hidden; }
+.psteps img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-bottom: 1px solid var(--line); }
+.psteps li > :not(img) { margin-left: 26px; margin-right: 26px; }
+.psteps .n { justify-self: start; font: 500 var(--s-xs)/1 var(--f-mono); color: var(--c); letter-spacing: .1em; padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; margin-top: 18px; }

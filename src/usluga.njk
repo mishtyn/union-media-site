@@ -57,6 +57,19 @@ eleventyComputed:
   {{ serviceWorks(s, svcWorksPhoto, s.work_type) }}
   {%- endif %}
 
+  {%- if s.photo_steps and s.photo_steps.length %}
+  <section style="--c: {{ s.color or 'var(--amber)' }}">
+    <div class="wrap">
+      <div class="sec-head"><p class="eyebrow">Этапы</p><h2>{{ s.photo_steps_title }}</h2>{% if s.photo_steps_lede %}<p class="lede">{{ s.photo_steps_lede }}</p>{% endif %}</div>
+      <ol class="variants psteps rv">
+        {%- for p in s.photo_steps %}
+        <li class="variant"><img src="{{ p.image }}" alt="{{ p.alt or p.title }}" loading="lazy" width="1200" height="900"><span class="n">0{{ loop.index }}</span><h3>{{ p.title }}</h3><p>{{ p.text }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </section>
+  {%- endif %}
+
   {%- if s.variants and s.variants.length %}
   <section style="--c: {{ s.color or 'var(--amber)' }}">
     <div class="wrap">
