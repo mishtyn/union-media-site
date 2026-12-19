@@ -57,33 +57,6 @@ application_groups:
         text: Приветствие гостей, навигация этажей, акценты в лобби и лифтовых холлах.
       - title: События и pop-up.
         text: Съёмные панели для акций, фото-зон и сезонного оформления.
-variants_title: Надпись, логотип, табличка или контур
-variants_lede: Один материал — гибкий LED-неон — но разная форма и крепление под вашу задачу.
-variants:
-  - title: Неоновая надпись
-    visual: neon
-    image: /images/uploads/works/neon/IMG_4194.webp
-    color: var(--violet)
-    text: Слова и фразы на стене, над барной стойкой, в витрине — «Open», название зала, цитаты для соцсетей.
-    for: кафе · бар · ресепшн
-  - title: Неоновый логотип
-    visual: neon
-    image: /images/uploads/works/neon/IMG_4694.webp
-    color: var(--pink)
-    text: Контур бренда на акриловой подложке или без неё. Узнаваемость в интерьере и в окне без перегруза фасада.
-    for: магазин · салон · офис
-  - title: Неоновая табличка
-    visual: neon
-    image: /images/uploads/works/nav/IMG_2303.webp
-    color: var(--cyan)
-    text: Компактный формат у входа и в окне — режим работы, указатель, акцент на витрине.
-    for: витрина · вход · зона выдачи
-  - title: Неоновый контур
-    visual: neon
-    image: /images/uploads/works/neon/IMG_3064.webp
-    color: var(--violet)
-    text: Силуэты, символы, линии — когда важна форма без крупной надписи.
-    for: бар · лофт · фото-зона
 price_factors_title: Сколько стоит неоновая вывеска
 price_factors:
   - title: Длина и сложность контура.
