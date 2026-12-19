@@ -7,8 +7,9 @@ group: service
 order: 16
 icon: repair
 visual: repair
-image: /images/directions/repair-led.webp
-image_alt: "Мастер Union Media меняет светодиодные модули в корпусе объёмной буквы"
+image: /images/directions/repair-hero.webp
+image_alt: "Сервис Union Media: мойка объёмных букв, покраска, замена LED-модулей, переклейка логотипа и монтаж с автовышкой"
+image_wide: true
 color: var(--violet)
 price_from: от 250 BYN
 short: Чиним, моем и обновляем любые вывески
