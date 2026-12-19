@@ -1,5 +1,5 @@
 ---
-group: service
+group: design
 title: Дизайн-макет вывески
 size: при заказе вывески
 price: "0"

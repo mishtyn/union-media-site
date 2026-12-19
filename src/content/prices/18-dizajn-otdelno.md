@@ -1,5 +1,5 @@
 ---
-group: service
+group: design
 title: Дизайн-макет отдельно
 size: без заказа
 price: от 150

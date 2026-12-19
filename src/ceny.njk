@@ -14,6 +14,7 @@ permalink: /ceny/
   { key: "neon", title: "Неоновые вывески", color: "var(--violet)" },
   { key: "nonlit", title: "Несветовые вывески и таблички", color: "var(--cyan)" },
   { key: "roof", title: "Вывески на крыше здания и пилоны", color: "#ffb547" },
+  { key: "design", title: "Дизайн", color: "var(--amber)" },
   { key: "service", title: "Сервис", color: "var(--violet)" },
   { key: "repair", title: "Ремонт и обслуживание вывесок", color: "var(--violet)" }
 ] -%}
@@ -43,7 +44,7 @@ permalink: /ceny/
           <h3>{{ g.title }}</h3>
           <div class="price-card"><table class="ptable"><thead><tr><th>Конструкция</th><th>Размер</th><th>Цена</th><th>Срок изготовления</th></tr></thead><tbody>
             {%- for r in rows %}
-            <tr><td>{{ r.data.title }}</td><td class="size">{{ r.data.size }}</td><td class="price"><b>{{ r.data.price }}</b> BYN</td><td class="days">{{ r.data.days }}</td></tr>
+            <tr><td>{{ r.data.title }}</td><td class="size">{{ r.data.size }}</td><td class="price"><b>{{ r.data.price }}</b>{% if r.data.price_suffix != false %} BYN{% endif %}</td><td class="days">{{ r.data.days }}</td></tr>
             {%- endfor %}
           </tbody></table></div>
         </div>

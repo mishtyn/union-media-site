@@ -1,5 +1,5 @@
 ---
-group: service
+group: design
 title: Индивидуальная отрисовка логотипа
 size: логотип с нуля или по эскизу
 price: от 300

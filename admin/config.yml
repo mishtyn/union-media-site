@@ -230,6 +230,7 @@ collections:
           - { label: "Неоновые вывески", value: "neon" }
           - { label: "Несветовые вывески и таблички", value: "nonlit" }
           - { label: "Вывески на крыше здания и пилоны", value: "roof" }
+          - { label: "Дизайн", value: "design" }
           - { label: "Сервис", value: "service" }
           - { label: "Ремонт и обслуживание", value: "repair" }
       - { label: "Конструкция / услуга", name: "title", widget: "string" }

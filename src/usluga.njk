@@ -92,7 +92,7 @@ eleventyComputed:
       <div class="sec-head row"><div><p class="eyebrow">Цены</p><h2>Ориентиры: {{ s.title | lower }}</h2><p class="lede">Цены «от» за типовой комплект. Точную смету менеджер считает по размерам и месту монтажа.</p></div><a class="btn" href="/ceny/">Все цены</a></div>
       <div class="price-card rv"><table class="ptable"><thead><tr><th>Конструкция</th><th>Размер / особенность</th><th>Цена</th><th>Срок</th></tr></thead><tbody>
         {%- for p in svcPrices %}
-        <tr><td>{{ p.data.title }}</td><td class="size">{{ p.data.size }}</td><td class="price"><b>{{ p.data.price }}</b> BYN</td><td class="days">{{ p.data.days }}</td></tr>
+        <tr><td>{{ p.data.title }}</td><td class="size">{{ p.data.size }}</td><td class="price"><b>{{ p.data.price }}</b>{% if p.data.price_suffix != false %} BYN{% endif %}</td><td class="days">{{ p.data.days }}</td></tr>
         {%- endfor %}
       </tbody></table></div>
     </div>
