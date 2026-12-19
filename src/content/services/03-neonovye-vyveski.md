@@ -62,21 +62,25 @@ variants_lede: Один материал — гибкий LED-неон — но 
 variants:
   - title: Неоновая надпись
     visual: neon
+    image: /images/uploads/works/neon/IMG_4194.webp
     color: var(--violet)
     text: Слова и фразы на стене, над барной стойкой, в витрине — «Open», название зала, цитаты для соцсетей.
     for: кафе · бар · ресепшн
   - title: Неоновый логотип
     visual: neon
+    image: /images/uploads/works/neon/IMG_4694.webp
     color: var(--pink)
     text: Контур бренда на акриловой подложке или без неё. Узнаваемость в интерьере и в окне без перегруза фасада.
     for: магазин · салон · офис
   - title: Неоновая табличка
     visual: neon
+    image: /images/uploads/works/nav/IMG_2303.webp
     color: var(--cyan)
     text: Компактный формат у входа и в окне — режим работы, указатель, акцент на витрине.
     for: витрина · вход · зона выдачи
   - title: Неоновый контур
     visual: neon
+    image: /images/uploads/works/neon/IMG_3064.webp
     color: var(--violet)
     text: Силуэты, символы, линии — когда важна форма без крупной надписи.
     for: бар · лофт · фото-зона
