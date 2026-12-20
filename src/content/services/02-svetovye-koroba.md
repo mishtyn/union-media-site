@@ -26,8 +26,6 @@ facts:
     label: монтаж
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши световые короба и лайтбоксы
 works_lede: Реальные проекты с производства — выберите сферу, чтобы увидеть похожие короба и консоли.
 works_section_id: box-works

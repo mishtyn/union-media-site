@@ -53,7 +53,7 @@ eleventyComputed:
 {{ passportExamples(s.doc_examples) }}
 {{ passportDocSection(s.doc_section) }}
 
-  {%- if s.works_show_all and svcWorksPhoto and svcWorksPhoto.length %}
+  {%- if svcWorksPhoto and svcWorksPhoto.length %}
   {{ serviceWorks(s, svcWorksPhoto, s.work_type) }}
   {%- endif %}
 
@@ -125,10 +125,6 @@ eleventyComputed:
       {%- endif %}
     </div>
   </section>
-  {%- endif %}
-
-  {%- if not s.works_show_all and svcWorksPhoto and svcWorksPhoto.length %}
-  {{ serviceWorks(s, svcWorksPhoto.slice(0, 3), s.work_type) }}
   {%- endif %}
 
 {{ faqSection("Вопросы: " + (s.title | lower), svcFaq) }}

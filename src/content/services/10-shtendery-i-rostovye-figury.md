@@ -27,8 +27,6 @@ facts:
     label: доставка и сборка
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши штендеры и ростовые фигуры
 works_lede: Реальные проекты и типовые конструкции — отфильтруйте по сфере, чтобы увидеть похожие задачи.
 works_section_id: stand-works

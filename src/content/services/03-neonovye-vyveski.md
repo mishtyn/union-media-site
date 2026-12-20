@@ -26,8 +26,6 @@ facts:
     label: монтаж
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши неоновые вывески
 works_lede: Реальные проекты с производства — отфильтруйте по сфере, чтобы увидеть похожие задачи.
 application_groups_title: Неоновые вывески для кафе, магазинов и салонов

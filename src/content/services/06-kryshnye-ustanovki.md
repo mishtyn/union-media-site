@@ -26,8 +26,6 @@ facts:
     label: монтаж на объекте
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши крышные вывески
 works_lede: Реальные объекты с кровли и фасада — отфильтруйте по сфере, чтобы увидеть похожие установки.
 works_section_id: roof-works

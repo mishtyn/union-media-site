@@ -27,8 +27,6 @@ facts:
     label: монтаж
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_scroll: true
 works_heading: Наши интерьерные вывески
 works_lede: Реальные проекты с производства — клиники, салоны красоты, офисы, магазины и студии.
 variants_title: Объёмные буквы, подсветка, золото или плоский логотип

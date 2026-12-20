@@ -28,8 +28,6 @@ facts:
     label: монтаж на площадке
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши пилоны и стелы
 works_lede: Реальные объекты у трасс, заводов и заповедников — отфильтруйте по сфере, чтобы увидеть похожие конструкции.
 works_section_id: pylon-works

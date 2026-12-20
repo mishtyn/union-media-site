@@ -24,7 +24,6 @@ facts:
   - value: "под ключ"
     label: проект, монтаж, согласование
 work_type: arch
-works_show_all: true
 works_heading: Наша архитектурная подсветка
 works_lede: Примеры подсветки фасадов, карнизов и входных групп бизнес-центров.
 works_section_id: arch-works

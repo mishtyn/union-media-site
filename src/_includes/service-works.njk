@@ -1,24 +1,19 @@
 {% from "work-card.njk" import workCard -%}
 {% from "segment-filter-chips.njk" import segmentFilterChips -%}
 {% macro serviceWorks(s, worksList, workType) -%}
-<section class="works-sec{% if s.works_show_all %} tight{% endif %}" id="{{ s.works_section_id or 'works' }}" style="--c: {{ s.color or 'var(--violet)' }}">
+{%- set scrollable = worksList.length > 9 -%}
+<section class="works-sec tight" id="{{ s.works_section_id or 'works' }}" style="--c: {{ s.color or 'var(--violet)' }}">
   <div class="wrap">
     <div class="sec-head row">
       <div>
         <p class="eyebrow">Работы</p>
-        {%- if s.works_show_all %}
         <h2>{{ s.works_heading or ('Наши ' + s.title | lower) }}</h2>
         {%- if s.works_lede %}<p class="lede">{{ s.works_lede }}</p>{% endif %}
-        {%- else %}
-        <h2>Примеры: {{ s.title | lower }}</h2>
-        {%- endif %}
       </div>
       <a class="btn" href="/raboty/#{{ workType }}">Все работы</a>
     </div>
-    {%- if s.works_filter_segments %}
     {{ segmentFilterChips(worksList) }}
-    {%- endif %}
-    <div class="works rv{% if s.works_scroll %} works--scroll{% endif %}"{% if s.works_scroll %} tabindex="0" role="region" aria-label="Галерея работ"{% endif %}>
+    <div class="works rv{% if scrollable %} works--scroll{% endif %}"{% if scrollable %} tabindex="0" role="region" aria-label="Галерея работ"{% endif %}>
       {%- for w in worksList %}
       {{ workCard(w) }}
       {%- endfor %}

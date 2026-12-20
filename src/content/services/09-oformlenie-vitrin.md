@@ -25,8 +25,6 @@ facts:
     label: монтаж на объекте
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши витрины и оклейка стекла
 works_lede: Реальные проекты — открытые фасады, торговые центры и промо-акции. Отфильтруйте по сфере, чтобы увидеть похожие задачи.
 works_section_id: vitrin-works

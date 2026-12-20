@@ -27,8 +27,6 @@ facts:
     label: монтаж
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши таблички и указатели
 works_lede: Реальные проекты с производства — выберите сферу, чтобы увидеть похожие таблички.
 works_section_id: nav-works

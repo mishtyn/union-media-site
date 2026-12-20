@@ -25,8 +25,6 @@ facts:
     label: монтаж
   - value: "24 мес"
     label: гарантия
-works_show_all: true
-works_filter_segments: true
 works_heading: Наши бегущие строки и табло
 works_lede: Реальные форматы с производства — линейные строки, квадратные экраны и светодиодные кресты. Выберите сферу, чтобы увидеть похожие задачи.
 works_section_id: led-works
