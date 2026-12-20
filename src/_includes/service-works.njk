@@ -18,7 +18,7 @@
     {%- if s.works_filter_segments %}
     {{ segmentFilterChips(worksList) }}
     {%- endif %}
-    <div class="works rv">
+    <div class="works rv{% if s.works_scroll %} works--scroll{% endif %}"{% if s.works_scroll %} tabindex="0" role="region" aria-label="Галерея работ"{% endif %}>
       {%- for w in worksList %}
       {{ workCard(w) }}
       {%- endfor %}

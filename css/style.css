@@ -399,7 +399,7 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 .work figcaption b { font-weight: 600; }
 .work figcaption span { font: 400 var(--s-xs)/1.5 var(--f-mono); color: var(--mute); }
 .work figcaption span::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--wc); box-shadow: 0 0 8px var(--wc); }
-.work[data-t="letters"] { --wc: var(--amber); } .work[data-t="box"] { --wc: var(--pink); } .work[data-t="neon"] { --wc: var(--violet); } .work[data-t="nav"] { --wc: var(--cyan); } .work[data-t="stand"] { --wc: var(--amber); } .work[data-t="vitrin"] { --wc: var(--pink); } .work[data-t="other"] { --wc: #ffb547; }
+.work[data-t="interior"] { --wc: var(--violet); } .work[data-t="letters"] { --wc: var(--amber); } .work[data-t="box"] { --wc: var(--pink); } .work[data-t="neon"] { --wc: var(--violet); } .work[data-t="nav"] { --wc: var(--cyan); } .work[data-t="stand"] { --wc: var(--amber); } .work[data-t="vitrin"] { --wc: var(--pink); } .work[data-t="other"] { --wc: #ffb547; }
 .f-plaster { background: radial-gradient(90% 70% at 50% 40%, #2a2d33, #121418); }
 .f-brick { background-color: #1c1412; background-image: linear-gradient(#0e0a09 2px, transparent 2px), linear-gradient(90deg, #0e0a09 2px, transparent 2px); background-size: 52px 22px, 52px 44px; }
 .f-dark { background: radial-gradient(70% 60% at 50% 50%, #191c22, #07080a); }
