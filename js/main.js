@@ -99,11 +99,22 @@
   const chips = document.querySelectorAll('.chip[data-f]');
   const works = document.querySelectorAll('.work');
   if (chips.length && works.length) {
-    const apply = f => {
-      chips.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.f === f)));
+    /* два независимых фильтра: t — тип, s — сфера; карточка видна, если подходит под оба */
+    const st = { t: 'all', s: 'all' };
+    const grp = c => c.dataset.g || 't';
+    const segs = w => (w.dataset.seg || '').split(' ');
+    const fits = (w, t, sg) => (t === 'all' || w.dataset.t === t) && (sg === 'all' || segs(w).includes(sg));
+    const apply = () => {
+      chips.forEach(x => {
+        x.setAttribute('aria-pressed', String(x.dataset.f === st[grp(x)]));
+        /* кнопка неактивна, если вместе с выбранным в другом ряду работ нет */
+        const g = grp(x), f = x.dataset.f;
+        const n = f === 'all' ? 1 : [...works].filter(w => g === 't' ? fits(w, f, st.s) : fits(w, st.t, f)).length;
+        x.disabled = n === 0;
+      });
       document.querySelectorAll('.works--scroll').forEach(g => { g.scrollTop = 0; });
       works.forEach(w => {
-        const show = f === 'all' || w.dataset.t === f || (w.dataset.seg || '').split(' ').includes(f);
+        const show = fits(w, st.t, st.s);
         if (show) {
           if (w.hidden) { w.hidden = false; w.classList.add('out'); void w.offsetWidth; }
           w.classList.remove('out');
@@ -113,9 +124,18 @@
         }
       });
     };
-    chips.forEach(c => c.addEventListener('click', () => { apply(c.dataset.f); history.replaceState(null, '', '#' + (c.dataset.f === 'all' ? 'works' : c.dataset.f)); }));
-    const h = location.hash.slice(1);
-    if (h && [...chips].some(c => c.dataset.f === h)) apply(h);
+    /* хеш: #тип, #тип+сфера или #+сфера */
+    const setHash = () => {
+      const h = (st.t === 'all' ? '' : st.t) + (st.s === 'all' ? '' : '+' + st.s);
+      history.replaceState(null, '', '#' + (h || 'works'));
+    };
+    chips.forEach(c => c.addEventListener('click', () => { st[grp(c)] = c.dataset.f; apply(); setHash(); }));
+    const [ht, hs] = location.hash.slice(1).split('+');
+    const has = (g, f) => f && [...chips].some(c => grp(c) === g && c.dataset.f === f);
+    if (has('t', ht)) st.t = ht;
+    if (has('s', hs)) st.s = hs;
+    if (st.t !== 'all' && st.s !== 'all' && ![...works].some(w => fits(w, st.t, st.s))) st.s = 'all';
+    apply();
   }
 
   /* --- маска телефона +375 (XX) XXX-XX-XX --- */

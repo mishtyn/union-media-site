@@ -368,6 +368,7 @@ dl.spec dd { margin: 0; font-size: var(--s-sm); }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
 .chip { --fc: var(--neon); font: 500 var(--s-sm)/1 var(--f-body); padding: 10px 16px; border-radius: 999px; cursor: pointer; border: 1px solid var(--line); background: transparent; color: var(--mute); transition: color .25s, background .25s, border-color .25s, box-shadow .25s; }
 .chip:hover { color: var(--fg); border-color: color-mix(in srgb, var(--fc) 40%, var(--line)); }
+.chip:disabled { opacity: .35; cursor: not-allowed; pointer-events: none; }
 .chip[aria-pressed="true"] { color: var(--ink); background: var(--fc); border-color: var(--fc); box-shadow: 0 0 18px color-mix(in srgb, var(--fc) 45%, transparent); }
 /* Сетка карточек одного размера: рамка 4:5 (большинство фото вертикальные), фото заполняет рамку */
 .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
