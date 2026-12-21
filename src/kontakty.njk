@@ -25,7 +25,8 @@ permalink: /kontakty/
         <div class="row"><span class="eyebrow">Реквизиты</span><small>{{ site.legal | safe }}</small></div>
       </div>
       <div style="display:grid;gap:16px">
-        <div class="map rv"><div class="pin"><i></i>Карта: Яндекс или Google<br><span class="todo">[вставить iframe после адреса]</span></div></div>
+        <div class="map rv"><iframe src="https://yandex.ru/map-widget/v1/?ll={{ site.map_lon }}%2C{{ site.map_lat }}&z=16&mode=poi&poi%5Bpoint%5D={{ site.map_lon }}%2C{{ site.map_lat }}&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D{{ site.yandex_maps_oid }}" title="Union Media на Яндекс Картах" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+        <p class="map-link"><a href="{{ site.yandex_maps_url }}" target="_blank" rel="noopener">Открыть в Яндекс Картах, маршрут и отзывы →</a></p>
         <div class="form-card">
           <p class="eyebrow">Задать вопрос</p>
           <form class="quick-form" data-source="kontakty" data-endpoint="/api/lead" novalidate style="margin-top:18px">

@@ -16,6 +16,11 @@ viber_url: "viber://chat?number=%2B375291177448"
 whatsapp_url: "https://wa.me/375291177448"
 instagram_url: "https://www.instagram.com/union_media.by/"
 instagram_handle: "@union_media.by"
+yandex_maps_oid: "116031583499"
+# Координаты офиса для виджета карты на /kontakty/.
+map_lon: "27.674947"
+map_lat: "54.007337"
+yandex_maps_url: "https://yandex.com/maps/org/unionmedia/116031583499/"
 hours: 'Пн–пт 9:00–18:00'
 address: "д. Боровляны, ул. Берёзовая Роща, 26"
 address_note: "Минский район"
