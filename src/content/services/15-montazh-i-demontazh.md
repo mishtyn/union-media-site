@@ -62,6 +62,7 @@ variants:
   - title: Демонтаж букв с подмостей — от 350 BYN
     visual: mount
     image: /images/directions/montazh-demontazh-stremyanka.webp
+    image_pos: "center top"
     image_alt: "Двое монтажников снимают старые буквы вывески оптики с фасада"
     color: "#ffb547"
     text: "Невысокие вывески снимаем со стремянки без спецтехники."

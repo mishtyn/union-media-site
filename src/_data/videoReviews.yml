@@ -3,6 +3,10 @@
 # Названия и подписи составлены по кадрам, проверить и дополнить местом («тип · место»).
 base: "https://pub-d36ff977adfa4ea49da9993741577308.r2.dev"
 items:
+  - { title: "Вывеска на фасаде", caption: "объёмные буквы с подсветкой", type: letters, video: "img-3229.mp4", poster: "img-3229.jpg" }
+  - { title: "Монтаж краном", caption: "монтаж крупной вывески", type: other, video: "img-4780.mp4", poster: "img-4780.jpg" }
+  - { title: "We are", caption: "объёмные буквы", type: letters, video: "img-2988.mp4", poster: "img-2988.jpg" }
+  - { title: "Krikate", caption: "вывеска в ТЦ", type: letters, video: "img-3435.mp4", poster: "img-3435.jpg" }
   - { title: "The Студия 56", caption: "интерьерные буквы", type: letters, video: "studiya-56.mp4", poster: "studiya-56.jpg" }
   - { title: "Культура", caption: "интерьерные буквы", type: letters, video: "img-0740.mp4", poster: "img-0740.jpg" }
   - { title: "Монтаж краном", caption: "монтаж крупной вывески", type: other, video: "img-0893.mp4", poster: "img-0893.jpg" }
@@ -12,14 +16,11 @@ items:
   - { title: "Неоновая вывеска", caption: "неон", type: neon, video: "img-2143.mp4", poster: "img-2143.jpg" }
   - { title: "Testosterone", caption: "вывеска для фитнес-зала", type: letters, video: "img-2182.mp4", poster: "img-2182.jpg" }
   - { title: "My makeup", caption: "неон на мху", type: neon, video: "img-2715.mp4", poster: "img-2715.jpg" }
-  - { title: "We are", caption: "объёмные буквы", type: letters, video: "img-2988.mp4", poster: "img-2988.jpg" }
-  - { title: "Вывеска на фасаде", caption: "объёмные буквы с подсветкой", type: letters, video: "img-3229.mp4", poster: "img-3229.jpg" }
   - { title: "Zodbel.by", caption: "неон на мху", type: neon, video: "img-3265.mp4", poster: "img-3265.jpg" }
-  - { title: "Krikate", caption: "вывеска в ТЦ", type: letters, video: "img-3435.mp4", poster: "img-3435.jpg" }
   - { title: "PL", caption: "объёмные буквы с подсветкой", type: letters, video: "img-3690.mp4", poster: "img-3690.jpg" }
   - { title: "Культура", caption: "интерьерные буквы", type: letters, video: "img-4566.mp4", poster: "img-4566.jpg" }
-  - { title: "Монтаж краном", caption: "монтаж крупной вывески", type: other, video: "img-4588.mp4", poster: "img-4588.jpg" }
   - { title: "Verdi, букетерия", caption: "объёмные буквы с подсветкой", type: letters, video: "img-6545.mp4", poster: "img-6545.jpg" }
   - { title: "Объёмные буквы", caption: "контражурная подсветка", type: letters, video: "img-7165.mp4", poster: "img-7165.jpg" }
   - { title: "Vocalarium, студия вокала", caption: "световой короб", type: box, video: "img-7803.mp4", poster: "img-7803.jpg" }
   - { title: "Неоновая вывеска", caption: "неон", type: neon, video: "img-9505.mp4", poster: "img-9505.jpg" }
+  - { title: "MIA", caption: "интерьерные буквы", type: letters, video: "img-0383.mp4", poster: "img-0383.jpg" }

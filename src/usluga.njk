@@ -76,7 +76,7 @@ eleventyComputed:
       <div class="sec-head"><p class="eyebrow">Варианты</p><h2>{{ s.variants_title or 'Варианты исполнения' }}</h2>{% if s.variants_lede %}<p class="lede">{{ s.variants_lede }}</p>{% endif %}</div>
       <div class="variants rv">
         {%- for v in s.variants %}
-        <article class="variant"{% if v.color %} style="--c: {{ v.color }}"{% endif %}><div class="prod-vis" style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line)">{{ serviceVisual(v.visual) }}{{ visualPhoto(v.image, v.title) }}</div><h3>{{ v.title }}</h3><p>{{ v.text }}</p>{% if v.for %}<span class="for">{{ v.for }}</span>{% endif %}</article>
+        <article class="variant"{% if v.color %} style="--c: {{ v.color }}"{% endif %}><div class="prod-vis" style="aspect-ratio:16/9;border-radius:10px;border:1px solid var(--line){% if v.image_pos %};--pos:{{ v.image_pos }}{% endif %}">{{ serviceVisual(v.visual) }}{{ visualPhoto(v.image, v.title) }}</div><h3>{{ v.title }}</h3><p>{{ v.text }}</p>{% if v.for %}<span class="for">{{ v.for }}</span>{% endif %}</article>
         {%- endfor %}
       </div>
     </div>
