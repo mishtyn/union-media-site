@@ -1,0 +1,32 @@
+---
+layout: base.njk
+title: Видеообзоры готовых вывесок | Union Media
+description: "Видеообзоры работ Union Media: объёмные буквы, неон, световые короба и монтаж вывесок в Минске и по Беларуси. Смотрите, как вывеска выглядит вживую."
+permalink: /raboty/video/
+---
+{% from "crumbs.njk" import crumbs -%}
+{% from "video-reviews.njk" import videoGrid -%}
+  <section class="phero" style="--c: var(--cyan)">
+    <div class="wrap">
+      {{ crumbs([{ name: "Работы", url: "/raboty/" }, { name: "Видео" }], site.url, page.url) }}
+      <p class="eyebrow" style="margin-top:28px">Видеообзоры</p>
+      <h1>Как наши вывески выглядят вживую</h1>
+      <p class="lede">Короткие ролики с объектов: подсветка вечером, объём букв, монтаж. <em>Нажмите на карточку, чтобы посмотреть со звуком.</em></p>
+      <div class="hero-cta"><a class="btn btn-lit" href="/ceny/#raschet">Хочу так же</a><a class="btn" href="/raboty/">Фото работ</a></div>
+    </div>
+  </section>
+  <section class="works-sec tight">
+    <div class="wrap">
+      {{ videoGrid(videoReviews) }}
+    </div>
+  </section>
+
+{% from "letters.njk" import lettersSection -%}
+{{ lettersSection(collections.letters) }}
+
+<section class="cta-band">
+  <div class="wrap">
+    <div><h2>Сделаем вывеску, которую не стыдно показать на видео</h2><p>Пришлите фото фасада. Нарисуем макет бесплатно и покажем, как вывеска встанет на ваше здание.</p></div>
+    <div class="acts"><a class="btn btn-lit" href="/ceny/#raschet">Рассчитать стоимость</a>{% include "phone-pair.njk" %}</div>
+  </div>
+</section>

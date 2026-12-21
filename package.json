@@ -7,6 +7,8 @@
     "dev": "eleventy --serve",
     "build": "eleventy",
     "watch": "eleventy --watch",
+    "videos": "sh scripts/add-videos.sh",
+    "videos:upload": "sh scripts/upload-videos.sh",
     "cms": "decap-server",
     "start:lead": "node server/lead.mjs",
     "start:publisher": "node server/publisher.mjs"

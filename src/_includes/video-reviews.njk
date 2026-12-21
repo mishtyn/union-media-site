@@ -1,10 +1,6 @@
-{% macro videoSection(data, id="video") -%}
-{%- if data.items | length %}
-  <section id="{{ id }}" class="works-sec">
-    <div class="wrap">
-      <div class="sec-head row"><div><p class="eyebrow">Видео</p><h2>Видеообзоры готовых работ</h2></div><a class="btn" href="/raboty/#video">Все видео</a></div>
-      <div class="works works--video rv">
-        {%- for v in data.items %}
+{% macro videoGrid(data, limit=0) -%}
+      <div class="works works--video">
+        {%- for v in data.items %}{% if not limit or loop.index <= limit %}
         <figure class="work" data-t="{{ v.type }}">
           <button class="shot vshot" type="button" data-video="{{ data.base }}/{{ v.video }}" aria-label="Смотреть видео: {{ v.title }}">
             <img src="{{ data.base }}/{{ v.poster }}" alt="{{ v.title }}, {{ v.caption | replace(' · ', ', ') }}" width="540" height="960" loading="lazy" decoding="async">
@@ -12,8 +8,16 @@
           </button>
           <figcaption><b>{{ v.title }}</b><span>{{ v.caption }}</span></figcaption>
         </figure>
-        {%- endfor %}
+        {%- endif %}{% endfor %}
       </div>
+{%- endmacro %}
+
+{% macro videoSection(data, limit=6) -%}
+{%- if data.items | length %}
+  <section id="video" class="works-sec">
+    <div class="wrap">
+      <div class="sec-head row"><div><p class="eyebrow">Видео</p><h2>Видеообзоры готовых работ</h2></div><a class="btn" href="/raboty/video/">Все видео ({{ data.items | length }})</a></div>
+      {{ videoGrid(data, limit) }}
     </div>
   </section>
 {%- endif %}
