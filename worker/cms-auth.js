@@ -49,10 +49,12 @@ function editors(env) {
   return String(env.CMS_EDITORS || '').split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
 }
 
+/* Только переход окна (не fetch/iframe). Sec-Fetch-Site не проверяем: после входа через Cloudflare Access
+   запрос приходит как cross-site (редирект с cloudflareaccess.com). Токен уходит лишь через postMessage
+   окну-открывателю с origin сайта, чужой страницы он не достигнет. */
 function popupNavigation(request) {
   return request.headers.get('sec-fetch-dest') === 'document'
-    && request.headers.get('sec-fetch-mode') === 'navigate'
-    && request.headers.get('sec-fetch-site') === 'same-origin';
+    && request.headers.get('sec-fetch-mode') === 'navigate';
 }
 
 async function signingKeys(team) {
