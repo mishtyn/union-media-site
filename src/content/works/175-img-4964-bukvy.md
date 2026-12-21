@@ -1,6 +1,8 @@
 ---
 title: "Объёмные буквы"
 type: letters
+segments:
+  - med
 caption: Объёмные буквы · вывеска
 image: /images/uploads/works/letters/IMG_4964.webp
 image_width: 960

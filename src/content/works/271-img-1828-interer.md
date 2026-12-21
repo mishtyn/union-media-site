@@ -1,6 +1,8 @@
 ---
 title: "Интерьерная вывеска"
 type: interior
+segments:
+  - beauty
 caption: Интерьерная вывеска
 image: /images/uploads/works/interior/IMG_1828.webp
 image_width: 960

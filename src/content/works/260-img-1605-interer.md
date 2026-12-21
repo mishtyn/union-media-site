@@ -1,6 +1,8 @@
 ---
 title: "Интерьерная вывеска"
 type: interior
+segments:
+  - office
 caption: Интерьерная вывеска
 image: /images/uploads/works/interior/IMG_1605.webp
 image_width: 960

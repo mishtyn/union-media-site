@@ -1,6 +1,8 @@
 ---
 title: "Интерьерная вывеска"
 type: interior
+segments:
+  - retail
 caption: Интерьерная вывеска
 image: /images/uploads/works/interior/IMG_3425.webp
 image_width: 960

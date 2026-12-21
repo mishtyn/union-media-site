@@ -1,6 +1,8 @@
 ---
 title: "Интерьерная вывеска"
 type: interior
+segments:
+  - horeca
 caption: Интерьерная вывеска
 image: /images/uploads/works/interior/IMG_6588.webp
 image_width: 960
