@@ -101,7 +101,7 @@ description: "Изготовление вывесок и наружной рек
       <li><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><h3>Под задачу бизнеса</h3><p>Делаем вывески, которые заметны с дороги и приводят людей в точку, а не просто «висят».</p></li>
       <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9h5a2 2 0 1 0 0-4h0a2 2 0 0 0-2 2v13h13V9h-2a2 2 0 1 1 0-4"/></svg></div><h3>Полный цикл под ключ</h3><p>Макет, паспортизация, производство, монтаж и сервис. Без субподрядчиков.</p></li>
       <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM13 6l3 3"/></svg></div><h3>Бесплатный дизайн</h3><p>При заказе вывески макет и визуализация на вашем фасаде бесплатно. Несколько вариантов на выбор.</p></li>
-      <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Своё производство</h3><p>Контроль качества на каждом этапе. Немецкие материалы для световых вывесок на солнечной стороне.</p></li>
+      <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Своё производство</h3><p>Контроль качества на каждом этапе. Оргстекло Plexiglass, ПВХ Pragmatic и светодиоды Samsung и Alpine для световых вывесок.</p></li>
       <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="3" y="13" width="4" height="6" rx="1"/><rect x="17" y="13" width="4" height="6" rx="1"/><path d="M19 19a3 3 0 0 1-3 3h-3"/></svg></div><h3>Гарантия 24 месяца</h3><p>На все работы. Обслуживаем и после гарантии, в том числе вывески не нашего производства.</p></li>
     </ul>
     <div class="numbers rv">
@@ -117,12 +117,13 @@ description: "Изготовление вывесок и наружной рек
 
   <section class="sun" aria-labelledby="sun-h">
     <div class="wrap sun-grid">
-      <div class="sun-vis rv" role="img" aria-label="Световой короб на светлом фасаде, солнце проходит по фасаду в течение дня"><span class="daybox">ОТКРЫТО</span><span class="label">Южный фасад · прямое солнце</span></div>
+      <div class="sun-vis rv"><img src="/images/directions/box.webp" width="1248" height="832" loading="lazy" alt="Световой короб на тёмном фасаде"></div>
       <div>
-        <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Материалы</p><h2 id="sun-h">Вывеска, которую можно вешать на солнечную сторону</h2><p class="lede">Световые вывески собираем из немецких материалов. Они рассчитаны на прямое солнце, поэтому подходят для южных фасадов и витрин без навеса.</p></div>
+        <div class="sec-head" style="margin-bottom:0"><p class="eyebrow">Материалы</p><h2 id="sun-h">Вывеска, которую можно вешать на солнечную сторону</h2><p class="lede">Световые вывески собираем из оргстекла, ПВХ и светодиодных модулей проверенных марок. Они рассчитаны на прямое солнце, поэтому подходят для южных фасадов и витрин без навеса.</p></div>
         <dl class="spec">
-          <div><dt>Пластик и плёнки</dt><dd>Немецкие производители <span class="todo">[уточнить марки]</span></dd></div>
-          <div><dt>Подсветка</dt><dd>Светодиодные модули <span class="todo">[уточнить]</span></dd></div>
+          <div><dt>Оргстекло</dt><dd>Plexiglass</dd></div>
+          <div><dt>ПВХ</dt><dd>Pragmatic</dd></div>
+          <div><dt>Подсветка</dt><dd>Светодиодные модули Samsung, Alpine</dd></div>
           <div><dt>Гарантия</dt><dd>24 месяца на все работы</dd></div>
         </dl>
       </div>
@@ -151,7 +152,7 @@ description: "Изготовление вывесок и наружной рек
   </section>
 
 {% from "video-reviews.njk" import videoSection -%}
-{{ videoSection(videoReviews) }}
+{{ videoSection(videoReviews, 6) }}
 
 {% from "letters.njk" import lettersSection -%}
 {{ lettersSection(collections.letters | featured) }}
