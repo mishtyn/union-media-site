@@ -150,6 +150,9 @@ description: "Изготовление вывесок и наружной рек
     </div>
   </section>
 
+{% from "video-reviews.njk" import videoSection -%}
+{{ videoSection(videoReviews) }}
+
 {% from "letters.njk" import lettersSection -%}
 {{ lettersSection(collections.letters | featured) }}
 

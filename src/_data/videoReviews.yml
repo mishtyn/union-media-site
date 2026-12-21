@@ -1,0 +1,10 @@
+# Видеообзоры работ (со звуком, вертикальные 9:16).
+# base — откуда отдаём файлы. Пока локально; после настройки Cloudflare R2 здесь будет адрес бакета,
+# например "https://video.union-media.by". Пути video/poster — относительно base.
+base: "/images/uploads/video"
+items:
+  - title: "The Студия 56"
+    caption: "интерьерные буквы · Минск"
+    type: letters
+    video: "studiya-56.mp4"
+    poster: "studiya-56.jpg"

@@ -613,6 +613,27 @@
     if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(ok, () => {});
   }));
 
+  /* видеообзоры: файл подгружается по клику, дальше клик ставит на паузу / продолжает; одновременно играет одно */
+  const vshots = document.querySelectorAll('.vshot');
+  vshots.forEach(btn => {
+    btn.addEventListener('click', () => {
+      let v = btn.querySelector('video');
+      if (!v) {
+        vshots.forEach(o => { const ov = o.querySelector('video'); if (ov) { ov.pause(); o.classList.remove('is-playing'); } });
+        v = document.createElement('video');
+        v.src = btn.dataset.video;
+        v.loop = true; v.playsInline = true; v.autoplay = true;
+        btn.appendChild(v);
+        btn.classList.add('is-playing');
+        return;
+      }
+      if (v.paused) {
+        vshots.forEach(o => { const ov = o.querySelector('video'); if (ov && ov !== v) { ov.pause(); o.classList.remove('is-playing'); } });
+        v.play(); btn.classList.add('is-playing');
+      } else { v.pause(); btn.classList.remove('is-playing'); }
+    });
+  });
+
   /* полноразмерный просмотр скана или примера эскиза */
   function wireScanDialog(dlg, linkSel, formatCaption) {
     if (!dlg) return;

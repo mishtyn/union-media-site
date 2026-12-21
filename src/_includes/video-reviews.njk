@@ -1,0 +1,20 @@
+{% macro videoSection(data, id="video") -%}
+{%- if data.items | length %}
+  <section id="{{ id }}" class="works-sec">
+    <div class="wrap">
+      <div class="sec-head row"><div><p class="eyebrow">Видео</p><h2>Видеообзоры готовых работ</h2></div><a class="btn" href="/raboty/#video">Все видео</a></div>
+      <div class="works works--video rv">
+        {%- for v in data.items %}
+        <figure class="work" data-t="{{ v.type }}">
+          <button class="shot vshot" type="button" data-video="{{ data.base }}/{{ v.video }}" aria-label="Смотреть видео: {{ v.title }}">
+            <img src="{{ data.base }}/{{ v.poster }}" alt="{{ v.title }}, {{ v.caption | replace(' · ', ', ') }}" width="540" height="960" loading="lazy" decoding="async">
+            <span class="vplay" aria-hidden="true"></span>
+          </button>
+          <figcaption><b>{{ v.title }}</b><span>{{ v.caption }}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+    </div>
+  </section>
+{%- endif %}
+{%- endmacro %}
