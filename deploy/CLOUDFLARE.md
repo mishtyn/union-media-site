@@ -11,11 +11,11 @@
 ## 2. Вход в админку через Google
 Sveltia пишет коммиты в GitHub одним сервисным токеном. Редактор входит почтой Google: Cloudflare Access стоит перед `/admin` и `/api/cms-auth`, воркер [`worker/cms-auth.js`](../worker/cms-auth.js) проверяет JWT и передаёт токен окну админки. Кнопка на экране входа называется «Sign in with GitHub». Окно Google показывает Cloudflare Access.
 
-Админку открывать на том же хосте, что `base_url` в [`admin/config.yml`](../admin/config.yml). Сейчас это `https://union-media-site.mishtyn.workers.dev/admin/`.
+Админку открывать на том же хосте, что `base_url` в [`admin/config.yml`](../admin/config.yml). Сейчас это `https://union-media.by/admin/`.
 
 1. GitHub → Settings → Developer settings → Personal access tokens → Fine-grained. Доступ только к `mishtyn/union-media-site`, Contents: Read and write. Задать срок и запомнить дату ротации. Все коммиты из админки идут от владельца этого токена.
 2. Cloudflare Zero Trust → Settings → Authentication → добавить Google (OAuth-клиент создаётся в Google Cloud).
-3. Access → Applications → Self-hosted. Домен `union-media-site.mishtyn.workers.dev`, пути `/admin` и `/api/cms-auth`. Политика Allow — те же почты, что в `CMS_EDITORS`. Скопировать AUD tag приложения и имя команды из адреса `https://<имя>.cloudflareaccess.com`.
+3. Access → Applications → Self-hosted. Домены `union-media.by` и `union-media-site.mishtyn.workers.dev` в одном приложении (AUD тогда один), пути `/admin` и `/api/cms-auth`. Политика Allow — те же почты, что в `CMS_EDITORS`. Скопировать AUD tag приложения и имя команды из адреса `https://<имя>.cloudflareaccess.com`.
 4. Секреты воркера `union-media-site`. В репозиторий они не попадают, `wrangler deploy` их не стирает:
    ```
    npx wrangler secret put GITHUB_CMS_TOKEN
