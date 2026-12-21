@@ -25,6 +25,9 @@ manager_name: "Иван"
 # manager_status: 'Онлайн пн–пт 9:00–18:00 · <span class="todo">[фото]</span>'
 manager_status: 'Онлайн пн–пт 9:00–18:00'
 turnstile_site_key: ""
+# Коды подтверждения владения сайтом (Яндекс.Вебмастер, Google Search Console); пусто — тег не выводится.
+yandex_verification: "504f1f9d5428e330"
+google_verification: ""
 # Номер счётчика Яндекс.Метрики; пусто — счётчик не подключается.
 metrika_id: 115247003
 # Форма расчёта на мобилке (до 720px): wizard — пошаговый мастер, classic — прежняя форма с вкладками.

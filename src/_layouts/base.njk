@@ -14,6 +14,12 @@
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 {%- endif %}
 <meta name="theme-color" content="#0b0d10">
+{%- if site.yandex_verification %}
+<meta name="yandex-verification" content="{{ site.yandex_verification }}">
+{%- endif %}
+{%- if site.google_verification %}
+<meta name="google-site-verification" content="{{ site.google_verification }}">
+{%- endif %}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_BY">
 <meta property="og:site_name" content="{{ site.brand }}">
@@ -56,6 +62,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Marck+Script&display=swap">
 <link rel="stylesheet" href="/css/style.css">
 <link rel="icon" href="/images/logo.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 {%- if site.turnstile_site_key %}
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 {%- endif %}
