@@ -8,6 +8,6 @@ caption: Оформление павильона в ТЦ · объёмные б�
 image: /images/uploads/works/vitrin/IMG_4806.webp
 image_width: 720
 image_height: 1280
-featured: false
+featured: true
 order: 64
 ---

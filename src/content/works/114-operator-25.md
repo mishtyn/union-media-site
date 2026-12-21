@@ -7,6 +7,6 @@ caption: Круглый двухсторонний световой короб �
 image: /images/uploads/works/box/IMG_5519.webp
 image_width: 640
 image_height: 640
-featured: false
+featured: true
 order: 114
 ---

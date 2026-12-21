@@ -8,6 +8,6 @@ caption: Витрина с графикой на плёнке · кофе и ф�
 image: /images/uploads/works/vitrin/IMG_2079.webp
 image_width: 1200
 image_height: 1600
-featured: false
+featured: true
 order: 68
 ---
