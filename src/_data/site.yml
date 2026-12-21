@@ -25,6 +25,8 @@ manager_name: "Иван"
 # manager_status: 'Онлайн пн–пт 9:00–18:00 · <span class="todo">[фото]</span>'
 manager_status: 'Онлайн пн–пт 9:00–18:00'
 turnstile_site_key: ""
+# Номер счётчика Яндекс.Метрики; пусто — счётчик не подключается.
+metrika_id: 115247003
 # Форма расчёта на мобилке (до 720px): wizard — пошаговый мастер, classic — прежняя форма с вкладками.
 # Быстро проверить другой вариант без пересборки: /ceny/?form=wizard или ?form=classic (запоминается в браузере, сброс ?form=reset).
 order_form_mobile: wizard
