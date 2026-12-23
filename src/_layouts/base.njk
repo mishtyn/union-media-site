@@ -81,9 +81,29 @@
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/{{ site.metrika_id }}" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
 <!-- /Yandex.Metrika counter -->
+{%- if site.ga_id %}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ site.ga_id }}');
+</script>
+{%- endif %}
+{%- if site.gtm_id %}
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','{{ site.gtm_id }}');</script>
 {%- endif %}
 </head>
 <body>
+{%- if site.gtm_id %}
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.gtm_id }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+{%- endif %}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs><linearGradient id="um-ring" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ffd38a"/><stop offset=".5" stop-color="#ffb547"/><stop offset="1" stop-color="#ff9a3c"/></linearGradient></defs>
 </svg>
