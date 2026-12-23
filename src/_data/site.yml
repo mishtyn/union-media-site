@@ -38,7 +38,7 @@ metrika_id: 115247003
 # ID потока Google Analytics 4 (вида G-XXXXXXXXXX); пусто — gtag не подключается.
 ga_id: ""
 # ID контейнера Google Tag Manager (GTM-XXXXXXX); пусто — GTM не подключается. Не включать вместе с ga_id: будут двойные просмотры.
-gtm_id: "GTM-K62G4ZM2"
+gtm_id: "GTM-TRLZDS4B"
 # Форма расчёта на мобилке (до 720px): wizard — пошаговый мастер, classic — прежняя форма с вкладками.
 # Быстро проверить другой вариант без пересборки: /ceny/?form=wizard или ?form=classic (запоминается в браузере, сброс ?form=reset).
 order_form_mobile: wizard
